@@ -1,7 +1,6 @@
 # ESHI — Full-Stack Luxury E-Commerce
 
-> **Live Demo:** [https://eshi.vercel.app](https://eshi.vercel.app) *(replace with your deployed Vercel URL)*  
-> **Repository:** [github.com/florencia-espeche/eshi](https://github.com/florencia-espeche/eshi)
+> **Live Demo:** (https://eshi-p4y5.vercel.app/en)
 
 A full-stack luxury fashion e-commerce platform built with **Next.js 15**, **TypeScript**, **PostgreSQL (Prisma)**, **AI-assisted shopping**, and **security-first engineering** (RBAC, cryptographic webhook verification, input validation, and Spec-Driven Development).
 
