@@ -1,4 +1,29 @@
-# Full-Stack E-Commerce
+# ESHI — Full-Stack Luxury E-Commerce
+
+> **Live Demo:** [https://eshi.vercel.app](https://eshi.vercel.app) *(replace with your deployed Vercel URL)*  
+> **Repository:** [github.com/florencia-espeche/eshi](https://github.com/florencia-espeche/eshi)
+
+A full-stack luxury fashion e-commerce platform built with **Next.js 15**, **TypeScript**, **PostgreSQL (Prisma)**, **AI-assisted shopping**, and **security-first engineering** (RBAC, cryptographic webhook verification, input validation, and Spec-Driven Development).
+
+---
+
+## AI & Automation
+
+- **RAG-Powered Virtual Assistant (`/api/chat`)**: Built with the **Anthropic SDK** (`@anthropic-ai/sdk`) using streaming Server-Sent Events (SSE). Grounds responses in live database catalog context (`src/lib/rag.ts`) to prevent hallucinations, and includes an automatic circuit-breaker fallback if the AI service is unavailable.
+- **Event-Driven Payment & Order Pipelines**: Automated asynchronous order confirmation and stock updates via **Stripe** and **MercadoPago** webhooks, transactional emails via **Resend**, and automated expiration of unpaid pending orders.
+
+---
+
+## Security & AppSec Architecture
+
+Designed with defense-in-depth practices relevant to Application Security:
+
+- **Authentication & Session Security**: **NextAuth v5** (Credentials with `bcryptjs` password hashing + Google OAuth), time-limited email verification and password reset tokens, and HTTPS-enforced cookie configuration (`AUTH_SECURE_COOKIES`).
+- **Role-Based Access Control (RBAC)**: Centralized server-side authorization guards (`requireAdmin` / `requireAdminApi`) enforcing `401 Unauthorized` / `403 Forbidden` on `/admin` and `/api/admin/*` endpoints.
+- **Webhook Integrity**: Cryptographic signature verification on incoming Stripe events (`stripe.webhooks.constructEvent` with `stripe-signature`) before mutating order or inventory state.
+- **Injection & Validation Controls**: Strict request validation with **Zod** and parameterized database queries via **Prisma ORM** (eliminating raw SQL injection vectors).
+- **Secret Hygiene & Governance**: Strict separation of public (`NEXT_PUBLIC_*`) vs. server-only credentials, `.env` exclusion from Git, and architectural/security invariants documented in [`specs/constitution.md`](./specs/constitution.md).
+
 ---
 
 ## Stack
