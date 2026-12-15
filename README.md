@@ -23,79 +23,39 @@ A full-stack, multilingual online store built with Next.js 15, Prisma and Postgr
 
 ## Screenshots
 
-Captured from a local run (`npm run dev:next`) with the sample seed data. Source images live in [`docs/screenshots`](docs/screenshots).
+Captured from a local run with the sample seed data. Images live in [`docs/screenshots`](docs/screenshots).
 
-### Storefront
+### AI shopping assistant and WhatsApp
 
-| Home | Collection |
+A chat assistant built on the Claude API answers from the live catalog, categories and store pages (retrieval-augmented context), replies in the visitor's language and converts prices to ARS on the Spanish site. A floating WhatsApp button opens a conversation with the store, with a pre-filled message per language.
+
+| Chatbot answering in Spanish | WhatsApp button |
 |---|---|
-| ![Home](docs/screenshots/home.png) | ![Collection](docs/screenshots/collection.png) |
+| ![Chatbot in Spanish](docs/screenshots/chatbot-es.png) | ![WhatsApp button](docs/screenshots/whatsapp-es.png) |
 
-| Product detail | Search |
+### Storefront and checkout
+
+Multilingual storefront (`/en`, `/es`, `/fr`, `/it`) with an editable home page, product variants, a persistent cart and a Stripe / Mercado Pago checkout.
+
+![Home](docs/screenshots/home.png)
+
+| Product detail | Checkout |
 |---|---|
-| ![Product detail](docs/screenshots/product.png) | ![Search](docs/screenshots/search.png) |
-
-![Home in Spanish](docs/screenshots/home-es.png)
-
-### WhatsApp and AI chatbot (Spanish)
-
-The floating WhatsApp button opens a chat with the store's number and a pre-filled message in the visitor's language. The chat assistant answers from the live catalog, with prices converted to ARS on the Spanish site.
-
-| WhatsApp button | Chatbot conversation |
-|---|---|
-| ![WhatsApp button](docs/screenshots/whatsapp-es.png) | ![Chatbot in Spanish](docs/screenshots/chatbot-es.png) |
-
-| WhatsApp (mobile) | Chatbot (mobile) |
-|---|---|
-| <img src="docs/screenshots/whatsapp-es-mobile.png" width="300" alt="WhatsApp mobile"> | <img src="docs/screenshots/chatbot-es-mobile.png" width="300" alt="Chatbot mobile"> |
-
-### Cart & checkout
-
-| Cart drawer | Cart page |
-|---|---|
-| ![Cart drawer](docs/screenshots/cart-drawer.png) | ![Cart](docs/screenshots/cart.png) |
-
-![Checkout](docs/screenshots/checkout.png)
-
-### Account
-
-| Sign in | My account |
-|---|---|
-| ![Sign in](docs/screenshots/login.png) | ![Account](docs/screenshots/account.png) |
-
-| Orders | Wishlist |
-|---|---|
-| ![Orders](docs/screenshots/account-orders.png) | ![Wishlist](docs/screenshots/wishlist.png) |
-
-### Content pages
-
-| Stores | Size guide | Contact |
-|---|---|---|
-| ![Stores](docs/screenshots/stores.png) | ![Size guide](docs/screenshots/size-guide.png) | ![Contact](docs/screenshots/contact.png) |
-
-### Mobile
-
-| Home | Menu | Cart |
-|---|---|---|
-| <img src="docs/screenshots/home-mobile.png" width="260" alt="Home mobile"> | <img src="docs/screenshots/menu-mobile.png" width="260" alt="Menu mobile"> | <img src="docs/screenshots/cart-mobile.png" width="260" alt="Cart mobile"> |
+| ![Product detail](docs/screenshots/product.png) | ![Checkout](docs/screenshots/checkout.png) |
 
 ### Admin panel
 
-| Dashboard | Products |
-|---|---|
-| ![Admin dashboard](docs/screenshots/admin-dashboard.png) | ![Admin products](docs/screenshots/admin-products.png) |
+Everything on the storefront is editable without code: catalog, orders, menu, footer, site texts and home sections, with per-language fields and media uploads.
 
-| Orders | Categories |
+| Products | Home page editor (4 languages) |
 |---|---|
-| ![Admin orders](docs/screenshots/admin-orders.png) | ![Admin categories](docs/screenshots/admin-categories.png) |
+| ![Admin products](docs/screenshots/admin-products.png) | ![Admin home editor](docs/screenshots/admin-homepage.png) |
 
-| Homepage editor | Users |
-|---|---|
-| ![Admin homepage](docs/screenshots/admin-homepage.png) | ![Admin users](docs/screenshots/admin-users.png) |
+### Mobile
 
-| Settings | Newsletter |
+| Home | AI assistant |
 |---|---|
-| ![Admin settings](docs/screenshots/admin-settings.png) | ![Admin newsletter](docs/screenshots/admin-newsletter.png) |
+| <img src="docs/screenshots/home-mobile.png" width="280" alt="Home on mobile"> | <img src="docs/screenshots/chatbot-es-mobile.png" width="280" alt="Chatbot on mobile"> |
 
 ---
 
