@@ -8,6 +8,7 @@ Este directorio es la **fuente de verdad funcional y técnica** del proyecto. To
 specs/
 ├── README.md                  # Esta guía
 ├── constitution.md            # Reglas y principios no negociables del proyecto
+├── roadmap.md                 # Backlog priorizado de mejoras SDD
 ├── _templates/                # Plantillas para nuevas specs o cambios
 │   ├── spec.md
 │   ├── plan.md

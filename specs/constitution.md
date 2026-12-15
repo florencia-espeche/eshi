@@ -4,7 +4,7 @@ Reglas arquitectónicas, de seguridad y de producto que **todo** `spec.md` y `pl
 
 ## 1. Stack y Estructura Canónica
 - **Framework**: Next.js 15 (App Router) con TypeScript.
-- **Páginas públicas**: viven bajo `src/app/[lang]/...` (soporte obligatorio de locales `es` y `en`).
+- **Páginas públicas**: viven bajo `src/app/[lang]/...` (soporte obligatorio de los locales configurados en `src/i18n/config.ts`: `en`, `es`, `fr`, `it`).
 - **Panel administrativo**: vive bajo `src/app/admin/...` y APIs bajo `src/app/api/admin/...`.
 - **APIs**: viven bajo `src/app/api/...` (web, webhooks, cron y `/api/mobile/...`).
 - **Base de datos**: PostgreSQL vía Prisma ORM (`prisma/schema.prisma`). Ninguna tabla o columna se asume sin estar declarada en `schema.prisma`.
@@ -31,5 +31,5 @@ Reglas arquitectónicas, de seguridad y de producto que **todo** `spec.md` y `pl
 - La carga y reemplazo de media desde `/admin` o avatar usa Cloudinary (`cloudinaryPublicId`) y debe limpiar recursos huérfanos al reemplazar o eliminar.
 
 ## 6. Convenciones de Idioma y UX
-- Toda nueva vista o texto visible en storefront debe funcionar en `es` y `en`.
+- Toda nueva vista o texto visible en storefront debe soportar los locales activos (`en`, `es`, `fr`, `it`) vía `pick4` / diccionario.
 - Las operaciones destructivas en UI o scripts deben pedir confirmación explícita.
