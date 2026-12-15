@@ -20,9 +20,18 @@ specs/
 
 ## Flujo para cualquier cambio nuevo
 
-1. **Crear carpeta del cambio** (ej. `specs/05-nombre-del-cambio/`).
-2. **Redactar `spec.md`** usando `specs/_templates/spec.md`: qué se necesita, flujos, casos borde y criterios de aceptación (sin detalles de implementación).
-3. **Redactar `plan.md`** usando `specs/_templates/plan.md`: cómo se implementa respetando `specs/constitution.md` (modelos Prisma, endpoints, componentes, migraciones).
-4. **Redactar `tasks.md`** usando `specs/_templates/tasks.md`: checklist atómico e incremental.
-5. **Implementar y verificar**: completar cada tarea y comprobar que se cumplen todos los criterios de aceptación del `spec.md`.
+1. **Crear carpeta del cambio** con el generador:
+   ```bash
+   npm run spec:new -- nombre-del-cambio
+   ```
+   *(Genera automáticamente `specs/<NN>-nombre-del-cambio/` con `spec.md`, `plan.md` y `tasks.md`.)*
+2. **Redactar `spec.md`**: qué se necesita, flujos, casos borde, impacto de seguridad (AppSec), i18n (`es`/`en`) y criterios de aceptación.
+3. **Redactar `plan.md`**: cómo se implementa respetando `specs/constitution.md` (modelos Prisma, endpoints con Zod + RBAC, componentes y verificación).
+4. **Redactar `tasks.md`**: checklist atómico e incremental.
+5. **Implementar y verificar**: completar cada tarea, validar todos los criterios de aceptación de `spec.md` y correr:
+   ```bash
+   npm run spec:check
+   ```
 6. **Sincronizar el baseline**: si el cambio modifica reglas de un módulo existente, actualizar la spec baseline correspondiente.
+
+> **Automatización para agentes:** [`AGENTS.md`](../AGENTS.md) y [`.agents/skills/sdd-workflow/SKILL.md`](../.agents/skills/sdd-workflow/SKILL.md) instruyen automáticamente a los agentes de código a seguir este flujo en cada tarea.

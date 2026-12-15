@@ -22,7 +22,9 @@
     "db:seed:i18n": "tsx prisma/seed-translations.ts && tsx prisma/seed-menu-labels.ts && tsx prisma/seed-pages.ts && tsx prisma/seed-site-content.ts",
     "db:seed:home": "tsx prisma/seed-home.ts",
     "db:seed:footer": "tsx prisma/seed-footer.ts",
-    "make-admin": "tsx prisma/make-admin.ts"
+    "make-admin": "tsx prisma/make-admin.ts",
+    "spec:new": "node scripts/sdd-new.mjs",
+    "spec:check": "node scripts/sdd-check.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.110.0",
