@@ -33,6 +33,10 @@ A chat assistant built on the Claude API answers from the live catalog, categori
 |---|---|
 | ![Chatbot in Spanish](docs/screenshots/chatbot-es.png) | ![WhatsApp button](docs/screenshots/whatsapp-es.png) |
 
+Tapping the WhatsApp button opens the chat with the store's number and the message already written, ready to send (personal chats blurred in the capture):
+
+<img src="docs/screenshots/whatsapp-message.png" width="560" alt="WhatsApp with the pre-filled message ready to send">
+
 ### Storefront and checkout
 
 Multilingual storefront (`/en`, `/es`, `/fr`, `/it`) with an editable home page, product variants, a persistent cart and a Stripe / Mercado Pago checkout.
