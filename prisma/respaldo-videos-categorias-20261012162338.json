@@ -1,0 +1,942 @@
+{
+ "fecha": "2026-10-12T16:23:38.346Z",
+ "video": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791822216/eshi/videos/man-a8e8b75f.webm",
+ "cambios": [
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9q0043142agfn3gk21",
+   "slug": "men-tshirts",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9q0043142agfn3gk21",
+   "slug": "men-tshirts",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9q0043142agfn3gk21",
+   "slug": "men-tshirts",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9j0041142agfbuv02k",
+   "slug": "men-ready-to-wear",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9j0041142agfbuv02k",
+   "slug": "men-ready-to-wear",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9j0041142agfbuv02k",
+   "slug": "men-ready-to-wear",
+   "campo": "menuCard1Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eb0004j142algp9xymo",
+   "slug": "men-bags",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eb0004j142algp9xymo",
+   "slug": "men-bags",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eb0004j142algp9xymo",
+   "slug": "men-bags",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eb5004l142aoqdl95hl",
+   "slug": "men-crossbody",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eb5004l142aoqdl95hl",
+   "slug": "men-crossbody",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eb5004l142aoqdl95hl",
+   "slug": "men-crossbody",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eb9004n142ap4xanfa7",
+   "slug": "men-backpacks",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eb9004n142ap4xanfa7",
+   "slug": "men-backpacks",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eb9004n142ap4xanfa7",
+   "slug": "men-backpacks",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eaa0049142afei9gm12",
+   "slug": "men-trousers",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eaa0049142afei9gm12",
+   "slug": "men-trousers",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eaa0049142afei9gm12",
+   "slug": "men-trousers",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eak004d142ast56e782",
+   "slug": "men-outerwear",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eak004d142ast56e782",
+   "slug": "men-outerwear",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eak004d142ast56e782",
+   "slug": "men-outerwear",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ebp004t142adek39zms",
+   "slug": "men-travel-bags",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ebp004t142adek39zms",
+   "slug": "men-travel-bags",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ebp004t142adek39zms",
+   "slug": "men-travel-bags",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ec4004z142a4d1iedtj",
+   "slug": "men-card-holders",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ec4004z142a4d1iedtj",
+   "slug": "men-card-holders",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ec4004z142a4d1iedtj",
+   "slug": "men-card-holders",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eap004f142ap08lqeg5",
+   "slug": "men-jackets",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eap004f142ap08lqeg5",
+   "slug": "men-jackets",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eap004f142ap08lqeg5",
+   "slug": "men-jackets",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eav004h142a8su3ubn5",
+   "slug": "men-leather",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eav004h142a8su3ubn5",
+   "slug": "men-leather",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eav004h142a8su3ubn5",
+   "slug": "men-leather",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ebk004r142aqpndu04i",
+   "slug": "men-totes",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ebk004r142aqpndu04i",
+   "slug": "men-totes",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ebk004r142aqpndu04i",
+   "slug": "men-totes",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ed9005d142a8jve4em8",
+   "slug": "men-jewelry-cufflinks",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ed9005d142a8jve4em8",
+   "slug": "men-jewelry-cufflinks",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ed9005d142a8jve4em8",
+   "slug": "men-jewelry-cufflinks",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ebv004v142axlbcg9h8",
+   "slug": "men-briefcases",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ebv004v142axlbcg9h8",
+   "slug": "men-briefcases",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ebv004v142axlbcg9h8",
+   "slug": "men-briefcases",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8edj005h142a79r2mb5y",
+   "slug": "men-belts",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8edj005h142a79r2mb5y",
+   "slug": "men-belts",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8edj005h142a79r2mb5y",
+   "slug": "men-belts",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8edz005n142a5rsukb0v",
+   "slug": "men-scarves",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8edz005n142a5rsukb0v",
+   "slug": "men-scarves",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8edz005n142a5rsukb0v",
+   "slug": "men-scarves",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ee6005p142avr3qig5s",
+   "slug": "men-hats",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ee6005p142avr3qig5s",
+   "slug": "men-hats",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ee6005p142avr3qig5s",
+   "slug": "men-hats",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eec005r142an6qy2si5",
+   "slug": "men-socks",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eec005r142an6qy2si5",
+   "slug": "men-socks",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eec005r142an6qy2si5",
+   "slug": "men-socks",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8edv005l142aw3y8buv8",
+   "slug": "men-ties",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8edv005l142aw3y8buv8",
+   "slug": "men-ties",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8edv005l142aw3y8buv8",
+   "slug": "men-ties",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ees005x142ai0ouf25t",
+   "slug": "men-sandals",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ees005x142ai0ouf25t",
+   "slug": "men-sandals",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ees005x142ai0ouf25t",
+   "slug": "men-sandals",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ef30061142aw6carj4v",
+   "slug": "men-lace-up",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ef30061142aw6carj4v",
+   "slug": "men-lace-up",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ef30061142aw6carj4v",
+   "slug": "men-lace-up",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ef80063142agpk3vqw9",
+   "slug": "men-boots",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ef80063142agpk3vqw9",
+   "slug": "men-boots",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ef80063142agpk3vqw9",
+   "slug": "men-boots",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eey005z142af3drs4zi",
+   "slug": "men-loafers",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eey005z142af3drs4zi",
+   "slug": "men-loafers",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eey005z142af3drs4zi",
+   "slug": "men-loafers",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eca0051142abf4oro1r",
+   "slug": "men-compact-wallets",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eca0051142abf4oro1r",
+   "slug": "men-compact-wallets",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eca0051142abf4oro1r",
+   "slug": "men-compact-wallets",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ecy0059142a0e5brlb6",
+   "slug": "men-slg-tech",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ecy0059142a0e5brlb6",
+   "slug": "men-slg-tech",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ecy0059142a0e5brlb6",
+   "slug": "men-slg-tech",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8edq005j142aj9a0tgsn",
+   "slug": "men-sunglasses",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8edq005j142aj9a0tgsn",
+   "slug": "men-sunglasses",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8edq005j142aj9a0tgsn",
+   "slug": "men-sunglasses",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eei005t142allwb5ip8",
+   "slug": "men-shoes",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eei005t142allwb5ip8",
+   "slug": "men-shoes",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eei005t142allwb5ip8",
+   "slug": "men-shoes",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ea40047142a5fvmklcb",
+   "slug": "men-knitwear",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ea40047142a5fvmklcb",
+   "slug": "men-knitwear",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ea40047142a5fvmklcb",
+   "slug": "men-knitwear",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ebf004p142asee71fvm",
+   "slug": "men-small-bags",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ebf004p142asee71fvm",
+   "slug": "men-small-bags",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ebf004p142asee71fvm",
+   "slug": "men-small-bags",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ec0004x142axzizetb7",
+   "slug": "men-small-leather-goods",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ec0004x142axzizetb7",
+   "slug": "men-small-leather-goods",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ec0004x142axzizetb7",
+   "slug": "men-small-leather-goods",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ect0057142aaq6e5c7p",
+   "slug": "men-key-rings",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ect0057142aaq6e5c7p",
+   "slug": "men-key-rings",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ect0057142aaq6e5c7p",
+   "slug": "men-key-rings",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ede005f142aegw7dibs",
+   "slug": "men-silver-jewelry",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ede005f142aegw7dibs",
+   "slug": "men-silver-jewelry",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ede005f142aegw7dibs",
+   "slug": "men-silver-jewelry",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8een005v142apar3l7qa",
+   "slug": "men-sneakers",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8een005v142apar3l7qa",
+   "slug": "men-sneakers",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8een005v142apar3l7qa",
+   "slug": "men-sneakers",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9z0045142ak2dm4j01",
+   "slug": "men-shirts",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9z0045142ak2dm4j01",
+   "slug": "men-shirts",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9z0045142ak2dm4j01",
+   "slug": "men-shirts",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ecj0055142a0phaozm3",
+   "slug": "men-slg-pouches",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ecj0055142a0phaozm3",
+   "slug": "men-slg-pouches",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ecj0055142a0phaozm3",
+   "slug": "men-slg-pouches",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eaf004b142a8s7zl9sk",
+   "slug": "men-denim",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eaf004b142a8s7zl9sk",
+   "slug": "men-denim",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eaf004b142a8s7zl9sk",
+   "slug": "men-denim",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ecf0053142a6qcxqee7",
+   "slug": "men-long-wallets",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ecf0053142a6qcxqee7",
+   "slug": "men-long-wallets",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ecf0053142a6qcxqee7",
+   "slug": "men-long-wallets",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ed3005b142adoncv77c",
+   "slug": "men-accessories",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ed3005b142adoncv77c",
+   "slug": "men-accessories",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ed3005b142adoncv77c",
+   "slug": "men-accessories",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9a003z142atnucbf1o",
+   "slug": "men",
+   "campo": "heroVideo1",
+   "antes": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791737192/eshi/videos/categorias-1-8416a978.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9a003z142atnucbf1o",
+   "slug": "men",
+   "campo": "heroVideo2",
+   "antes": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791737192/eshi/videos/categorias-1-8416a978.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9a003z142atnucbf1o",
+   "slug": "men",
+   "campo": "menuCard1Src",
+   "antes": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791737192/eshi/videos/categorias-1-8416a978.mp4"
+  }
+ ]
+}

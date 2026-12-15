@@ -1,0 +1,171 @@
+{
+ "fecha": "2026-10-14T01:03:47.406Z",
+ "seleccion": "categoría new-for-her",
+ "productos": [
+  {
+   "id": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "name": "New for Her",
+   "slug": "test-new-for-her-ig5get",
+   "description": "A refined piece from the New for Her collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Novedades para Ella",
+   "descriptionEs": "Una pieza refinada de la coleccion Novedades para Ella. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 2240,
+   "compareAt": null,
+   "categoryId": "cmpyp8e05000j142a4tig5get",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.018Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  }
+ ],
+ "variantes": [
+  {
+   "id": "cmq2jl2kp004n3n6ub02xd2pz",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-ig5get-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2kq004o3n6us5mhi1a9",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-ig5get-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2kq004p3n6u5azyvqg1",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-ig5get-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  }
+ ],
+ "imagenes": [
+  {
+   "id": "cmq2jl2kp004e3n6ukmunrpi0",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "New for Her - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kp004f3n6uwyj64l5g",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "New for Her - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kp004g3n6u0zfwz3q8",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "New for Her - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kp004h3n6uk2ifaio2",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "New for Her - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kp004i3n6uksmyi6pg",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "New for Her - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kp004j3n6ui1hj2ffo",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "New for Her - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kp004k3n6uxil92yrv",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "New for Her - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kp004l3n6u9n5qmofe",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "New for Her - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kp004m3n6umyn7ei1g",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "New for Her - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  }
+ ],
+ "resenas": [],
+ "favoritos": [],
+ "relaciones": [],
+ "pedidos": [],
+ "lineasPedido": [
+  {
+   "id": "cmtq1k4nk0005koq54d3nt8k6",
+   "orderId": "cmtq1k4nk0003koq5cdkp3255",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "variantId": "cmq2jl2kq004o3n6us5mhi1a9",
+   "quantity": 1,
+   "price": 2240
+  },
+  {
+   "id": "cmtqinpgc000d5awgrayvrakc",
+   "orderId": "cmtqinpgc000a5awgl5idg8du",
+   "productId": "cmq2jl2kp004d3n6uq8vmy6ds",
+   "variantId": "cmq2jl2kp004n3n6ub02xd2pz",
+   "quantity": 1,
+   "price": 2240
+  }
+ ]
+}

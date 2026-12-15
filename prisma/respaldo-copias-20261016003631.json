@@ -1,0 +1,118 @@
+{
+ "fecha": "2026-10-16T00:36:31.587Z",
+ "tipo": "copias-de-productos",
+ "origen": [
+  "wbag"
+ ],
+ "destino": "categoría women-bags y todas sus hijas",
+ "copias": [
+  {
+   "id": "7effe0bd-4477-47b1-98f8-99a658aaa3ab",
+   "slug": "wbag-dior-bobby",
+   "categoria": "dior-bobby",
+   "origen": "wbag"
+  },
+  {
+   "id": "8f87153e-825d-46af-96ed-479835b6381f",
+   "slug": "wbag-dior-book-tote",
+   "categoria": "dior-book-tote",
+   "origen": "wbag"
+  },
+  {
+   "id": "4ceede37-d06f-41d3-8252-00a1af86bf84",
+   "slug": "wbag-dior-caro",
+   "categoria": "dior-caro",
+   "origen": "wbag"
+  },
+  {
+   "id": "968d812b-8056-4a6a-b28b-44a47d1898a5",
+   "slug": "wbag-dior-cigale",
+   "categoria": "dior-cigale",
+   "origen": "wbag"
+  },
+  {
+   "id": "b80524f2-d5d1-4e70-a8bc-7179ce935bed",
+   "slug": "wbag-dior-d-journey",
+   "categoria": "dior-d-journey",
+   "origen": "wbag"
+  },
+  {
+   "id": "9f1bbb6d-389d-4bf8-8c3a-3e043dc0093a",
+   "slug": "wbag-dior-toujours",
+   "categoria": "dior-toujours",
+   "origen": "wbag"
+  },
+  {
+   "id": "e9859aa8-fb70-4505-aced-0ce44b1c93a4",
+   "slug": "wbag-diorly",
+   "categoria": "diorly",
+   "origen": "wbag"
+  },
+  {
+   "id": "d95e6bb4-3ac3-493b-bfe2-77d2a858dbd4",
+   "slug": "wbag-lady-d-joy",
+   "categoria": "lady-d-joy",
+   "origen": "wbag"
+  },
+  {
+   "id": "0e6e0453-2e0f-4fea-9b72-54f3ad8080a6",
+   "slug": "wbag-lady-dior",
+   "categoria": "lady-dior",
+   "origen": "wbag"
+  },
+  {
+   "id": "5309d5e6-6746-4e8c-b0df-8a2a8cfff7f3",
+   "slug": "wbag-montaigne-30",
+   "categoria": "montaigne-30",
+   "origen": "wbag"
+  },
+  {
+   "id": "e911409a-b7a4-4363-b891-f055eeab7602",
+   "slug": "wbag-saddle-bag",
+   "categoria": "saddle-bag",
+   "origen": "wbag"
+  },
+  {
+   "id": "3e366ffc-421d-4eb4-bf13-40a18a79b7b7",
+   "slug": "wbag-women-bag-accessories",
+   "categoria": "women-bag-accessories",
+   "origen": "wbag"
+  },
+  {
+   "id": "b224e292-5f35-4ac7-a72c-dea67e00fb8b",
+   "slug": "wbag-women-bucket-bags",
+   "categoria": "women-bucket-bags",
+   "origen": "wbag"
+  },
+  {
+   "id": "bdeca430-c7ae-4453-a672-659bcba13db7",
+   "slug": "wbag-women-crossbody",
+   "categoria": "women-crossbody",
+   "origen": "wbag"
+  },
+  {
+   "id": "437ce692-506e-4b30-83f6-4a4e82f54ded",
+   "slug": "wbag-women-handbags",
+   "categoria": "women-handbags",
+   "origen": "wbag"
+  },
+  {
+   "id": "fbebfc7d-34f6-46bc-9f03-07dddc6174df",
+   "slug": "wbag-women-mini-bags",
+   "categoria": "women-mini-bags",
+   "origen": "wbag"
+  },
+  {
+   "id": "8ba84e54-1506-4e3d-bf07-c4d109d85e69",
+   "slug": "wbag-women-pouches",
+   "categoria": "women-pouches",
+   "origen": "wbag"
+  },
+  {
+   "id": "9341642b-d24b-4c53-8eab-88ccbbacfa1b",
+   "slug": "wbag-women-totes",
+   "categoria": "women-totes",
+   "origen": "wbag"
+  }
+ ]
+}

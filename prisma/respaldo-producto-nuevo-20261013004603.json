@@ -1,0 +1,20 @@
+{
+ "fecha": "2026-10-13T00:46:03.425Z",
+ "productoId": "54441ff7-d485-4501-850b-58f67ef5db1d",
+ "slug": "intrigo",
+ "nombre": "Intrigo",
+ "categoria": "mules",
+ "variantes": [
+  "6286da2e-8b85-47ef-8a4d-329c21079e5f",
+  "2209142c-c09d-4f11-915c-cac2663ac959",
+  "b1a1cacf-729c-49dc-8a25-ffaf8ef57df5"
+ ],
+ "imagenes": [
+  "15e2c599-29dc-41ec-92ca-e0c9c8a9441e",
+  "3afde346-59f8-4c12-bf44-a1f2fed845b2",
+  "2d00dbf0-382f-45b5-ac32-1e9e536cb8cc",
+  "24c7bc6f-40d4-4438-9f8b-8e0d7aeb0bb1",
+  "18110c51-e7ea-4817-ad62-2dd5fa97aeb2",
+  "bae978f9-3420-4d2d-913f-7cbc94592fdc"
+ ]
+}

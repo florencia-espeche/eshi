@@ -1,0 +1,166 @@
+{
+ "fecha": "2026-10-12T15:30:05.992Z",
+ "propagadoDe": "women-ready-to-wear",
+ "cambios": [
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e11000v142ag62znkr9",
+   "slug": "women-shirts",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e1l0013142aywtgm943",
+   "slug": "women-dresses",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e17000x142axotu51oh",
+   "slug": "women-tops",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e1h0011142agpxzpw5r",
+   "slug": "women-jackets",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e25001b142ai8ovt6m6",
+   "slug": "women-coats",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e1r0015142a3z4swn16",
+   "slug": "women-skirts",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e1v0017142af5zlatpb",
+   "slug": "women-denim",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e1c000z142aqu8iica4",
+   "slug": "women-sweaters",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e200019142ab314kx2r",
+   "slug": "women-trousers",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e29001d142az5rwzua2",
+   "slug": "women-swimsuits",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e11000v142ag62znkr9",
+   "slug": "women-shirts",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e1l0013142aywtgm943",
+   "slug": "women-dresses",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e17000x142axotu51oh",
+   "slug": "women-tops",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e1h0011142agpxzpw5r",
+   "slug": "women-jackets",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e25001b142ai8ovt6m6",
+   "slug": "women-coats",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e1r0015142a3z4swn16",
+   "slug": "women-skirts",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e1v0017142af5zlatpb",
+   "slug": "women-denim",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e1c000z142aqu8iica4",
+   "slug": "women-sweaters",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e200019142ab314kx2r",
+   "slug": "women-trousers",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e29001d142az5rwzua2",
+   "slug": "women-swimsuits",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  }
+ ]
+}

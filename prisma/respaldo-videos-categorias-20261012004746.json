@@ -1,0 +1,30 @@
+{
+ "fecha": "2026-10-12T00:47:46.207Z",
+ "video": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791737192/eshi/videos/categorias-1-8416a978.mp4",
+ "cambios": [
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e2e001f142a5vurev0j",
+   "slug": "women-bags",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e2e001f142a5vurev0j",
+   "slug": "women-bags",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e2e001f142a5vurev0j",
+   "slug": "women-bags",
+   "campo": "menuCard4Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  }
+ ]
+}

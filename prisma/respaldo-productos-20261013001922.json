@@ -1,0 +1,47 @@
+{
+ "fecha": "2026-10-13T00:19:22.965Z",
+ "contenido": "video",
+ "creadas": [],
+ "borradas": [
+  {
+   "id": "cmut1tawu000xhg1pae9bx44b",
+   "productId": "cmut1en3n0001fjpxdds48s49",
+   "url": "https://res.cloudinary.com/drczgbmb0/image/upload/v1791071636/dior/products/ceozaqtbkjzzze3vaykk.jpg",
+   "alt": null,
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": "dior/products/ceozaqtbkjzzze3vaykk",
+   "videoUrl": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791071628/dior/products/videos/lqfwmbafaww2tpofrvyi.mp4"
+  },
+  {
+   "id": "fbd15806-7192-4abc-8951-298cb8f20b81",
+   "productId": "cmut1en3n0001fjpxdds48s49",
+   "url": "https://res.cloudinary.com/drczgbmb0/video/upload/so_0/v1791849425/eshi/videos/video-03a9988f.jpg",
+   "alt": null,
+   "position": 4,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791849425/eshi/videos/video-03a9988f.mp4"
+  },
+  {
+   "id": "4160b751-b675-433b-ad75-9167ece6388a",
+   "productId": "cmut1en3n0001fjpxdds48s49",
+   "url": "https://res.cloudinary.com/drczgbmb0/video/upload/so_0/v1791849425/eshi/videos/video-03a9988f.jpg",
+   "alt": null,
+   "position": 8,
+   "color": "Red",
+   "cloudinaryPublicId": null,
+   "videoUrl": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791849425/eshi/videos/video-03a9988f.mp4"
+  },
+  {
+   "id": "b1a8fc66-80b7-4593-ab44-4cef0302fd1c",
+   "productId": "cmut1en3n0001fjpxdds48s49",
+   "url": "https://res.cloudinary.com/drczgbmb0/video/upload/so_0/v1791849425/eshi/videos/video-03a9988f.jpg",
+   "alt": null,
+   "position": 12,
+   "color": "Yellow",
+   "cloudinaryPublicId": null,
+   "videoUrl": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791849425/eshi/videos/video-03a9988f.mp4"
+  }
+ ]
+}

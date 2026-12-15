@@ -1,0 +1,432 @@
+{
+ "fecha": "2026-10-14T16:45:34.237Z",
+ "seleccion": "categoría women-ballerinas y todas sus hijas",
+ "modo": "forzado",
+ "productos": [
+  {
+   "id": "cmq2jl2z901533n6u57x9zlvj",
+   "name": "Ballerinas",
+   "slug": "test-ballerinas-jsokyg",
+   "description": "A refined piece from the Ballerinas collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Chatitas",
+   "descriptionEs": "Una pieza refinada de la coleccion Chatitas. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 940,
+   "compareAt": null,
+   "categoryId": "cmpyp8e8w003t142a3ajsokyg",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.541Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  }
+ ],
+ "variantes": [
+  {
+   "id": "cmq2jl2za015d3n6uliib33s5",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "35",
+   "color": "Black",
+   "sku": "SKU-jsokyg-35-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015e3n6ups7h8qn4",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "35",
+   "color": "Beige",
+   "sku": "SKU-jsokyg-35-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015f3n6utz0d8yla",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "35",
+   "color": "White",
+   "sku": "SKU-jsokyg-35-WHI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015g3n6u139vmkhq",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "36",
+   "color": "Black",
+   "sku": "SKU-jsokyg-36-BLA",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015h3n6u6c4kki34",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "36",
+   "color": "Beige",
+   "sku": "SKU-jsokyg-36-BEI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015i3n6uw9rv1jbz",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "36",
+   "color": "White",
+   "sku": "SKU-jsokyg-36-WHI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015j3n6uohphs9z7",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "37",
+   "color": "Black",
+   "sku": "SKU-jsokyg-37-BLA",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015k3n6ubjali8pe",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "37",
+   "color": "Beige",
+   "sku": "SKU-jsokyg-37-BEI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015l3n6uj8rdvuq4",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "37",
+   "color": "White",
+   "sku": "SKU-jsokyg-37-WHI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015m3n6uavawef7r",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "38",
+   "color": "Black",
+   "sku": "SKU-jsokyg-38-BLA",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015n3n6ufojrkhdy",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "38",
+   "color": "Beige",
+   "sku": "SKU-jsokyg-38-BEI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015o3n6uln2cttga",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "38",
+   "color": "White",
+   "sku": "SKU-jsokyg-38-WHI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015p3n6udfw0kx9v",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "39",
+   "color": "Black",
+   "sku": "SKU-jsokyg-39-BLA",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015q3n6u7jmf18bk",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "39",
+   "color": "Beige",
+   "sku": "SKU-jsokyg-39-BEI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015r3n6uemjbvpn6",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "39",
+   "color": "White",
+   "sku": "SKU-jsokyg-39-WHI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015s3n6upddg0wpc",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "40",
+   "color": "Black",
+   "sku": "SKU-jsokyg-40-BLA",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015t3n6ue194m37v",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "40",
+   "color": "Beige",
+   "sku": "SKU-jsokyg-40-BEI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015u3n6u0h2kndyk",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "40",
+   "color": "White",
+   "sku": "SKU-jsokyg-40-WHI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015v3n6uvrgkemn6",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "41",
+   "color": "Black",
+   "sku": "SKU-jsokyg-41-BLA",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015w3n6u20vkygkr",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "41",
+   "color": "Beige",
+   "sku": "SKU-jsokyg-41-BEI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015x3n6ulc9m5jz0",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "41",
+   "color": "White",
+   "sku": "SKU-jsokyg-41-WHI",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015y3n6uv4t2kkoz",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "42",
+   "color": "Black",
+   "sku": "SKU-jsokyg-42-BLA",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za015z3n6uc3fnmzj2",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "42",
+   "color": "Beige",
+   "sku": "SKU-jsokyg-42-BEI",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za01603n6uqnf8fguw",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "42",
+   "color": "White",
+   "sku": "SKU-jsokyg-42-WHI",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za01613n6uu8k5a6u8",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "43",
+   "color": "Black",
+   "sku": "SKU-jsokyg-43-BLA",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za01623n6ua30xvg8y",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "43",
+   "color": "Beige",
+   "sku": "SKU-jsokyg-43-BEI",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za01633n6ua75uu6ru",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "43",
+   "color": "White",
+   "sku": "SKU-jsokyg-43-WHI",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za01643n6u5y4rc2rh",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "44",
+   "color": "Black",
+   "sku": "SKU-jsokyg-44-BLA",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za01653n6ux165e36o",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "44",
+   "color": "Beige",
+   "sku": "SKU-jsokyg-44-BEI",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za01663n6um1wefn0o",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "44",
+   "color": "White",
+   "sku": "SKU-jsokyg-44-WHI",
+   "stock": 16,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za01673n6urv7miffb",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "45",
+   "color": "Black",
+   "sku": "SKU-jsokyg-45-BLA",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za01683n6uzrbev2ub",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "45",
+   "color": "Beige",
+   "sku": "SKU-jsokyg-45-BEI",
+   "stock": 16,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2za01693n6ujxwd7u28",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "size": "45",
+   "color": "White",
+   "sku": "SKU-jsokyg-45-WHI",
+   "stock": 17,
+   "price": null
+  }
+ ],
+ "imagenes": [
+  {
+   "id": "cmq2jl2z901543n6uwhfvkvrf",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Ballerinas - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2z901553n6ut8tt4z70",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Ballerinas - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2z901563n6uhbx916k7",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Ballerinas - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2z901573n6uroesf012",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Ballerinas - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2z901583n6utuknk3kl",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Ballerinas - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2z901593n6ujn2dt3gx",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Ballerinas - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2z9015a3n6ux1ro7kk4",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80",
+   "alt": "Ballerinas - White",
+   "position": 6,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2z9015b3n6u8z0kpor7",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "url": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800&q=80",
+   "alt": "Ballerinas - White",
+   "position": 7,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2z9015c3n6uyxzqj69z",
+   "productId": "cmq2jl2z901533n6u57x9zlvj",
+   "url": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80",
+   "alt": "Ballerinas - White",
+   "position": 8,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  }
+ ],
+ "resenas": [],
+ "favoritos": [],
+ "relaciones": [
+  {
+   "id": "cmrfintsi0009oas72e1123uf",
+   "fromId": "cmqmlvkwm00015a2sn22536eo",
+   "toId": "cmq2jl2z901533n6u57x9zlvj",
+   "sortOrder": 6
+  }
+ ],
+ "pedidos": [],
+ "lineasPedido": []
+}

@@ -1,0 +1,511 @@
+{
+ "fecha": "2026-10-14T16:44:06.797Z",
+ "seleccion": "categoría women-loafers y todas sus hijas",
+ "modo": "forzado",
+ "productos": [
+  {
+   "id": "cmq2jl2sh00pz3n6uix9pudpm",
+   "name": "Loafers & Flat Shoes",
+   "slug": "test-loafers-flat-shoes-jstc78",
+   "description": "A refined piece from the Loafers & Flat Shoes collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Mocasines",
+   "descriptionEs": "Una pieza refinada de la coleccion Mocasines. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 2440,
+   "compareAt": null,
+   "categoryId": "cmpyp8e8r003r142ak1jstc78",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.297Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  }
+ ],
+ "variantes": [
+  {
+   "id": "cmq2jl2sh00q93n6ucd3m8z5t",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "35",
+   "color": "Black",
+   "sku": "SKU-jstc78-35-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00qa3n6u98cc8qip",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "35",
+   "color": "Beige",
+   "sku": "SKU-jstc78-35-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00qb3n6u434o5kt2",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "35",
+   "color": "White",
+   "sku": "SKU-jstc78-35-WHI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00qc3n6u1kmp2lon",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "36",
+   "color": "Black",
+   "sku": "SKU-jstc78-36-BLA",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00qd3n6unz2b9zll",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "36",
+   "color": "Beige",
+   "sku": "SKU-jstc78-36-BEI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00qe3n6utqjkdjhd",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "36",
+   "color": "White",
+   "sku": "SKU-jstc78-36-WHI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00qf3n6uzz1xthq9",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "37",
+   "color": "Black",
+   "sku": "SKU-jstc78-37-BLA",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00qg3n6ubselx497",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "37",
+   "color": "Beige",
+   "sku": "SKU-jstc78-37-BEI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00qh3n6up74ey9ru",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "37",
+   "color": "White",
+   "sku": "SKU-jstc78-37-WHI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00qi3n6uw9wdgp7f",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "38",
+   "color": "Black",
+   "sku": "SKU-jstc78-38-BLA",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00qj3n6u2coicfu3",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "38",
+   "color": "Beige",
+   "sku": "SKU-jstc78-38-BEI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00qk3n6ukgg7eb92",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "38",
+   "color": "White",
+   "sku": "SKU-jstc78-38-WHI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00ql3n6ukavxhq5t",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "39",
+   "color": "Black",
+   "sku": "SKU-jstc78-39-BLA",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sh00qm3n6ubp5t8ajm",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "39",
+   "color": "Beige",
+   "sku": "SKU-jstc78-39-BEI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qn3n6um86uo5jz",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "39",
+   "color": "White",
+   "sku": "SKU-jstc78-39-WHI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qo3n6urepy9x1e",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "40",
+   "color": "Black",
+   "sku": "SKU-jstc78-40-BLA",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qp3n6usdrfvwzh",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "40",
+   "color": "Beige",
+   "sku": "SKU-jstc78-40-BEI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qq3n6uha47ymk7",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "40",
+   "color": "White",
+   "sku": "SKU-jstc78-40-WHI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qr3n6uu52my277",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "41",
+   "color": "Black",
+   "sku": "SKU-jstc78-41-BLA",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qs3n6uzib0pzev",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "41",
+   "color": "Beige",
+   "sku": "SKU-jstc78-41-BEI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qt3n6urog561rk",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "41",
+   "color": "White",
+   "sku": "SKU-jstc78-41-WHI",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qu3n6ui4gt646s",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "42",
+   "color": "Black",
+   "sku": "SKU-jstc78-42-BLA",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qv3n6u0l957uzq",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "42",
+   "color": "Beige",
+   "sku": "SKU-jstc78-42-BEI",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qw3n6ujkcsdf03",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "42",
+   "color": "White",
+   "sku": "SKU-jstc78-42-WHI",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qx3n6ucmux7s2i",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "43",
+   "color": "Black",
+   "sku": "SKU-jstc78-43-BLA",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qy3n6uucclkr5j",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "43",
+   "color": "Beige",
+   "sku": "SKU-jstc78-43-BEI",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00qz3n6uukles3r7",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "43",
+   "color": "White",
+   "sku": "SKU-jstc78-43-WHI",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00r03n6uspoybozb",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "44",
+   "color": "Black",
+   "sku": "SKU-jstc78-44-BLA",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00r13n6u0ntkbwqj",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "44",
+   "color": "Beige",
+   "sku": "SKU-jstc78-44-BEI",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00r23n6uq7p36lnp",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "44",
+   "color": "White",
+   "sku": "SKU-jstc78-44-WHI",
+   "stock": 16,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00r33n6uxggzfmxf",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "45",
+   "color": "Black",
+   "sku": "SKU-jstc78-45-BLA",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00r43n6u1u9yjiya",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "45",
+   "color": "Beige",
+   "sku": "SKU-jstc78-45-BEI",
+   "stock": 16,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2si00r53n6uxjz5zujw",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "size": "45",
+   "color": "White",
+   "sku": "SKU-jstc78-45-WHI",
+   "stock": 17,
+   "price": null
+  }
+ ],
+ "imagenes": [
+  {
+   "id": "cmq2jl2sh00q03n6uxpd79dw3",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Loafers & Flat Shoes - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sh00q13n6uh9w4we3i",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Loafers & Flat Shoes - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sh00q23n6ugntvdydo",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Loafers & Flat Shoes - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sh00q33n6uor9yjpa9",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Loafers & Flat Shoes - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sh00q43n6uvominluy",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Loafers & Flat Shoes - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sh00q53n6uaf36l2e6",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Loafers & Flat Shoes - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sh00q63n6uzythbxse",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80",
+   "alt": "Loafers & Flat Shoes - White",
+   "position": 6,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sh00q73n6uwltxdsqg",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "url": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800&q=80",
+   "alt": "Loafers & Flat Shoes - White",
+   "position": 7,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sh00q83n6uiguuquae",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "url": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80",
+   "alt": "Loafers & Flat Shoes - White",
+   "position": 8,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  }
+ ],
+ "resenas": [
+  {
+   "id": "cmtirbqvl000gxftc6wazxptc",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "rating": 3,
+   "title": "maso",
+   "body": "Esta maso. Lo recomiendo maso",
+   "verified": true,
+   "approved": true,
+   "createdAt": "2026-09-01T14:23:06.706Z"
+  }
+ ],
+ "favoritos": [
+  {
+   "id": "cmtiqn76h0001xftcx2921hni",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "createdAt": "2026-09-01T14:04:01.425Z"
+  }
+ ],
+ "relaciones": [
+  {
+   "id": "cmrfintgi0007oas7iqizsggg",
+   "fromId": "cmqmlvkwm00015a2sn22536eo",
+   "toId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "sortOrder": 5
+  }
+ ],
+ "pedidos": [
+  {
+   "id": "cmtiqu0uz0007xftcda890tye",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 10240,
+   "shipping": 0,
+   "total": 10240,
+   "currency": "USD",
+   "displayTotal": null,
+   "mpPaymentId": "pi_3UAsR5HEGetp0Qax0Hd2BygB",
+   "mpStatus": "approved",
+   "emailSentAt": null,
+   "createdAt": "2026-09-01T14:09:19.833Z",
+   "updatedAt": "2026-10-14T00:38:39.769Z",
+   "deliveryStageId": null
+  },
+  {
+   "id": "cmtvubmel0003p541zpyl4hfr",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 2440,
+   "shipping": 0,
+   "total": 2440,
+   "currency": "ARS",
+   "displayTotal": 3696600,
+   "mpPaymentId": "177357182387",
+   "mpStatus": "approved",
+   "emailSentAt": null,
+   "createdAt": "2026-09-10T18:08:00.044Z",
+   "updatedAt": "2026-10-14T00:36:39.773Z",
+   "deliveryStageId": null
+  }
+ ],
+ "lineasPedido": [
+  {
+   "id": "cmtiqu0uz000bxftcccwt4uuq",
+   "orderId": "cmtiqu0uz0007xftcda890tye",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "variantId": "cmq2jl2sh00q93n6ucd3m8z5t",
+   "quantity": 1,
+   "price": 2440
+  },
+  {
+   "id": "cmtiqu0uz000cxftc18u12tcx",
+   "orderId": "cmtiqu0uz0007xftcda890tye",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "variantId": "cmq2jl2si00qo3n6urepy9x1e",
+   "quantity": 1,
+   "price": 2440
+  },
+  {
+   "id": "cmtvubmel0005p5411artpwkl",
+   "orderId": "cmtvubmel0003p541zpyl4hfr",
+   "productId": "cmq2jl2sh00pz3n6uix9pudpm",
+   "variantId": "cmq2jl2sh00qa3n6u98cc8qip",
+   "quantity": 1,
+   "price": 2440
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "fecha": "2026-10-12T01:07:47.968Z",
+ "video": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791737192/eshi/videos/categorias-1-8416a978.mp4",
+ "cambios": [
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8dxr0001142a80g48h0u",
+   "slug": "gifts",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8dxr0001142a80g48h0u",
+   "slug": "gifts",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8dxr0001142a80g48h0u",
+   "slug": "gifts",
+   "campo": "menuCard4Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e01000h142ai9g3gx8q",
+   "slug": "new",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e01000h142ai9g3gx8q",
+   "slug": "new",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e01000h142ai9g3gx8q",
+   "slug": "new",
+   "campo": "menuCard1Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8efd0065142aogsepqiy",
+   "slug": "bags",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8efd0065142aogsepqiy",
+   "slug": "bags",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8efd0065142aogsepqiy",
+   "slug": "bags",
+   "campo": "menuCard4Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8efj0067142a1jon6847",
+   "slug": "jewelry",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8efj0067142a1jon6847",
+   "slug": "jewelry",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8efj0067142a1jon6847",
+   "slug": "jewelry",
+   "campo": "menuCard3Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eis007d142ax2evrh2a",
+   "slug": "home",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eis007d142ax2evrh2a",
+   "slug": "home",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8eis007d142ax2evrh2a",
+   "slug": "home",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ehv0071142a80poxjx6",
+   "slug": "kids",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ehv0071142a80poxjx6",
+   "slug": "kids",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8ehv0071142a80poxjx6",
+   "slug": "kids",
+   "campo": "menuCard2Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9a003z142atnucbf1o",
+   "slug": "men",
+   "campo": "heroVideo1",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9a003z142atnucbf1o",
+   "slug": "men",
+   "campo": "heroVideo2",
+   "antes": "https://www.w3schools.com/html/movie.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e9a003z142atnucbf1o",
+   "slug": "men",
+   "campo": "menuCard1Src",
+   "antes": "https://www.w3schools.com/html/mov_bbb.mp4"
+  }
+ ]
+}

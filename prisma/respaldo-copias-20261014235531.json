@@ -1,0 +1,64 @@
+{
+ "fecha": "2026-10-14T23:55:31.605Z",
+ "tipo": "copias-de-productos",
+ "origen": [
+  "woman-shoe"
+ ],
+ "destino": "categoría women-shoes y todas sus hijas",
+ "copias": [
+  {
+   "id": "ee98b35c-4ad7-4455-9652-5533f2b73e59",
+   "slug": "woman-shoe-hells",
+   "categoria": "hells",
+   "origen": "woman-shoe"
+  },
+  {
+   "id": "47209a3a-106d-4ad5-93f4-1f7d616f4d19",
+   "slug": "woman-shoe-mules",
+   "categoria": "mules",
+   "origen": "woman-shoe"
+  },
+  {
+   "id": "f443a5b0-c5e7-436a-99d3-13942d6aef51",
+   "slug": "woman-shoe-women-ballerinas",
+   "categoria": "women-ballerinas",
+   "origen": "woman-shoe"
+  },
+  {
+   "id": "30d9626a-6170-4339-9c8a-84db4d80bfbc",
+   "slug": "woman-shoe-women-boots",
+   "categoria": "women-boots",
+   "origen": "woman-shoe"
+  },
+  {
+   "id": "05a8e9e5-007c-4789-b817-08cc3efeafe5",
+   "slug": "woman-shoe-women-loafers",
+   "categoria": "women-loafers",
+   "origen": "woman-shoe"
+  },
+  {
+   "id": "6a7122f2-4dd2-4720-b463-2973f9c009bd",
+   "slug": "woman-shoe-women-pumps",
+   "categoria": "women-pumps",
+   "origen": "woman-shoe"
+  },
+  {
+   "id": "d867f531-aa7e-4a71-a1e4-3b8a9fb50729",
+   "slug": "woman-shoe-women-sandals",
+   "categoria": "women-sandals",
+   "origen": "woman-shoe"
+  },
+  {
+   "id": "25b64a6b-ce13-4eaf-8755-c4d0510f04d3",
+   "slug": "woman-shoe-women-sneakers",
+   "categoria": "women-sneakers",
+   "origen": "woman-shoe"
+  },
+  {
+   "id": "8dca5a9d-e20a-415e-bc37-afb86dd5c6d9",
+   "slug": "woman-shoe-zanotti",
+   "categoria": "zanotti",
+   "origen": "woman-shoe"
+  }
+ ]
+}

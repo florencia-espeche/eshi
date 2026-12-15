@@ -1,0 +1,318 @@
+// Países (ISO 3166-1 alpha-2) con su nombre en español y en inglés. Archivo generado: se usa igual en el sitio y en la app.
+// El valor que se guarda en la dirección es el código ("AR", "GB"...). Las direcciones viejas que tienen el
+// nombre escrito a mano ("Argentina", "arg") se siguen entendiendo gracias a normalizeCountry().
+
+export interface Country { code: string; es: string; en: string }
+
+export const COUNTRIES: Country[] = [
+  { code: "AD", es: "Andorra", en: "Andorra" },
+  { code: "AE", es: "Emiratos Árabes Unidos", en: "United Arab Emirates" },
+  { code: "AF", es: "Afganistán", en: "Afghanistan" },
+  { code: "AG", es: "Antigua y Barbuda", en: "Antigua & Barbuda" },
+  { code: "AI", es: "Anguila", en: "Anguilla" },
+  { code: "AL", es: "Albania", en: "Albania" },
+  { code: "AM", es: "Armenia", en: "Armenia" },
+  { code: "AO", es: "Angola", en: "Angola" },
+  { code: "AQ", es: "Antártida", en: "Antarctica" },
+  { code: "AR", es: "Argentina", en: "Argentina" },
+  { code: "AS", es: "Samoa Americana", en: "American Samoa" },
+  { code: "AT", es: "Austria", en: "Austria" },
+  { code: "AU", es: "Australia", en: "Australia" },
+  { code: "AW", es: "Aruba", en: "Aruba" },
+  { code: "AX", es: "Islas Åland", en: "Åland Islands" },
+  { code: "AZ", es: "Azerbaiyán", en: "Azerbaijan" },
+  { code: "BA", es: "Bosnia-Herzegovina", en: "Bosnia & Herzegovina" },
+  { code: "BB", es: "Barbados", en: "Barbados" },
+  { code: "BD", es: "Bangladés", en: "Bangladesh" },
+  { code: "BE", es: "Bélgica", en: "Belgium" },
+  { code: "BF", es: "Burkina Faso", en: "Burkina Faso" },
+  { code: "BG", es: "Bulgaria", en: "Bulgaria" },
+  { code: "BH", es: "Baréin", en: "Bahrain" },
+  { code: "BI", es: "Burundi", en: "Burundi" },
+  { code: "BJ", es: "Benín", en: "Benin" },
+  { code: "BL", es: "San Bartolomé", en: "St. Barthélemy" },
+  { code: "BM", es: "Bermudas", en: "Bermuda" },
+  { code: "BN", es: "Brunéi", en: "Brunei" },
+  { code: "BO", es: "Bolivia", en: "Bolivia" },
+  { code: "BQ", es: "Caribe neerlandés", en: "Caribbean Netherlands" },
+  { code: "BR", es: "Brasil", en: "Brazil" },
+  { code: "BS", es: "Bahamas", en: "Bahamas" },
+  { code: "BT", es: "Bután", en: "Bhutan" },
+  { code: "BV", es: "Isla Bouvet", en: "Bouvet Island" },
+  { code: "BW", es: "Botsuana", en: "Botswana" },
+  { code: "BY", es: "Bielorrusia", en: "Belarus" },
+  { code: "BZ", es: "Belice", en: "Belize" },
+  { code: "CA", es: "Canadá", en: "Canada" },
+  { code: "CC", es: "Islas Cocos", en: "Cocos (Keeling) Islands" },
+  { code: "CD", es: "República Democrática del Congo", en: "Congo - Kinshasa" },
+  { code: "CF", es: "República Centroafricana", en: "Central African Republic" },
+  { code: "CG", es: "República del Congo", en: "Congo - Brazzaville" },
+  { code: "CH", es: "Suiza", en: "Switzerland" },
+  { code: "CI", es: "Costa de Marfil", en: "Côte d’Ivoire" },
+  { code: "CK", es: "Islas Cook", en: "Cook Islands" },
+  { code: "CL", es: "Chile", en: "Chile" },
+  { code: "CM", es: "Camerún", en: "Cameroon" },
+  { code: "CN", es: "China", en: "China" },
+  { code: "CO", es: "Colombia", en: "Colombia" },
+  { code: "CR", es: "Costa Rica", en: "Costa Rica" },
+  { code: "CU", es: "Cuba", en: "Cuba" },
+  { code: "CV", es: "Cabo Verde", en: "Cape Verde" },
+  { code: "CW", es: "Curazao", en: "Curaçao" },
+  { code: "CX", es: "Isla de Navidad", en: "Christmas Island" },
+  { code: "CY", es: "Chipre", en: "Cyprus" },
+  { code: "CZ", es: "Chequia", en: "Czechia" },
+  { code: "DE", es: "Alemania", en: "Germany" },
+  { code: "DJ", es: "Yibuti", en: "Djibouti" },
+  { code: "DK", es: "Dinamarca", en: "Denmark" },
+  { code: "DM", es: "Dominica", en: "Dominica" },
+  { code: "DO", es: "República Dominicana", en: "Dominican Republic" },
+  { code: "DZ", es: "Argelia", en: "Algeria" },
+  { code: "EC", es: "Ecuador", en: "Ecuador" },
+  { code: "EE", es: "Estonia", en: "Estonia" },
+  { code: "EG", es: "Egipto", en: "Egypt" },
+  { code: "EH", es: "Sáhara Occidental", en: "Western Sahara" },
+  { code: "ER", es: "Eritrea", en: "Eritrea" },
+  { code: "ES", es: "España", en: "Spain" },
+  { code: "ET", es: "Etiopía", en: "Ethiopia" },
+  { code: "FI", es: "Finlandia", en: "Finland" },
+  { code: "FJ", es: "Fiyi", en: "Fiji" },
+  { code: "FK", es: "Islas Malvinas", en: "Falkland Islands" },
+  { code: "FM", es: "Micronesia", en: "Micronesia" },
+  { code: "FO", es: "Islas Feroe", en: "Faroe Islands" },
+  { code: "FR", es: "Francia", en: "France" },
+  { code: "GA", es: "Gabón", en: "Gabon" },
+  { code: "GB", es: "Reino Unido", en: "United Kingdom" },
+  { code: "GD", es: "Granada", en: "Grenada" },
+  { code: "GE", es: "Georgia", en: "Georgia" },
+  { code: "GF", es: "Guayana Francesa", en: "French Guiana" },
+  { code: "GG", es: "Guernesey", en: "Guernsey" },
+  { code: "GH", es: "Ghana", en: "Ghana" },
+  { code: "GI", es: "Gibraltar", en: "Gibraltar" },
+  { code: "GL", es: "Groenlandia", en: "Greenland" },
+  { code: "GM", es: "Gambia", en: "Gambia" },
+  { code: "GN", es: "Guinea", en: "Guinea" },
+  { code: "GP", es: "Guadalupe", en: "Guadeloupe" },
+  { code: "GQ", es: "Guinea Ecuatorial", en: "Equatorial Guinea" },
+  { code: "GR", es: "Grecia", en: "Greece" },
+  { code: "GS", es: "Islas Georgia del Sur y Sándwich del Sur", en: "South Georgia & South Sandwich Islands" },
+  { code: "GT", es: "Guatemala", en: "Guatemala" },
+  { code: "GU", es: "Guam", en: "Guam" },
+  { code: "GW", es: "Guinea-Bisáu", en: "Guinea-Bissau" },
+  { code: "GY", es: "Guyana", en: "Guyana" },
+  { code: "HK", es: "Hong Kong", en: "Hong Kong" },
+  { code: "HM", es: "Islas Heard y McDonald", en: "Heard & McDonald Islands" },
+  { code: "HN", es: "Honduras", en: "Honduras" },
+  { code: "HR", es: "Croacia", en: "Croatia" },
+  { code: "HT", es: "Haití", en: "Haiti" },
+  { code: "HU", es: "Hungría", en: "Hungary" },
+  { code: "ID", es: "Indonesia", en: "Indonesia" },
+  { code: "IE", es: "Irlanda", en: "Ireland" },
+  { code: "IL", es: "Israel", en: "Israel" },
+  { code: "IM", es: "Isla de Man", en: "Isle of Man" },
+  { code: "IN", es: "India", en: "India" },
+  { code: "IO", es: "Territorio Británico del Océano Índico", en: "British Indian Ocean Territory" },
+  { code: "IQ", es: "Irak", en: "Iraq" },
+  { code: "IR", es: "Irán", en: "Iran" },
+  { code: "IS", es: "Islandia", en: "Iceland" },
+  { code: "IT", es: "Italia", en: "Italy" },
+  { code: "JE", es: "Jersey", en: "Jersey" },
+  { code: "JM", es: "Jamaica", en: "Jamaica" },
+  { code: "JO", es: "Jordania", en: "Jordan" },
+  { code: "JP", es: "Japón", en: "Japan" },
+  { code: "KE", es: "Kenia", en: "Kenya" },
+  { code: "KG", es: "Kirguistán", en: "Kyrgyzstan" },
+  { code: "KH", es: "Camboya", en: "Cambodia" },
+  { code: "KI", es: "Kiribati", en: "Kiribati" },
+  { code: "KM", es: "Comoras", en: "Comoros" },
+  { code: "KN", es: "San Cristóbal y Nieves", en: "St. Kitts & Nevis" },
+  { code: "KP", es: "Corea del Norte", en: "North Korea" },
+  { code: "KR", es: "Corea del Sur", en: "South Korea" },
+  { code: "KW", es: "Kuwait", en: "Kuwait" },
+  { code: "KY", es: "Islas Caimán", en: "Cayman Islands" },
+  { code: "KZ", es: "Kazajistán", en: "Kazakhstan" },
+  { code: "LA", es: "Laos", en: "Laos" },
+  { code: "LB", es: "Líbano", en: "Lebanon" },
+  { code: "LC", es: "Santa Lucía", en: "St. Lucia" },
+  { code: "LI", es: "Liechtenstein", en: "Liechtenstein" },
+  { code: "LK", es: "Sri Lanka", en: "Sri Lanka" },
+  { code: "LR", es: "Liberia", en: "Liberia" },
+  { code: "LS", es: "Lesoto", en: "Lesotho" },
+  { code: "LT", es: "Lituania", en: "Lithuania" },
+  { code: "LU", es: "Luxemburgo", en: "Luxembourg" },
+  { code: "LV", es: "Letonia", en: "Latvia" },
+  { code: "LY", es: "Libia", en: "Libya" },
+  { code: "MA", es: "Marruecos", en: "Morocco" },
+  { code: "MC", es: "Mónaco", en: "Monaco" },
+  { code: "MD", es: "Moldavia", en: "Moldova" },
+  { code: "ME", es: "Montenegro", en: "Montenegro" },
+  { code: "MF", es: "San Martín", en: "St. Martin" },
+  { code: "MG", es: "Madagascar", en: "Madagascar" },
+  { code: "MH", es: "Islas Marshall", en: "Marshall Islands" },
+  { code: "MK", es: "Macedonia del Norte", en: "North Macedonia" },
+  { code: "ML", es: "Mali", en: "Mali" },
+  { code: "MM", es: "Myanmar (Birmania)", en: "Myanmar (Burma)" },
+  { code: "MN", es: "Mongolia", en: "Mongolia" },
+  { code: "MO", es: "Macao", en: "Macao" },
+  { code: "MP", es: "Islas Marianas del Norte", en: "Northern Mariana Islands" },
+  { code: "MQ", es: "Martinica", en: "Martinique" },
+  { code: "MR", es: "Mauritania", en: "Mauritania" },
+  { code: "MS", es: "Montserrat", en: "Montserrat" },
+  { code: "MT", es: "Malta", en: "Malta" },
+  { code: "MU", es: "Mauricio", en: "Mauritius" },
+  { code: "MV", es: "Maldivas", en: "Maldives" },
+  { code: "MW", es: "Malaui", en: "Malawi" },
+  { code: "MX", es: "México", en: "Mexico" },
+  { code: "MY", es: "Malasia", en: "Malaysia" },
+  { code: "MZ", es: "Mozambique", en: "Mozambique" },
+  { code: "NA", es: "Namibia", en: "Namibia" },
+  { code: "NC", es: "Nueva Caledonia", en: "New Caledonia" },
+  { code: "NE", es: "Níger", en: "Niger" },
+  { code: "NF", es: "Isla Norfolk", en: "Norfolk Island" },
+  { code: "NG", es: "Nigeria", en: "Nigeria" },
+  { code: "NI", es: "Nicaragua", en: "Nicaragua" },
+  { code: "NL", es: "Países Bajos", en: "Netherlands" },
+  { code: "NO", es: "Noruega", en: "Norway" },
+  { code: "NP", es: "Nepal", en: "Nepal" },
+  { code: "NR", es: "Nauru", en: "Nauru" },
+  { code: "NU", es: "Niue", en: "Niue" },
+  { code: "NZ", es: "Nueva Zelanda", en: "New Zealand" },
+  { code: "OM", es: "Omán", en: "Oman" },
+  { code: "PA", es: "Panamá", en: "Panama" },
+  { code: "PE", es: "Perú", en: "Peru" },
+  { code: "PF", es: "Polinesia Francesa", en: "French Polynesia" },
+  { code: "PG", es: "Papúa Nueva Guinea", en: "Papua New Guinea" },
+  { code: "PH", es: "Filipinas", en: "Philippines" },
+  { code: "PK", es: "Pakistán", en: "Pakistan" },
+  { code: "PL", es: "Polonia", en: "Poland" },
+  { code: "PM", es: "San Pedro y Miquelón", en: "St. Pierre & Miquelon" },
+  { code: "PN", es: "Islas Pitcairn", en: "Pitcairn Islands" },
+  { code: "PR", es: "Puerto Rico", en: "Puerto Rico" },
+  { code: "PS", es: "Territorios Palestinos", en: "Palestinian Territories" },
+  { code: "PT", es: "Portugal", en: "Portugal" },
+  { code: "PW", es: "Palaos", en: "Palau" },
+  { code: "PY", es: "Paraguay", en: "Paraguay" },
+  { code: "QA", es: "Catar", en: "Qatar" },
+  { code: "RE", es: "Reunión", en: "Réunion" },
+  { code: "RO", es: "Rumania", en: "Romania" },
+  { code: "RS", es: "Serbia", en: "Serbia" },
+  { code: "RU", es: "Rusia", en: "Russia" },
+  { code: "RW", es: "Ruanda", en: "Rwanda" },
+  { code: "SA", es: "Arabia Saudita", en: "Saudi Arabia" },
+  { code: "SB", es: "Islas Salomón", en: "Solomon Islands" },
+  { code: "SC", es: "Seychelles", en: "Seychelles" },
+  { code: "SD", es: "Sudán", en: "Sudan" },
+  { code: "SE", es: "Suecia", en: "Sweden" },
+  { code: "SG", es: "Singapur", en: "Singapore" },
+  { code: "SH", es: "Santa Elena", en: "St. Helena" },
+  { code: "SI", es: "Eslovenia", en: "Slovenia" },
+  { code: "SJ", es: "Svalbard y Jan Mayen", en: "Svalbard & Jan Mayen" },
+  { code: "SK", es: "Eslovaquia", en: "Slovakia" },
+  { code: "SL", es: "Sierra Leona", en: "Sierra Leone" },
+  { code: "SM", es: "San Marino", en: "San Marino" },
+  { code: "SN", es: "Senegal", en: "Senegal" },
+  { code: "SO", es: "Somalia", en: "Somalia" },
+  { code: "SR", es: "Surinam", en: "Suriname" },
+  { code: "SS", es: "Sudán del Sur", en: "South Sudan" },
+  { code: "ST", es: "Santo Tomé y Príncipe", en: "São Tomé & Príncipe" },
+  { code: "SV", es: "El Salvador", en: "El Salvador" },
+  { code: "SX", es: "Sint Maarten", en: "Sint Maarten" },
+  { code: "SY", es: "Siria", en: "Syria" },
+  { code: "SZ", es: "Esuatini", en: "Eswatini" },
+  { code: "TC", es: "Islas Turcas y Caicos", en: "Turks & Caicos Islands" },
+  { code: "TD", es: "Chad", en: "Chad" },
+  { code: "TF", es: "Territorios Australes Franceses", en: "French Southern Territories" },
+  { code: "TG", es: "Togo", en: "Togo" },
+  { code: "TH", es: "Tailandia", en: "Thailand" },
+  { code: "TJ", es: "Tayikistán", en: "Tajikistan" },
+  { code: "TK", es: "Tokelau", en: "Tokelau" },
+  { code: "TL", es: "Timor Oriental", en: "Timor-Leste" },
+  { code: "TM", es: "Turkmenistán", en: "Turkmenistan" },
+  { code: "TN", es: "Túnez", en: "Tunisia" },
+  { code: "TO", es: "Tonga", en: "Tonga" },
+  { code: "TR", es: "Turquía", en: "Türkiye" },
+  { code: "TT", es: "Trinidad y Tobago", en: "Trinidad & Tobago" },
+  { code: "TV", es: "Tuvalu", en: "Tuvalu" },
+  { code: "TW", es: "Taiwán", en: "Taiwan" },
+  { code: "TZ", es: "Tanzania", en: "Tanzania" },
+  { code: "UA", es: "Ucrania", en: "Ukraine" },
+  { code: "UG", es: "Uganda", en: "Uganda" },
+  { code: "UM", es: "Islas Ultramarinas de EE.UU.", en: "U.S. Outlying Islands" },
+  { code: "US", es: "Estados Unidos", en: "United States" },
+  { code: "UY", es: "Uruguay", en: "Uruguay" },
+  { code: "UZ", es: "Uzbekistán", en: "Uzbekistan" },
+  { code: "VA", es: "Ciudad del Vaticano", en: "Vatican City" },
+  { code: "VC", es: "San Vicente y las Granadinas", en: "St. Vincent & Grenadines" },
+  { code: "VE", es: "Venezuela", en: "Venezuela" },
+  { code: "VG", es: "Islas Vírgenes Británicas", en: "British Virgin Islands" },
+  { code: "VI", es: "Islas Vírgenes de EE. UU.", en: "U.S. Virgin Islands" },
+  { code: "VN", es: "Vietnam", en: "Vietnam" },
+  { code: "VU", es: "Vanuatu", en: "Vanuatu" },
+  { code: "WF", es: "Wallis y Futuna", en: "Wallis & Futuna" },
+  { code: "WS", es: "Samoa", en: "Samoa" },
+  { code: "YE", es: "Yemen", en: "Yemen" },
+  { code: "YT", es: "Mayotte", en: "Mayotte" },
+  { code: "ZA", es: "Sudáfrica", en: "South Africa" },
+  { code: "ZM", es: "Zambia", en: "Zambia" },
+  { code: "ZW", es: "Zimbabue", en: "Zimbabwe" },
+  { code: "XK", es: "Kosovo", en: "Kosovo" },
+]
+
+// Orden alfabético ya calculado (por nombre en cada idioma), así no hace falta Intl en el teléfono.
+const ORDER_ES: string[] = ["AF","AL","DE","AD","AO","AI","AQ","AG","SA","DZ","AR","AM","AW","AU","AT","AZ","BS","BD","BB","BH","BE","BZ","BJ","BM","BY","BO","BA","BW","BR","BN","BG","BF","BI","BT","CV","KH","CM","CA","BQ","QA","TD","CZ","CL","CN","CY","VA","CO","KM","KP","KR","CI","CR","HR","CU","CW","DK","DM","EC","EG","SV","AE","ER","SK","SI","ES","US","EE","SZ","ET","PH","FI","FJ","FR","GA","GM","GE","GH","GI","GD","GR","GL","GP","GU","GT","GF","GG","GN","GQ","GW","GY","HT","HN","HK","HU","IN","ID","IQ","IR","IE","BV","IM","CX","NF","IS","AX","KY","CC","CK","FO","GS","HM","FK","MP","MH","PN","SB","TC","UM","VG","VI","IL","IT","JM","JP","JE","JO","KZ","KE","KG","KI","XK","KW","LA","LS","LV","LB","LR","LY","LI","LT","LU","MO","MK","MG","MY","MW","MV","ML","MT","MA","MQ","MU","MR","YT","MX","FM","MD","MC","MN","ME","MS","MZ","MM","NA","NR","NP","NI","NE","NG","NU","NO","NC","NZ","OM","NL","PK","PW","PA","PG","PY","PE","PF","PL","PT","PR","GB","CF","CG","CD","DO","RE","RW","RO","RU","EH","WS","AS","BL","KN","SM","MF","PM","VC","SH","LC","ST","SN","RS","SC","SL","SG","SX","SY","SO","LK","ZA","SD","SS","SE","CH","SR","SJ","TH","TW","TZ","TJ","IO","TF","PS","TL","TG","TK","TO","TT","TN","TM","TR","TV","UA","UG","UY","UZ","VU","VE","VN","WF","YE","DJ","ZM","ZW"]
+const ORDER_EN: string[] = ["AF","AX","AL","DZ","AS","AD","AO","AI","AQ","AG","AR","AM","AW","AU","AT","AZ","BS","BH","BD","BB","BY","BE","BZ","BJ","BM","BT","BO","BA","BW","BV","BR","IO","VG","BN","BG","BF","BI","KH","CM","CA","CV","BQ","KY","CF","TD","CL","CN","CX","CC","CO","KM","CG","CD","CK","CR","CI","HR","CU","CW","CY","CZ","DK","DJ","DM","DO","EC","EG","SV","GQ","ER","EE","SZ","ET","FK","FO","FJ","FI","FR","GF","PF","TF","GA","GM","GE","DE","GH","GI","GR","GL","GD","GP","GU","GT","GG","GN","GW","GY","HT","HM","HN","HK","HU","IS","IN","ID","IR","IQ","IE","IM","IL","IT","JM","JP","JE","JO","KZ","KE","KI","XK","KW","KG","LA","LV","LB","LS","LR","LY","LI","LT","LU","MO","MG","MW","MY","MV","ML","MT","MH","MQ","MR","MU","YT","MX","FM","MD","MC","MN","ME","MS","MA","MZ","MM","NA","NR","NP","NL","NC","NZ","NI","NE","NG","NU","NF","KP","MK","MP","NO","OM","PK","PW","PS","PA","PG","PY","PE","PH","PN","PL","PT","PR","QA","RE","RO","RU","RW","WS","SM","ST","SA","SN","RS","SC","SL","SG","SX","SK","SI","SB","SO","ZA","GS","KR","SS","ES","LK","BL","SH","KN","LC","MF","PM","VC","SD","SR","SJ","SE","CH","SY","TW","TJ","TZ","TH","TL","TG","TK","TO","TT","TN","TR","TM","TC","TV","UM","VI","UG","UA","AE","GB","US","UY","UZ","VU","VA","VE","VN","WF","EH","YE","ZM","ZW"]
+
+const BY_CODE: Record<string, Country> = {}
+for (const c of COUNTRIES) BY_CODE[c.code] = c
+
+/** Todos los países ordenados alfabéticamente según el idioma. */
+export function countryOptions(lang: string): Country[] {
+  return (lang === 'es' ? ORDER_ES : ORDER_EN).map(code => BY_CODE[code])
+}
+
+/** Minúsculas y sin acentos ni signos, para comparar lo que escribió una persona. */
+export function normalizeText(s: string): string {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+}
+
+// Nombres que la gente escribe a mano y no coinciden con el oficial
+const ALIASES: Record<string, string> = {
+  'uk': 'GB', 'u k': 'GB', 'great britain': 'GB', 'gran bretana': 'GB', 'england': 'GB', 'inglaterra': 'GB', 'escocia': 'GB', 'scotland': 'GB', 'gales': 'GB', 'wales': 'GB',
+  'usa': 'US', 'u s a': 'US', 'us': 'US', 'eeuu': 'US', 'ee uu': 'US', 'united states of america': 'US', 'estados unidos de america': 'US', 'america': 'US',
+  'mejico': 'MX', 'holanda': 'NL', 'paises bajos': 'NL', 'netherlands': 'NL', 'the netherlands': 'NL', 'republica checa': 'CZ', 'czech republic': 'CZ',
+  'corea': 'KR', 'south korea': 'KR', 'korea': 'KR', 'rusia': 'RU', 'russia': 'RU', 'espana': 'ES', 'spain': 'ES', 'italia': 'IT', 'alemania': 'DE', 'germany': 'DE',
+  'francia': 'FR', 'suiza': 'CH', 'switzerland': 'CH', 'brasil': 'BR', 'brazil': 'BR', 'turquia': 'TR', 'turkey': 'TR', 'emiratos': 'AE', 'dubai': 'AE', 'uae': 'AE',
+  'islas falkland': 'FK', 'falklands': 'FK', 'malvinas': 'FK', 'birmania': 'MM', 'burma': 'MM', 'costa de marfil': 'CI', 'ivory coast': 'CI', 'china continental': 'CN',
+}
+
+const BY_NAME: Record<string, string> = {}
+for (const c of COUNTRIES) { BY_NAME[normalizeText(c.es)] = c.code; BY_NAME[normalizeText(c.en)] = c.code }
+
+/** Devuelve el código ISO ("AR") de lo que se le pase (un código, el nombre en español o en inglés, o un alias), o '' si no lo reconoce. */
+export function normalizeCountry(value: string | null | undefined): string {
+  if (!value) return ''
+  const raw = value.trim()
+  if (/^[A-Za-z]{2}$/.test(raw) && BY_CODE[raw.toUpperCase()]) return raw.toUpperCase()
+  const key = normalizeText(raw)
+  return BY_NAME[key] ?? ALIASES[key] ?? ''
+}
+
+/** Nombre para mostrar. Si no se reconoce lo guardado (texto viejo escrito a mano), se muestra tal cual. */
+export function countryName(value: string | null | undefined, lang: string): string {
+  if (!value) return ''
+  const code = normalizeCountry(value)
+  if (!code) return value
+  return lang === 'es' ? BY_CODE[code].es : BY_CODE[code].en
+}
+
+const ALIAS_KEYS_BY_CODE: Record<string, string[]> = {}
+for (const [k, code] of Object.entries(ALIASES)) (ALIAS_KEYS_BY_CODE[code] ??= []).push(k)
+
+/** Filtra para un buscador: ignora acentos y mayúsculas, y busca en ambos idiomas, en el código y en los alias ("turkey", "usa", "holanda"). */
+export function searchCountries(query: string, lang: string): Country[] {
+  const all = countryOptions(lang)
+  const q = normalizeText(query)
+  if (!q) return all
+  return all.filter(c =>
+    normalizeText(c.es).includes(q) || normalizeText(c.en).includes(q) || c.code.toLowerCase() === q ||
+    (ALIAS_KEYS_BY_CODE[c.code] ?? []).some(a => a.includes(q)))
+}

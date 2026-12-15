@@ -1,0 +1,432 @@
+{
+ "fecha": "2026-10-14T16:46:38.694Z",
+ "seleccion": "categoría women-sneakers y todas sus hijas",
+ "modo": "forzado",
+ "productos": [
+  {
+   "id": "cmq2jl32301cb3n6ucxuym9wv",
+   "name": "Sneakers",
+   "slug": "test-sneakers-e1748r",
+   "description": "A refined piece from the Sneakers collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Zapatillas Mujer",
+   "descriptionEs": "Una pieza refinada de la coleccion Zapatillas Mujer. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 3940,
+   "compareAt": null,
+   "categoryId": "cmpyp8e92003v142ajxe1748r",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.644Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  }
+ ],
+ "variantes": [
+  {
+   "id": "cmq2jl32401cl3n6usbkzg0rp",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "35",
+   "color": "Black",
+   "sku": "SKU-e1748r-35-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401cm3n6u9569cwgm",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "35",
+   "color": "Beige",
+   "sku": "SKU-e1748r-35-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401cn3n6usfo4o57d",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "35",
+   "color": "White",
+   "sku": "SKU-e1748r-35-WHI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401co3n6uawxe3wax",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "36",
+   "color": "Black",
+   "sku": "SKU-e1748r-36-BLA",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401cp3n6u5uf3wnne",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "36",
+   "color": "Beige",
+   "sku": "SKU-e1748r-36-BEI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401cq3n6u3ovnqj2r",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "36",
+   "color": "White",
+   "sku": "SKU-e1748r-36-WHI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401cr3n6uwqf5j9fa",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "37",
+   "color": "Black",
+   "sku": "SKU-e1748r-37-BLA",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401cs3n6u6f5u4mv1",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "37",
+   "color": "Beige",
+   "sku": "SKU-e1748r-37-BEI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401ct3n6uufpfcfid",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "37",
+   "color": "White",
+   "sku": "SKU-e1748r-37-WHI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401cu3n6us09igysb",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "38",
+   "color": "Black",
+   "sku": "SKU-e1748r-38-BLA",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401cv3n6u67o29xti",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "38",
+   "color": "Beige",
+   "sku": "SKU-e1748r-38-BEI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401cw3n6udit4pn3s",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "38",
+   "color": "White",
+   "sku": "SKU-e1748r-38-WHI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401cx3n6ureadx59g",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "39",
+   "color": "Black",
+   "sku": "SKU-e1748r-39-BLA",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401cy3n6uj545j67j",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "39",
+   "color": "Beige",
+   "sku": "SKU-e1748r-39-BEI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401cz3n6uae6fmal3",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "39",
+   "color": "White",
+   "sku": "SKU-e1748r-39-WHI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401d03n6u29clsose",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "40",
+   "color": "Black",
+   "sku": "SKU-e1748r-40-BLA",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401d13n6u7rjde9e3",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "40",
+   "color": "Beige",
+   "sku": "SKU-e1748r-40-BEI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401d23n6ukwx76u6n",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "40",
+   "color": "White",
+   "sku": "SKU-e1748r-40-WHI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401d33n6u8ci5awjy",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "41",
+   "color": "Black",
+   "sku": "SKU-e1748r-41-BLA",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401d43n6u0c5cefsh",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "41",
+   "color": "Beige",
+   "sku": "SKU-e1748r-41-BEI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401d53n6utr7f7lgu",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "41",
+   "color": "White",
+   "sku": "SKU-e1748r-41-WHI",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401d63n6ua3pkj4o6",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "42",
+   "color": "Black",
+   "sku": "SKU-e1748r-42-BLA",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401d73n6uqjhoz8bw",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "42",
+   "color": "Beige",
+   "sku": "SKU-e1748r-42-BEI",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401d83n6uofxzd051",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "42",
+   "color": "White",
+   "sku": "SKU-e1748r-42-WHI",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401d93n6uzpu4kt4q",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "43",
+   "color": "Black",
+   "sku": "SKU-e1748r-43-BLA",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401da3n6uq3xg7f26",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "43",
+   "color": "Beige",
+   "sku": "SKU-e1748r-43-BEI",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401db3n6uwt65c5mt",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "43",
+   "color": "White",
+   "sku": "SKU-e1748r-43-WHI",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401dc3n6uwtptbp9c",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "44",
+   "color": "Black",
+   "sku": "SKU-e1748r-44-BLA",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401dd3n6u5mpgecyv",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "44",
+   "color": "Beige",
+   "sku": "SKU-e1748r-44-BEI",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401de3n6uvc9bb69v",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "44",
+   "color": "White",
+   "sku": "SKU-e1748r-44-WHI",
+   "stock": 16,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401df3n6ufzm3fqqo",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "45",
+   "color": "Black",
+   "sku": "SKU-e1748r-45-BLA",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401dg3n6u4s75mg2q",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "45",
+   "color": "Beige",
+   "sku": "SKU-e1748r-45-BEI",
+   "stock": 16,
+   "price": null
+  },
+  {
+   "id": "cmq2jl32401dh3n6uq4szs4ub",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "size": "45",
+   "color": "White",
+   "sku": "SKU-e1748r-45-WHI",
+   "stock": 17,
+   "price": null
+  }
+ ],
+ "imagenes": [
+  {
+   "id": "cmq2jl32401cc3n6u07ybah2c",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Sneakers - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl32401cd3n6ukyim7vb2",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Sneakers - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl32401ce3n6u0w5m6neb",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Sneakers - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl32401cf3n6u53n45y05",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Sneakers - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl32401cg3n6uvfbgyouh",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Sneakers - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl32401ch3n6uaxbrjf1b",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Sneakers - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl32401ci3n6ug76uqu90",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80",
+   "alt": "Sneakers - White",
+   "position": 6,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl32401cj3n6udffmlzng",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "url": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800&q=80",
+   "alt": "Sneakers - White",
+   "position": 7,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl32401ck3n6ubfv1l8ey",
+   "productId": "cmq2jl32301cb3n6ucxuym9wv",
+   "url": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80",
+   "alt": "Sneakers - White",
+   "position": 8,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  }
+ ],
+ "resenas": [],
+ "favoritos": [],
+ "relaciones": [
+  {
+   "id": "cmrfinu4f000boas7lmegfdbo",
+   "fromId": "cmqmlvkwm00015a2sn22536eo",
+   "toId": "cmq2jl32301cb3n6ucxuym9wv",
+   "sortOrder": 7
+  }
+ ],
+ "pedidos": [],
+ "lineasPedido": []
+}

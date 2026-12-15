@@ -1,0 +1,613 @@
+{
+ "fecha": "2026-10-14T01:40:56.794Z",
+ "seleccion": "categoría new y todas sus hijas",
+ "productos": [
+  {
+   "id": "cmq2jl2np00d13n6upb0k41c5",
+   "name": "New for Him",
+   "slug": "test-new-for-him-aba61a",
+   "description": "A refined piece from the New for Him collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Novedades para El",
+   "descriptionEs": "Una pieza refinada de la coleccion Novedades para El. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 430,
+   "compareAt": null,
+   "categoryId": "cmpyp8e0c000l142ak5aba61a",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.125Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl2tj00sr3n6uw22qmffc",
+   "name": "New for Kids & Baby",
+   "slug": "test-new-for-kids-baby-8dkj3y",
+   "description": "A refined piece from the New for Kids & Baby collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Novedades para Ninos",
+   "descriptionEs": "Una pieza refinada de la coleccion Novedades para Ninos. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 1770,
+   "compareAt": null,
+   "categoryId": "cmpyp8e0h000n142acp8dkj3y",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.335Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl2y701293n6ufcmf71q3",
+   "name": "New for the Home",
+   "slug": "test-new-for-the-home-qaljg8",
+   "description": "A refined piece from the New for the Home collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Novedades para el Hogar",
+   "descriptionEs": "Una pieza refinada de la coleccion Novedades para el Hogar. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 760,
+   "compareAt": null,
+   "categoryId": "cmpyp8e0m000p142ajtqaljg8",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.503Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl2r300mf3n6ukb74afk3",
+   "name": "What's New",
+   "slug": "test-what-s-new-g3gx8q",
+   "description": "A refined piece from the What's New collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Novedades",
+   "descriptionEs": "Una pieza refinada de la coleccion Novedades. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 1930,
+   "compareAt": null,
+   "categoryId": "cmpyp8e01000h142ai9g3gx8q",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.247Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  }
+ ],
+ "variantes": [
+  {
+   "id": "cmq2jl2np00dc3n6ubk32bda8",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-aba61a-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2np00dd3n6uhvi6oje3",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-aba61a-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2np00db3n6u61axozjz",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-aba61a-ONESIZE-BLA",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2tj00t13n6uc9a0x4ch",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-8dkj3y-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2tj00t33n6ul9hc1qby",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-8dkj3y-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2tj00t23n6uczzjtlk1",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-8dkj3y-ONESIZE-BEI",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2y7012j3n6udepa86zu",
+   "productId": "cmq2jl2y701293n6ufcmf71q3",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-qaljg8-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2y7012k3n6uu276wqt2",
+   "productId": "cmq2jl2y701293n6ufcmf71q3",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-qaljg8-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2y7012l3n6uacjz9u3h",
+   "productId": "cmq2jl2y701293n6ufcmf71q3",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-qaljg8-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2r300mp3n6uvy997txa",
+   "productId": "cmq2jl2r300mf3n6ukb74afk3",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-g3gx8q-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2r300mq3n6u1eeq7pvi",
+   "productId": "cmq2jl2r300mf3n6ukb74afk3",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-g3gx8q-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2r300mr3n6u4fcd6uks",
+   "productId": "cmq2jl2r300mf3n6ukb74afk3",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-g3gx8q-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  }
+ ],
+ "imagenes": [
+  {
+   "id": "cmq2jl2np00d23n6u634n7oeg",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "New for Him - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2np00d33n6uqkpe6roj",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "New for Him - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2np00d43n6uohfu3ys5",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "New for Him - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2np00d53n6uvq13hi7x",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "New for Him - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2np00d63n6ugmrsbwis",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "New for Him - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2np00d73n6ubx39hcxw",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "New for Him - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2np00d83n6uy55pqwzf",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "New for Him - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2np00d93n6utj1aaaft",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "New for Him - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2np00da3n6uq0cs9qsl",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "New for Him - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2tj00ss3n6u64s304xk",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "New for Kids & Baby - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2tj00st3n6up7wfi1vl",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "New for Kids & Baby - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2tj00su3n6ugqtfxog5",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "New for Kids & Baby - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2tj00sv3n6ug1q18az0",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "New for Kids & Baby - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2tj00sw3n6u5h94is70",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "New for Kids & Baby - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2tj00sx3n6uylevta73",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "New for Kids & Baby - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2tj00sy3n6urholtop1",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "New for Kids & Baby - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2tj00sz3n6uwm2bwm8i",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "New for Kids & Baby - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2tj00t03n6ulr1bz471",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "New for Kids & Baby - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2y7012a3n6ubmit2cvw",
+   "productId": "cmq2jl2y701293n6ufcmf71q3",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "New for the Home - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2y7012b3n6u0ibf9esc",
+   "productId": "cmq2jl2y701293n6ufcmf71q3",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "New for the Home - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2y7012c3n6ujf9heuzo",
+   "productId": "cmq2jl2y701293n6ufcmf71q3",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "New for the Home - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2y7012d3n6u4p6dvd8z",
+   "productId": "cmq2jl2y701293n6ufcmf71q3",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "New for the Home - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2y7012e3n6uh9jkmfd3",
+   "productId": "cmq2jl2y701293n6ufcmf71q3",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "New for the Home - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2y7012f3n6uxu01ryaj",
+   "productId": "cmq2jl2y701293n6ufcmf71q3",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "New for the Home - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2y7012g3n6utfq68scz",
+   "productId": "cmq2jl2y701293n6ufcmf71q3",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "New for the Home - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2y7012h3n6uamzzjw4a",
+   "productId": "cmq2jl2y701293n6ufcmf71q3",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "New for the Home - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2y7012i3n6ufaie4fnq",
+   "productId": "cmq2jl2y701293n6ufcmf71q3",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "New for the Home - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2r300mg3n6u1qa4nxe2",
+   "productId": "cmq2jl2r300mf3n6ukb74afk3",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "What's New - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2r300mh3n6udl1l2m1c",
+   "productId": "cmq2jl2r300mf3n6ukb74afk3",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "What's New - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2r300mi3n6u8exz4fy8",
+   "productId": "cmq2jl2r300mf3n6ukb74afk3",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "What's New - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2r300mj3n6uqefzrbuy",
+   "productId": "cmq2jl2r300mf3n6ukb74afk3",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "What's New - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2r300mk3n6ume8zcb4t",
+   "productId": "cmq2jl2r300mf3n6ukb74afk3",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "What's New - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2r300ml3n6uhpxuw8to",
+   "productId": "cmq2jl2r300mf3n6ukb74afk3",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "What's New - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2r300mm3n6ul5ezzv3o",
+   "productId": "cmq2jl2r300mf3n6ukb74afk3",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "What's New - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2r300mn3n6ujaau5lph",
+   "productId": "cmq2jl2r300mf3n6ukb74afk3",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "What's New - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2r300mo3n6ubypba6hu",
+   "productId": "cmq2jl2r300mf3n6ukb74afk3",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "What's New - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  }
+ ],
+ "resenas": [],
+ "favoritos": [
+  {
+   "id": "cmu5sfqoj0008yvxhvc9o02y3",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "createdAt": "2026-09-17T17:12:54.739Z"
+  }
+ ],
+ "relaciones": [],
+ "pedidos": [
+  {
+   "id": "cmu5shgug000dyvxhubm48ay4",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 1770,
+   "shipping": 0,
+   "total": 1770,
+   "currency": "USD",
+   "displayTotal": 1770,
+   "mpPaymentId": "pi_3UGitOHEGetp0Qax194En7i2",
+   "mpStatus": "approved",
+   "emailSentAt": "2026-09-17T17:14:41.133Z",
+   "createdAt": "2026-09-17T17:14:15.305Z",
+   "updatedAt": "2026-10-14T00:26:04.540Z",
+   "deliveryStageId": null
+  }
+ ],
+ "lineasPedido": [
+  {
+   "id": "cmtqijcpw00065awg6dvq1y7m",
+   "orderId": "cmtqijcpw00035awgxqbefw22",
+   "productId": "cmq2jl2np00d13n6upb0k41c5",
+   "variantId": "cmq2jl2np00db3n6u61axozjz",
+   "quantity": 1,
+   "price": 430
+  },
+  {
+   "id": "cmu5shgug000fyvxhgedwdy0e",
+   "orderId": "cmu5shgug000dyvxhubm48ay4",
+   "productId": "cmq2jl2tj00sr3n6uw22qmffc",
+   "variantId": "cmq2jl2tj00t23n6uczzjtlk1",
+   "quantity": 1,
+   "price": 1770
+  }
+ ]
+}

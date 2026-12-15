@@ -1,0 +1,463 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// AUTH
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  password      String?
+  image         String?
+  phone         String?
+  isAdmin       Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  accounts  Account[]
+  sessions  Session[]
+  orders    Order[]
+  addresses Address[]
+  wishlist  WishlistItem[]
+  reviews   Review[]
+}
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([provider, providerAccountId])
+}
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+  @@unique([identifier, token])
+}
+model Address {
+  id         String  @id @default(cuid())
+  userId     String
+  firstName  String
+  lastName   String
+  line1      String
+  line2      String?
+  city       String
+  state      String
+  postalCode String
+  country    String
+  isDefault  Boolean @default(false)
+  source     String  @default("manual")  // "manual" | "checkout"
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orders Order[]
+}
+
+// CATEGORY — infinite tree (parentId null = root)
+// Each node stores its own hero media AND menu media independently.
+model Category {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  description String?
+  nameEs        String?
+  descriptionEs String?
+  sortOrder   Int        @default(0)
+
+  parentId    String?
+  parent      Category?  @relation("Tree", fields: [parentId], references: [id])
+  children    Category[] @relation("Tree")
+
+  // --- Hero (collection page) ---
+  heroImage1  String?   // primary hero image URL
+  heroImage2  String?   // alternate/hover hero image URL
+  heroVideo1  String?   // primary hero video  (mp4)
+  heroVideo2  String?   // secondary hero video (campaign)
+
+  // --- Menu (2x2 grid in megamenu) ---
+  // Each of the 4 grid cards has: media URL, type, label, href
+  menuCard1Type   String?   // "image" | "video"
+  menuCard1Src    String?   // image URL or video URL
+  menuCard1Poster String?   // poster for video cards
+  menuCard1Label  String?
+  menuCard1LabelEs String?
+  menuCard1Href   String?
+
+  menuCard2Type   String?
+  menuCard2Src    String?
+  menuCard2Poster String?
+  menuCard2Label  String?
+  menuCard2LabelEs String?
+  menuCard2Href   String?
+
+  menuCard3Type   String?
+  menuCard3Src    String?
+  menuCard3Poster String?
+  menuCard3Label  String?
+  menuCard3LabelEs String?
+  menuCard3Href   String?
+
+  menuCard4Type   String?
+  menuCard4Src    String?
+  menuCard4Poster String?
+  menuCard4Label  String?
+  menuCard4LabelEs String?
+  menuCard4Href   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  products  Product[]
+}
+
+// PRODUCT
+model Product {
+  id            String   @id @default(cuid())
+  name          String
+  slug          String   @unique
+  // Main description (kept for backward compat)
+  description   String
+  nameEs        String?
+  descriptionEs String?
+  price         Float
+  compareAt     Float?
+  categoryId    String
+  gender        Gender   @default(WOMEN)
+  featured      Boolean  @default(false)
+  isNew         Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Accordion sections — each stored as JSON array of strings (one per bullet)
+  // EN versions
+  accordionDetails   String?  // "Product details" items, JSON: ["100% silk", "Made in France", ...]
+  accordionShipping  String?  // "Shipping & returns" items
+  accordionPayment   String?  // "Payment methods" items
+  // ES versions
+  accordionDetailsEs  String?
+  accordionShippingEs String?
+  accordionPaymentEs  String?
+  category   Category         @relation(fields: [categoryId], references: [id])
+  images     ProductImage[]
+  variants   ProductVariant[]
+  orderItems OrderItem[]
+  wishlist   WishlistItem[]
+  // Manual related products (admin-curated, shown in product page)
+  relatedTo   ProductRelation[] @relation("RelationFrom")
+  relatedFrom ProductRelation[] @relation("RelationTo")
+  reviews     Review[]
+}
+model ProductImage {
+  id                 String  @id @default(cuid())
+  productId          String
+  url                String
+  alt                String?
+  position           Int     @default(0)
+  color              String? // which color variant this image belongs to
+  cloudinaryPublicId String? // stored to enable deletion from Cloudinary when replaced
+  videoUrl           String?  // mp4/webm URL — when set this slot renders as video, url = poster
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+model ProductVariant {
+  id        String  @id @default(cuid())
+  productId String
+  size      String?
+  color     String?
+  sku       String  @unique
+  stock     Int     @default(0)
+  price     Float?
+  product    Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+}
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  @@unique([userId, productId])
+}
+model Order {
+  id          String      @id @default(cuid())
+  userId      String
+  addressId   String?
+  status      OrderStatus @default(PENDING)
+  subtotal    Float
+  shipping    Float       @default(0)
+  total       Float
+  currency    String      @default("USD")
+  displayTotal Float?
+  mpPaymentId String?
+  mpStatus    String?
+  emailSentAt DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  user    User        @relation(fields: [userId], references: [id])
+  address Address?    @relation(fields: [addressId], references: [id])
+  items   OrderItem[]
+  statusEvents OrderStatusEvent[]
+  deliveryStageId String?
+  deliveryStage   DeliveryStage?    @relation(fields: [deliveryStageId], references: [id], onDelete: SetNull)
+  stageEvents     OrderStageEvent[]
+}
+
+// Historial de cambios de estado de cada pedido: alimenta el seguimiento de
+// envío (fecha y hora en que el pedido llegó a cada etapa).
+model OrderStatusEvent {
+  id        String      @id @default(cuid())
+  orderId   String
+  status    OrderStatus
+  createdAt DateTime    @default(now())
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+}
+
+// Tipo de una etapa del seguimiento de envío. Define el color que ve el comprador y
+// cómo afecta al pedido: NORMAL y DELIVERED mantienen el pedido en curso, CANCELLED lo
+// pasa a Cancelado y RETURNED a Devolución (por eso dejan de poder dejar reseñas).
+enum DeliveryStageKind {
+  NORMAL
+  DELIVERED
+  CANCELLED
+  RETURNED
+}
+
+// Etapas del seguimiento de envío, creadas desde el admin (menú Delivery).
+// El orden es siempre el de creación: lo da seq, que nunca se repite ni se reordena.
+model DeliveryStage {
+  id            String            @id @default(cuid())
+  seq           Int               @default(autoincrement())
+  nameEs        String
+  nameEn        String            @default("")
+  descriptionEs String            @default("")
+  descriptionEn String            @default("")
+  kind          DeliveryStageKind @default(NORMAL)
+  createdAt     DateTime          @default(now())
+  orders        Order[]
+  events        OrderStageEvent[]
+
+  @@index([seq])
+}
+
+// Historial de etapas: cuándo llegó cada pedido a cada etapa (fecha y hora de los globitos).
+model OrderStageEvent {
+  id        String        @id @default(cuid())
+  orderId   String
+  stageId   String
+  createdAt DateTime      @default(now())
+  order     Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  stage     DeliveryStage @relation(fields: [stageId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+}
+
+model OrderItem {
+  id        String @id @default(cuid())
+  orderId   String
+  productId String
+  variantId String?
+  quantity  Int
+  price     Float
+  order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product         @relation(fields: [productId], references: [id], onDelete: Restrict)
+  variant ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+}
+
+// STATIC PAGES (About, Contact, Shipping, Privacy, Size Guide, etc.)
+// Editable content, bilingual. CRUD-ready.
+model Page {
+  id        String   @id @default(cuid())
+  slug      String   @unique // "about" | "contact" | "shipping" | "privacy" | "size-guide" ...
+  title     String
+  titleEs   String?
+  content   String   // body text, paragraphs separated by blank lines
+  contentEs String?
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
+
+// SITE-WIDE UI STRINGS (nav, buttons, labels, home sections, etc.)
+// One row per dictionary key, e.g. "nav.women", "home.gap1", "cart.title".
+// Acts as the DB-backed source of truth for src/i18n/dictionaries.ts,
+// editable later via CRUD without code changes.
+model SiteContent {
+  id        String   @id @default(cuid())
+  key       String   @unique // e.g. "nav.women"
+  group     String   // top-level dictionary section: "nav" | "home" | "cart" | ...
+  valueEn   String
+  valueEs   String
+  updatedAt DateTime @updatedAt
+}
+
+// Admin-curated product relations: "also show these products" on the product page.
+// Relation is directional (A → B) but the front-end shows both directions.
+model ProductRelation {
+  id          String  @id @default(cuid())
+  fromId      String
+  toId        String
+  sortOrder   Int     @default(0)
+  from        Product @relation("RelationFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to          Product @relation("RelationTo",   fields: [toId],   references: [id], onDelete: Cascade)
+  @@unique([fromId, toId])
+}
+
+// Password reset tokens — generated when user requests forgot-password
+model PasswordResetToken {
+  id         String   @id @default(cuid())
+  email      String
+  token      String   @unique
+  expires    DateTime
+  createdAt  DateTime @default(now())
+}
+
+model NewsletterSubscription {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  locale       String   @default("es")
+  subscribedAt DateTime @default(now())
+  active       Boolean  @default(true)
+  @@map("newsletter_subscriptions")
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  rating    Int      // 1-5
+  title     String?
+  body      String
+  verified  Boolean  @default(false) // verified purchase
+  approved  Boolean  @default(false) // admin approved
+  createdAt DateTime @default(now())
+  @@index([productId])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  lang      String   @default("en")
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+  @@map("contact_messages")
+}
+
+enum Gender {
+  WOMEN
+  MEN
+  KIDS
+  UNISEX
+}
+
+// HOMEPAGE SECTIONS — one row per editable visual block on the home page.
+// `key` is a stable identifier matching the section in src/app/[lang]/page.tsx
+// (hero, gap1..gap6, section2, section3, section4, section5, section6,
+// quote, sectionClose, newsletter). Content and media editable via CRUD;
+// section count/order is fixed in code, only contents are data-driven.
+model HomeSection {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  // Media
+  mediaUrl    String?  // video (mp4/webm) or image URL, depending on the section
+  posterUrl   String?  // poster image for video sections; secondary image otherwise
+  // Text
+  eyebrowEn   String?  // small uppercase label above the title
+  eyebrowEs   String?
+  titleEn     String?
+  titleEs     String?
+  bodyEn      String?  // longer paragraph text (used by gap sections and the quote)
+  bodyEs      String?
+  // CTA
+  linkHref    String?
+  linkLabelEn String?
+  linkLabelEs String?
+  updatedAt   DateTime @updatedAt
+}
+
+// FOOTER STRUCTURE — admin-editable columns and links.
+// Replaces the hardcoded COLUMNS array in src/components/layout/Footer.tsx.
+// sortOrder controls display order for both columns and the links within them.
+model FooterColumn {
+  id        String       @id @default(cuid())
+  titleEn   String
+  titleEs   String?
+  sortOrder Int          @default(0)
+  links     FooterLink[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model FooterLink {
+  id         String       @id @default(cuid())
+  columnId   String
+  labelEn    String
+  labelEs    String?
+  href       String       // relative path, e.g. "/contact" - lang prefix added at render time
+  sortOrder  Int          @default(0)
+  column     FooterColumn @relation(fields: [columnId], references: [id], onDelete: Cascade)
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+}
+
+// SITE-WIDE SETTINGS — singleton row (id always "singleton").
+// Social links, footer copyright text, and announcement-bar toggle, all
+// editable from /admin/settings.
+model SiteSettings {
+  id                String   @id @default("singleton")
+
+  // Social links shown in the footer
+  instagramUrl      String?
+  facebookUrl       String?
+  pinterestUrl      String?
+  youtubeUrl        String?
+  tiktokUrl         String?
+
+  // Footer bottom bar
+  footerCountryEn   String?  // e.g. "United Kingdom - English"
+  footerCountryEs   String?  // e.g. "Argentina - Espanol"
+
+  // Contact / general info
+  supportEmail      String?
+  supportPhone      String?
+  siteName          String?  @default("Maison")
+  whatsappNumber    String?  // e.g. +5491112345678 (full international format, no spaces)
+
+  // Announcement bar
+  announcementEnabled Boolean @default(true)
+
+  updatedAt         DateTime @updatedAt
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}

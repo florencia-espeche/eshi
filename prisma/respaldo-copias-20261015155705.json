@@ -1,0 +1,70 @@
+{
+ "fecha": "2026-10-15T15:57:05.636Z",
+ "tipo": "copias-de-productos",
+ "origen": [
+  "sweater"
+ ],
+ "destino": "categoría women-ready-to-wear y todas sus hijas",
+ "copias": [
+  {
+   "id": "ffd4a6dd-0e43-405b-b89a-18fe4b813ac7",
+   "slug": "sweater-women-coats",
+   "categoria": "women-coats",
+   "origen": "sweater"
+  },
+  {
+   "id": "ea895060-c3ab-4aac-b4ac-2b163dad3175",
+   "slug": "sweater-women-denim",
+   "categoria": "women-denim",
+   "origen": "sweater"
+  },
+  {
+   "id": "fbe1ca2a-2637-494f-82f3-1d98807f8a1f",
+   "slug": "sweater-women-dresses",
+   "categoria": "women-dresses",
+   "origen": "sweater"
+  },
+  {
+   "id": "8349ce52-f53c-41ce-90f8-3dd6aa50e389",
+   "slug": "sweater-women-jackets",
+   "categoria": "women-jackets",
+   "origen": "sweater"
+  },
+  {
+   "id": "6f75af54-178c-49be-a316-f074b1663323",
+   "slug": "sweater-women-shirts",
+   "categoria": "women-shirts",
+   "origen": "sweater"
+  },
+  {
+   "id": "fda0e4b5-58e8-46b4-bdc3-19f24fba4130",
+   "slug": "sweater-women-skirts",
+   "categoria": "women-skirts",
+   "origen": "sweater"
+  },
+  {
+   "id": "1d386164-28c2-4995-b7c9-69ddd36d2bd9",
+   "slug": "sweater-women-sweaters",
+   "categoria": "women-sweaters",
+   "origen": "sweater"
+  },
+  {
+   "id": "1cf73ccc-6332-498f-b7d4-b6f95619002a",
+   "slug": "sweater-women-swimsuits",
+   "categoria": "women-swimsuits",
+   "origen": "sweater"
+  },
+  {
+   "id": "27319308-9ee5-47c6-800f-915416c9adb8",
+   "slug": "sweater-women-tops",
+   "categoria": "women-tops",
+   "origen": "sweater"
+  },
+  {
+   "id": "30681b69-5f6b-415b-b845-41984999aa70",
+   "slug": "sweater-women-trousers",
+   "categoria": "women-trousers",
+   "origen": "sweater"
+  }
+ ]
+}

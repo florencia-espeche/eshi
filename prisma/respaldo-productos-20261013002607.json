@@ -1,0 +1,41 @@
+{
+ "fecha": "2026-10-13T00:26:07.535Z",
+ "contenido": "video",
+ "creadas": [
+  "9338fb38-9e0e-48d2-ad88-9248abf921a0",
+  "19092f24-35ef-4341-b435-f22964d6dce1",
+  "0fb38acf-dcad-48ec-90f3-585a423bbf0b"
+ ],
+ "borradas": [
+  {
+   "id": "5a12f509-7b34-4c0d-8ee6-183b93eb39b1",
+   "productId": "cmut1en3n0001fjpxdds48s49",
+   "url": "https://res.cloudinary.com/drczgbmb0/video/upload/so_0/v1791849777/eshi/videos/video-2a92f96b.jpg",
+   "alt": null,
+   "position": 5,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791849777/eshi/videos/video-2a92f96b.mp4"
+  },
+  {
+   "id": "210e3197-bfd1-4c1c-aadc-be71260208ff",
+   "productId": "cmut1en3n0001fjpxdds48s49",
+   "url": "https://res.cloudinary.com/drczgbmb0/video/upload/so_0/v1791849777/eshi/videos/video-2a92f96b.jpg",
+   "alt": null,
+   "position": 9,
+   "color": "Red",
+   "cloudinaryPublicId": null,
+   "videoUrl": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791849777/eshi/videos/video-2a92f96b.mp4"
+  },
+  {
+   "id": "2ad1982b-175e-4452-875f-4881e04e0bde",
+   "productId": "cmut1en3n0001fjpxdds48s49",
+   "url": "https://res.cloudinary.com/drczgbmb0/video/upload/so_0/v1791849777/eshi/videos/video-2a92f96b.jpg",
+   "alt": null,
+   "position": 13,
+   "color": "Yellow",
+   "cloudinaryPublicId": null,
+   "videoUrl": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791849777/eshi/videos/video-2a92f96b.mp4"
+  }
+ ]
+}

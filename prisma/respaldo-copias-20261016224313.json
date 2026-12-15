@@ -1,0 +1,52 @@
+{
+ "fecha": "2026-10-16T22:43:13.393Z",
+ "tipo": "copias-de-productos",
+ "origen": [
+  "waccessories"
+ ],
+ "destino": "categoría women-accessories y todas sus hijas",
+ "copias": [
+  {
+   "id": "67678fa5-2abd-4bc9-a62c-eb40024710c0",
+   "slug": "waccessories-women-belts",
+   "categoria": "women-belts",
+   "origen": "waccessories"
+  },
+  {
+   "id": "ada28590-812b-4ecb-81ee-71d67f004476",
+   "slug": "waccessories-women-hair-accessories",
+   "categoria": "women-hair-accessories",
+   "origen": "waccessories"
+  },
+  {
+   "id": "57aceaec-9e02-432b-9547-9e13b05eb100",
+   "slug": "waccessories-women-hats",
+   "categoria": "women-hats",
+   "origen": "waccessories"
+  },
+  {
+   "id": "464b228b-303a-473f-833d-1173d313e6c0",
+   "slug": "waccessories-women-key-rings",
+   "categoria": "women-key-rings",
+   "origen": "waccessories"
+  },
+  {
+   "id": "e8d825ea-e64a-4d52-a899-94808ef79c5d",
+   "slug": "waccessories-women-scarves",
+   "categoria": "women-scarves",
+   "origen": "waccessories"
+  },
+  {
+   "id": "512a6799-0ded-4dbe-8836-d6383813af9c",
+   "slug": "waccessories-women-shawls",
+   "categoria": "women-shawls",
+   "origen": "waccessories"
+  },
+  {
+   "id": "c0a3cba7-27f0-4aa4-9fe7-e08b7f6c31fe",
+   "slug": "waccessories-women-sunglasses",
+   "categoria": "women-sunglasses",
+   "origen": "waccessories"
+  }
+ ]
+}

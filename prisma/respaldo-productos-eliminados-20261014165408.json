@@ -1,0 +1,1525 @@
+{
+ "fecha": "2026-10-14T16:54:08.592Z",
+ "seleccion": "categoría kids y todas sus hijas",
+ "modo": "forzado",
+ "productos": [
+  {
+   "id": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "name": "Baby Boys (3-36 months)",
+   "slug": "test-baby-boys-3-36-months-o8k4v7",
+   "description": "A refined piece from the Baby Boys (3-36 months) collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Bebes (3-36 meses)",
+   "descriptionEs": "Una pieza refinada de la coleccion Bebes (3-36 meses). Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 2150,
+   "compareAt": null,
+   "categoryId": "cmpyp8eic0077142avro8k4v7",
+   "gender": "KIDS",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.404Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl2o900ep3n6urm46wb9u",
+   "name": "Baby Girls (3-36 months)",
+   "slug": "test-baby-girls-3-36-months-bjeodf",
+   "description": "A refined piece from the Baby Girls (3-36 months) collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Bebas (3-36 meses)",
+   "descriptionEs": "Una pieza refinada de la coleccion Bebas (3-36 meses). Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 670,
+   "compareAt": null,
+   "categoryId": "cmpyp8ei50075142a9tbjeodf",
+   "gender": "KIDS",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.144Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl33w01i13n6uoh3wqtct",
+   "name": "Boys (4-12 years)",
+   "slug": "test-boys-4-12-years-ladt75",
+   "description": "A refined piece from the Boys (4-12 years) collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Ninos (4-12 anos)",
+   "descriptionEs": "Una pieza refinada de la coleccion Ninos (4-12 anos). Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 3260,
+   "compareAt": null,
+   "categoryId": "cmpyp8eil007b142a21ladt75",
+   "gender": "KIDS",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.709Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl2w300y53n6ucuemjj5b",
+   "name": "Girls (4-12 years)",
+   "slug": "test-girls-4-12-years-waudqs",
+   "description": "A refined piece from the Girls (4-12 years) collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Ninas (4-12 anos)",
+   "descriptionEs": "Una pieza refinada de la coleccion Ninas (4-12 anos). Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 1330,
+   "compareAt": null,
+   "categoryId": "cmpyp8eih0079142arfwaudqs",
+   "gender": "KIDS",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.427Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "name": "Kids & Baby",
+   "slug": "test-kids-baby-poxjx6",
+   "description": "A refined piece from the Kids & Baby collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Ninos y Bebes",
+   "descriptionEs": "Una pieza refinada de la coleccion Ninos y Bebes. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 2830,
+   "compareAt": null,
+   "categoryId": "cmpyp8ehv0071142a80poxjx6",
+   "gender": "KIDS",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.855Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl2kj003z3n6ubfrwq70y",
+   "name": "Newborn (1-36 months)",
+   "slug": "test-newborn-1-36-months-w28yrj",
+   "description": "A refined piece from the Newborn (1-36 months) collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Recien Nacidos (1-36 meses)",
+   "descriptionEs": "Una pieza refinada de la coleccion Recien Nacidos (1-36 meses). Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 3480,
+   "compareAt": null,
+   "categoryId": "cmpyp8ei00073142ao1w28yrj",
+   "gender": "KIDS",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.011Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  }
+ ],
+ "variantes": [
+  {
+   "id": "cmq2jl2vg00wn3n6ul1h7m4x3",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "XXS",
+   "color": "Black",
+   "sku": "SKU-o8k4v7-XXS-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00wo3n6u016kiwa1",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "XXS",
+   "color": "Beige",
+   "sku": "SKU-o8k4v7-XXS-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00wp3n6urirtlxnp",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "XXS",
+   "color": "Navy",
+   "sku": "SKU-o8k4v7-XXS-NAV",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00wq3n6ug5ab5pj5",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "XS",
+   "color": "Black",
+   "sku": "SKU-o8k4v7-XS-BLA",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00wr3n6uaioefid1",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "XS",
+   "color": "Beige",
+   "sku": "SKU-o8k4v7-XS-BEI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00ws3n6u6wl6b51c",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "XS",
+   "color": "Navy",
+   "sku": "SKU-o8k4v7-XS-NAV",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00wt3n6uux8n3p57",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "S",
+   "color": "Black",
+   "sku": "SKU-o8k4v7-S-BLA",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00wu3n6u7s4dvkvq",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "S",
+   "color": "Beige",
+   "sku": "SKU-o8k4v7-S-BEI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00wv3n6ui7gd6z5u",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "S",
+   "color": "Navy",
+   "sku": "SKU-o8k4v7-S-NAV",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00ww3n6urcnqw39j",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "M",
+   "color": "Black",
+   "sku": "SKU-o8k4v7-M-BLA",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00wx3n6u622blnef",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "M",
+   "color": "Beige",
+   "sku": "SKU-o8k4v7-M-BEI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00wy3n6uuqhkl2x7",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "M",
+   "color": "Navy",
+   "sku": "SKU-o8k4v7-M-NAV",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00wz3n6u6tfs6d22",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "L",
+   "color": "Black",
+   "sku": "SKU-o8k4v7-L-BLA",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00x03n6u86wfqeut",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "L",
+   "color": "Beige",
+   "sku": "SKU-o8k4v7-L-BEI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00x13n6uictwbdbp",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "L",
+   "color": "Navy",
+   "sku": "SKU-o8k4v7-L-NAV",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00x23n6uq4tltfgv",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "XL",
+   "color": "Black",
+   "sku": "SKU-o8k4v7-XL-BLA",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00x33n6us3dq8tqx",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "XL",
+   "color": "Beige",
+   "sku": "SKU-o8k4v7-XL-BEI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00x43n6ui6ddcqpx",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "XL",
+   "color": "Navy",
+   "sku": "SKU-o8k4v7-XL-NAV",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00x53n6ul50s9xow",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "XXL",
+   "color": "Black",
+   "sku": "SKU-o8k4v7-XXL-BLA",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00x63n6uz47eux0h",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "XXL",
+   "color": "Beige",
+   "sku": "SKU-o8k4v7-XXL-BEI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2vg00x73n6u9vcj8l8q",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "size": "XXL",
+   "color": "Navy",
+   "sku": "SKU-o8k4v7-XXL-NAV",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2o900ez3n6u5tuij5u3",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "XXS",
+   "color": "Black",
+   "sku": "SKU-bjeodf-XXS-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2o900f03n6u1eipl14q",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "XXS",
+   "color": "Beige",
+   "sku": "SKU-bjeodf-XXS-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2o900f13n6u066gvznr",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "XXS",
+   "color": "Navy",
+   "sku": "SKU-bjeodf-XXS-NAV",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2o900f23n6u12f70fie",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "XS",
+   "color": "Black",
+   "sku": "SKU-bjeodf-XS-BLA",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2o900f33n6uv9gf4g66",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "XS",
+   "color": "Beige",
+   "sku": "SKU-bjeodf-XS-BEI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00f43n6un6hzt2ou",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "XS",
+   "color": "Navy",
+   "sku": "SKU-bjeodf-XS-NAV",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00f53n6uc44qb9mn",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "S",
+   "color": "Black",
+   "sku": "SKU-bjeodf-S-BLA",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00f63n6urpul46p4",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "S",
+   "color": "Beige",
+   "sku": "SKU-bjeodf-S-BEI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00f73n6ul339lzn1",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "S",
+   "color": "Navy",
+   "sku": "SKU-bjeodf-S-NAV",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00f83n6ubdo7abzh",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "M",
+   "color": "Black",
+   "sku": "SKU-bjeodf-M-BLA",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00f93n6uq87opx9v",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "M",
+   "color": "Beige",
+   "sku": "SKU-bjeodf-M-BEI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00fa3n6uif0gknph",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "M",
+   "color": "Navy",
+   "sku": "SKU-bjeodf-M-NAV",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00fb3n6unkrtmwey",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "L",
+   "color": "Black",
+   "sku": "SKU-bjeodf-L-BLA",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00fc3n6uzdbvfsmx",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "L",
+   "color": "Beige",
+   "sku": "SKU-bjeodf-L-BEI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00fd3n6uxgiesw6v",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "L",
+   "color": "Navy",
+   "sku": "SKU-bjeodf-L-NAV",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00fe3n6uepsimhxl",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "XL",
+   "color": "Black",
+   "sku": "SKU-bjeodf-XL-BLA",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00ff3n6uou22p0m4",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "XL",
+   "color": "Beige",
+   "sku": "SKU-bjeodf-XL-BEI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00fg3n6ul0ams4hv",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "XL",
+   "color": "Navy",
+   "sku": "SKU-bjeodf-XL-NAV",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00fh3n6ub2jxza08",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "XXL",
+   "color": "Black",
+   "sku": "SKU-bjeodf-XXL-BLA",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00fi3n6ukm1n0f40",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "XXL",
+   "color": "Beige",
+   "sku": "SKU-bjeodf-XXL-BEI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2oa00fj3n6ug5aspqhv",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "size": "XXL",
+   "color": "Navy",
+   "sku": "SKU-bjeodf-XXL-NAV",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01ib3n6uf13gp0p2",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "XXS",
+   "color": "Black",
+   "sku": "SKU-ladt75-XXS-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01ic3n6ubv8go2es",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "XXS",
+   "color": "Beige",
+   "sku": "SKU-ladt75-XXS-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01id3n6ubzn5s0pb",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "XXS",
+   "color": "Navy",
+   "sku": "SKU-ladt75-XXS-NAV",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01ie3n6ueiuoy8gl",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "XS",
+   "color": "Black",
+   "sku": "SKU-ladt75-XS-BLA",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01if3n6uplzhdu2x",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "XS",
+   "color": "Beige",
+   "sku": "SKU-ladt75-XS-BEI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01ig3n6u6tpys15c",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "XS",
+   "color": "Navy",
+   "sku": "SKU-ladt75-XS-NAV",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01ih3n6uoagpkuz4",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "S",
+   "color": "Black",
+   "sku": "SKU-ladt75-S-BLA",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01ii3n6u3qdbl4qp",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "S",
+   "color": "Beige",
+   "sku": "SKU-ladt75-S-BEI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01ij3n6ubq24tn7u",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "S",
+   "color": "Navy",
+   "sku": "SKU-ladt75-S-NAV",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01ik3n6ua1kz9t3t",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "M",
+   "color": "Black",
+   "sku": "SKU-ladt75-M-BLA",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01il3n6usmnckclh",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "M",
+   "color": "Beige",
+   "sku": "SKU-ladt75-M-BEI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01im3n6utiosgxe9",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "M",
+   "color": "Navy",
+   "sku": "SKU-ladt75-M-NAV",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01in3n6u7hh8yfo6",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "L",
+   "color": "Black",
+   "sku": "SKU-ladt75-L-BLA",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01io3n6uwd3u7n1o",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "L",
+   "color": "Beige",
+   "sku": "SKU-ladt75-L-BEI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01ip3n6ui5kmcw16",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "L",
+   "color": "Navy",
+   "sku": "SKU-ladt75-L-NAV",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01iq3n6uxd6xd9jj",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "XL",
+   "color": "Black",
+   "sku": "SKU-ladt75-XL-BLA",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01ir3n6u8o65hrvn",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "XL",
+   "color": "Beige",
+   "sku": "SKU-ladt75-XL-BEI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01is3n6uiyy4g9ph",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "XL",
+   "color": "Navy",
+   "sku": "SKU-ladt75-XL-NAV",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01it3n6u6jqltw40",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "XXL",
+   "color": "Black",
+   "sku": "SKU-ladt75-XXL-BLA",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01iu3n6ud7ubkws4",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "XXL",
+   "color": "Beige",
+   "sku": "SKU-ladt75-XXL-BEI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl33x01iv3n6uxmo4gn2g",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "size": "XXL",
+   "color": "Navy",
+   "sku": "SKU-ladt75-XXL-NAV",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w300yf3n6uwwbnt5vr",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "XXS",
+   "color": "Black",
+   "sku": "SKU-waudqs-XXS-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w300yg3n6usg7qsw6n",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "XXS",
+   "color": "Beige",
+   "sku": "SKU-waudqs-XXS-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w300yh3n6u9ce0hrs4",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "XXS",
+   "color": "Navy",
+   "sku": "SKU-waudqs-XXS-NAV",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w300yi3n6uo72mh8yt",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "XS",
+   "color": "Black",
+   "sku": "SKU-waudqs-XS-BLA",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w300yj3n6uq1dzuk6x",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "XS",
+   "color": "Beige",
+   "sku": "SKU-waudqs-XS-BEI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w300yk3n6uo60n8o8b",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "XS",
+   "color": "Navy",
+   "sku": "SKU-waudqs-XS-NAV",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w300yl3n6ulay350ik",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "S",
+   "color": "Black",
+   "sku": "SKU-waudqs-S-BLA",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w300ym3n6uhniorvkx",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "S",
+   "color": "Beige",
+   "sku": "SKU-waudqs-S-BEI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w300yn3n6uc0usvqbn",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "S",
+   "color": "Navy",
+   "sku": "SKU-waudqs-S-NAV",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w300yo3n6uehidh0uz",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "M",
+   "color": "Black",
+   "sku": "SKU-waudqs-M-BLA",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w300yp3n6u3qldd3bl",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "M",
+   "color": "Beige",
+   "sku": "SKU-waudqs-M-BEI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w400yq3n6u363fz3to",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "M",
+   "color": "Navy",
+   "sku": "SKU-waudqs-M-NAV",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w400yr3n6u9z7orzvv",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "L",
+   "color": "Black",
+   "sku": "SKU-waudqs-L-BLA",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w400ys3n6unz0p8073",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "L",
+   "color": "Beige",
+   "sku": "SKU-waudqs-L-BEI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w400yt3n6uydb0xg2s",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "L",
+   "color": "Navy",
+   "sku": "SKU-waudqs-L-NAV",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w400yu3n6u2rufxamj",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "XL",
+   "color": "Black",
+   "sku": "SKU-waudqs-XL-BLA",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w400yv3n6umzxjxc36",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "XL",
+   "color": "Beige",
+   "sku": "SKU-waudqs-XL-BEI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w400yw3n6u3wl6b6cx",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "XL",
+   "color": "Navy",
+   "sku": "SKU-waudqs-XL-NAV",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w400yx3n6u6z2f6hg9",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "XXL",
+   "color": "Black",
+   "sku": "SKU-waudqs-XXL-BLA",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w400yy3n6uloqe3w7l",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "XXL",
+   "color": "Beige",
+   "sku": "SKU-waudqs-XXL-BEI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2w400yz3n6uhizsf5hj",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "size": "XXL",
+   "color": "Navy",
+   "sku": "SKU-waudqs-XXL-NAV",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl37z01qx3n6up4yf1o2b",
+   "productId": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-poxjx6-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl37z01qy3n6u031rh1no",
+   "productId": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-poxjx6-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl37z01qz3n6ukfmnr7wb",
+   "productId": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-poxjx6-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2kj00493n6unyqt1rdr",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-w28yrj-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2kj004a3n6u8vu7ew6o",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-w28yrj-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2kj004b3n6umay9dd1k",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-w28yrj-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  }
+ ],
+ "imagenes": [
+  {
+   "id": "cmq2jl2vf00we3n6uija3gg2j",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Baby Boys (3-36 months) - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2vf00wf3n6u9yli0j7j",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Baby Boys (3-36 months) - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2vf00wg3n6u39g35q8x",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Baby Boys (3-36 months) - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2vf00wh3n6u2pxjuxed",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Baby Boys (3-36 months) - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2vf00wi3n6u3ktpx09g",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Baby Boys (3-36 months) - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2vf00wj3n6ugmknsuc4",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Baby Boys (3-36 months) - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2vf00wk3n6u81nxafsq",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80",
+   "alt": "Baby Boys (3-36 months) - Navy",
+   "position": 6,
+   "color": "Navy",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2vf00wl3n6uogv5j261",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "url": "https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=800&q=80",
+   "alt": "Baby Boys (3-36 months) - Navy",
+   "position": 7,
+   "color": "Navy",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2vf00wm3n6ug8oxa4g6",
+   "productId": "cmq2jl2vf00wd3n6u0ihkzuea",
+   "url": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=800&q=80",
+   "alt": "Baby Boys (3-36 months) - Navy",
+   "position": 8,
+   "color": "Navy",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2o900eq3n6u6x67up1i",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Baby Girls (3-36 months) - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2o900er3n6uq36ckdz4",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Baby Girls (3-36 months) - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2o900es3n6umz8vs34p",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Baby Girls (3-36 months) - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2o900et3n6ul27kce5h",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Baby Girls (3-36 months) - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2o900eu3n6uy8lmf0sv",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Baby Girls (3-36 months) - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2o900ev3n6u8t1ec4j2",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Baby Girls (3-36 months) - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2o900ew3n6u8sy2zh1x",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80",
+   "alt": "Baby Girls (3-36 months) - Navy",
+   "position": 6,
+   "color": "Navy",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2o900ex3n6uacu83o9a",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "url": "https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=800&q=80",
+   "alt": "Baby Girls (3-36 months) - Navy",
+   "position": 7,
+   "color": "Navy",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2o900ey3n6uhxfonn6y",
+   "productId": "cmq2jl2o900ep3n6urm46wb9u",
+   "url": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=800&q=80",
+   "alt": "Baby Girls (3-36 months) - Navy",
+   "position": 8,
+   "color": "Navy",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl33x01i23n6ujhagjhfy",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Boys (4-12 years) - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl33x01i33n6uyjnh4hy0",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Boys (4-12 years) - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl33x01i43n6uia63jc6p",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Boys (4-12 years) - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl33x01i53n6ui12wsl97",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Boys (4-12 years) - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl33x01i63n6uqrcfl815",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Boys (4-12 years) - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl33x01i73n6uugu1x7zc",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Boys (4-12 years) - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl33x01i83n6uk9tvunq6",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80",
+   "alt": "Boys (4-12 years) - Navy",
+   "position": 6,
+   "color": "Navy",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl33x01i93n6u9ze0qgpp",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "url": "https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=800&q=80",
+   "alt": "Boys (4-12 years) - Navy",
+   "position": 7,
+   "color": "Navy",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl33x01ia3n6ue3n46ujt",
+   "productId": "cmq2jl33w01i13n6uoh3wqtct",
+   "url": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=800&q=80",
+   "alt": "Boys (4-12 years) - Navy",
+   "position": 8,
+   "color": "Navy",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2w300y63n6udzlo5hx5",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Girls (4-12 years) - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2w300y73n6uat1j0rme",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Girls (4-12 years) - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2w300y83n6umlv01im4",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Girls (4-12 years) - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2w300y93n6ueyc2wbb7",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Girls (4-12 years) - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2w300ya3n6ua0z3ixp3",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Girls (4-12 years) - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2w300yb3n6u3izp3k3n",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Girls (4-12 years) - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2w300yc3n6ut954law4",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80",
+   "alt": "Girls (4-12 years) - Navy",
+   "position": 6,
+   "color": "Navy",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2w300yd3n6uv7tz9f9l",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "url": "https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=800&q=80",
+   "alt": "Girls (4-12 years) - Navy",
+   "position": 7,
+   "color": "Navy",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2w300ye3n6ujjddnwx4",
+   "productId": "cmq2jl2w300y53n6ucuemjj5b",
+   "url": "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=800&q=80",
+   "alt": "Girls (4-12 years) - Navy",
+   "position": 8,
+   "color": "Navy",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl37z01qo3n6ug0ekm1h6",
+   "productId": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Kids & Baby - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl37z01qp3n6u0dlveflu",
+   "productId": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Kids & Baby - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl37z01qq3n6uv595ll25",
+   "productId": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Kids & Baby - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl37z01qr3n6uk7vfevmo",
+   "productId": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Kids & Baby - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl37z01qs3n6ugem3rsug",
+   "productId": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Kids & Baby - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl37z01qt3n6uitisoul4",
+   "productId": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Kids & Baby - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl37z01qu3n6uxold55vj",
+   "productId": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "Kids & Baby - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl37z01qv3n6uwfi5zwhs",
+   "productId": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "Kids & Baby - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl37z01qw3n6u3as77ufc",
+   "productId": "cmq2jl37z01qn3n6uu5hxwpp8",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "Kids & Baby - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kj00403n6u45i9qkz9",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Newborn (1-36 months) - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kj00413n6u29ea75u0",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Newborn (1-36 months) - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kj00423n6ufumurynx",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Newborn (1-36 months) - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kj00433n6u0wf50foo",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Newborn (1-36 months) - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kj00443n6u9xwlueev",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Newborn (1-36 months) - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kj00453n6utbdodgog",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Newborn (1-36 months) - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kj00463n6urasj1o60",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "Newborn (1-36 months) - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kj00473n6uqxjqm8tb",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "Newborn (1-36 months) - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2kj00483n6ut1utxqvx",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "Newborn (1-36 months) - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  }
+ ],
+ "resenas": [],
+ "favoritos": [],
+ "relaciones": [],
+ "pedidos": [
+  {
+   "id": "cmtq1k4nk0003koq5cdkp3255",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 5720,
+   "shipping": 0,
+   "total": 5720,
+   "currency": "ARS",
+   "displayTotal": 8620040,
+   "mpPaymentId": "177607495876",
+   "mpStatus": "approved",
+   "emailSentAt": null,
+   "createdAt": "2026-09-06T16:43:57.200Z",
+   "updatedAt": "2026-10-14T00:36:53.625Z",
+   "deliveryStageId": null
+  }
+ ],
+ "lineasPedido": [
+  {
+   "id": "cmtq1k4nk0006koq521zn0q0u",
+   "orderId": "cmtq1k4nk0003koq5cdkp3255",
+   "productId": "cmq2jl2kj003z3n6ubfrwq70y",
+   "variantId": "cmq2jl2kj00493n6unyqt1rdr",
+   "quantity": 1,
+   "price": 3480
+  }
+ ]
+}

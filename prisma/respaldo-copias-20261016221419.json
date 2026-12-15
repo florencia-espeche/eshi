@@ -1,0 +1,34 @@
+{
+ "fecha": "2026-10-16T22:14:19.860Z",
+ "tipo": "copias-de-productos",
+ "origen": [
+  "small-leather-good"
+ ],
+ "destino": "categoría women-small-leather-goods y todas sus hijas",
+ "copias": [
+  {
+   "id": "30e426bf-96e7-4ade-861c-2580bb0339cc",
+   "slug": "small-leather-good-women-card-holders",
+   "categoria": "women-card-holders",
+   "origen": "small-leather-good"
+  },
+  {
+   "id": "6cd2ef6b-057e-476a-8305-b8fe071c203a",
+   "slug": "small-leather-good-women-slg-pouches",
+   "categoria": "women-slg-pouches",
+   "origen": "small-leather-good"
+  },
+  {
+   "id": "d9710cda-9738-4064-ae92-2bf5ec0fcd7e",
+   "slug": "small-leather-good-women-slg-tech",
+   "categoria": "women-slg-tech",
+   "origen": "small-leather-good"
+  },
+  {
+   "id": "56b597be-0dba-4b83-b525-a6812f2ae0a0",
+   "slug": "small-leather-good-women-wallets",
+   "categoria": "women-wallets",
+   "origen": "small-leather-good"
+  }
+ ]
+}

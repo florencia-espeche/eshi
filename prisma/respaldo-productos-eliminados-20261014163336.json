@@ -1,0 +1,791 @@
+{
+ "fecha": "2026-10-14T16:33:36.191Z",
+ "seleccion": "categoría women-small-leather-goods y todas sus hijas",
+ "modo": "forzado",
+ "productos": [
+  {
+   "id": "cmpyp8em9008h142alsbily06",
+   "name": "Diorama Card Holder",
+   "slug": "diorama-card-holder-black",
+   "description": "Black grained calfskin card holder with four slots and gold-tone lettering.",
+   "nameEs": null,
+   "descriptionEs": null,
+   "price": 290,
+   "compareAt": null,
+   "categoryId": "cmpyp8e55002h142al4fts6lj",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": false,
+   "createdAt": "2026-06-03T23:30:01.089Z",
+   "updatedAt": "2026-06-03T23:30:01.089Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl2ml00a73n6u4bm3m0be",
+   "name": "Card Holders",
+   "slug": "test-card-holders-j8xmcf",
+   "description": "A refined piece from the Card Holders collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Tarjeteros",
+   "descriptionEs": "Una pieza refinada de la coleccion Tarjeteros. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 2490,
+   "compareAt": null,
+   "categoryId": "cmpyp8e5a002j142ax4j8xmcf",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.085Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "name": "Pouches",
+   "slug": "test-pouches-ujmalt",
+   "description": "A refined piece from the Pouches collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Carteritas",
+   "descriptionEs": "Una pieza refinada de la coleccion Carteritas. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 2510,
+   "compareAt": null,
+   "categoryId": "cmpyp8e5m002n142at2ujmalt",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.326Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "name": "Small Leather Goods",
+   "slug": "test-small-leather-goods-fts6lj",
+   "description": "A refined piece from the Small Leather Goods collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Marroquineria Mujer",
+   "descriptionEs": "Una pieza refinada de la coleccion Marroquineria Mujer. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 1490,
+   "compareAt": null,
+   "categoryId": "cmpyp8e55002h142al4fts6lj",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.291Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl2x8010p3n6u5ehl57hl",
+   "name": "Tech Accessories",
+   "slug": "test-tech-accessories-zzclyj",
+   "description": "A refined piece from the Tech Accessories collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Accesorios Tech",
+   "descriptionEs": "Una pieza refinada de la coleccion Accesorios Tech. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 2770,
+   "compareAt": null,
+   "categoryId": "cmpyp8e5s002p142a33zzclyj",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.469Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "name": "Wallets",
+   "slug": "test-wallets-4pvlrx",
+   "description": "A refined piece from the Wallets collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Billeteras",
+   "descriptionEs": "Una pieza refinada de la coleccion Billeteras. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 3800,
+   "compareAt": null,
+   "categoryId": "cmpyp8e5f002l142asv4pvlrx",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.190Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  }
+ ],
+ "variantes": [
+  {
+   "id": "cmpyp8em9008j142abmgbm02z",
+   "productId": "cmpyp8em9008h142alsbily06",
+   "size": null,
+   "color": "Black",
+   "sku": "DCH-BLK",
+   "stock": 30,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2ml00ah3n6u7yvsitu3",
+   "productId": "cmq2jl2ml00a73n6u4bm3m0be",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-j8xmcf-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2ml00ai3n6ukwz5f2lk",
+   "productId": "cmq2jl2ml00a73n6u4bm3m0be",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-j8xmcf-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2ml00aj3n6u4izwgg3u",
+   "productId": "cmq2jl2ml00a73n6u4bm3m0be",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-j8xmcf-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2ta00sn3n6us3dgrbtb",
+   "productId": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-ujmalt-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2ta00so3n6us1t8oxoe",
+   "productId": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-ujmalt-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2ta00sp3n6ujsy73wt3",
+   "productId": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-ujmalt-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sb00pv3n6u21t6seyx",
+   "productId": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-fts6lj-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sb00pw3n6u7s2781tq",
+   "productId": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-fts6lj-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2sb00px3n6uwyin4y5g",
+   "productId": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-fts6lj-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2x9010z3n6ur3flwlgd",
+   "productId": "cmq2jl2x8010p3n6u5ehl57hl",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-zzclyj-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2x901103n6uz3dcrg3u",
+   "productId": "cmq2jl2x8010p3n6u5ehl57hl",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-zzclyj-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2x901113n6u66bj9bfw",
+   "productId": "cmq2jl2x8010p3n6u5ehl57hl",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-zzclyj-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2pi00ht3n6ubg7lotn2",
+   "productId": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-4pvlrx-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2pi00hu3n6u3qyfnjbi",
+   "productId": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-4pvlrx-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2pi00hv3n6umd95ddwa",
+   "productId": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-4pvlrx-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  }
+ ],
+ "imagenes": [
+  {
+   "id": "cmpyp8em9008i142aqby2cwdd",
+   "productId": "cmpyp8em9008h142alsbily06",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": null,
+   "position": 0,
+   "color": null,
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ml00a83n6u7xm3nqmb",
+   "productId": "cmq2jl2ml00a73n6u4bm3m0be",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Card Holders - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ml00a93n6u3e96m3xk",
+   "productId": "cmq2jl2ml00a73n6u4bm3m0be",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Card Holders - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ml00aa3n6uveg2ohxp",
+   "productId": "cmq2jl2ml00a73n6u4bm3m0be",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Card Holders - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ml00ab3n6uzfcvdrl3",
+   "productId": "cmq2jl2ml00a73n6u4bm3m0be",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Card Holders - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ml00ac3n6ueql1m408",
+   "productId": "cmq2jl2ml00a73n6u4bm3m0be",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Card Holders - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ml00ad3n6u8jvi5keb",
+   "productId": "cmq2jl2ml00a73n6u4bm3m0be",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Card Holders - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ml00ae3n6ul541dnps",
+   "productId": "cmq2jl2ml00a73n6u4bm3m0be",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "Card Holders - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ml00af3n6u4kw1cgzq",
+   "productId": "cmq2jl2ml00a73n6u4bm3m0be",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "Card Holders - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ml00ag3n6u21kggbp1",
+   "productId": "cmq2jl2ml00a73n6u4bm3m0be",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "Card Holders - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ta00se3n6u5h7aeh9t",
+   "productId": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Pouches - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ta00sf3n6unuv4300d",
+   "productId": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Pouches - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ta00sg3n6uubbuw6db",
+   "productId": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Pouches - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ta00sh3n6uxssjx0ud",
+   "productId": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Pouches - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ta00si3n6uxoi2tyao",
+   "productId": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Pouches - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ta00sj3n6umctb70m7",
+   "productId": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Pouches - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ta00sk3n6u8f7qtlf8",
+   "productId": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "Pouches - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ta00sl3n6u61ayuk5v",
+   "productId": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "Pouches - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2ta00sm3n6uvz0tiy4o",
+   "productId": "cmq2jl2ta00sd3n6uvf9sfzh6",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "Pouches - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sb00pm3n6ukijji7dy",
+   "productId": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Small Leather Goods - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sb00pn3n6u6zz0qhpj",
+   "productId": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Small Leather Goods - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sb00po3n6u7xfxy3ua",
+   "productId": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Small Leather Goods - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sb00pp3n6ur9q2conc",
+   "productId": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Small Leather Goods - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sb00pq3n6uhzo5zcmo",
+   "productId": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Small Leather Goods - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sb00pr3n6uh2zn6ecl",
+   "productId": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Small Leather Goods - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sb00ps3n6uu4idjkes",
+   "productId": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "Small Leather Goods - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sb00pt3n6u72v0zo3v",
+   "productId": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "Small Leather Goods - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2sb00pu3n6ub39j1rrl",
+   "productId": "cmq2jl2sa00pl3n6u5yxuu2k3",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "Small Leather Goods - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2x8010q3n6ut6ka7qvb",
+   "productId": "cmq2jl2x8010p3n6u5ehl57hl",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Tech Accessories - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2x8010r3n6uu14ethme",
+   "productId": "cmq2jl2x8010p3n6u5ehl57hl",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Tech Accessories - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2x8010s3n6ureotf2rp",
+   "productId": "cmq2jl2x8010p3n6u5ehl57hl",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Tech Accessories - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2x8010t3n6u5scw8a1f",
+   "productId": "cmq2jl2x8010p3n6u5ehl57hl",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Tech Accessories - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2x8010u3n6uao1vro8n",
+   "productId": "cmq2jl2x8010p3n6u5ehl57hl",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Tech Accessories - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2x8010v3n6ul1nsg4bj",
+   "productId": "cmq2jl2x8010p3n6u5ehl57hl",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Tech Accessories - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2x8010w3n6uq50u8ta6",
+   "productId": "cmq2jl2x8010p3n6u5ehl57hl",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "Tech Accessories - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2x8010x3n6un9fk6zo6",
+   "productId": "cmq2jl2x8010p3n6u5ehl57hl",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "Tech Accessories - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2x9010y3n6ukj92muod",
+   "productId": "cmq2jl2x8010p3n6u5ehl57hl",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "Tech Accessories - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2pi00hk3n6ugih83ex3",
+   "productId": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Wallets - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2pi00hl3n6uwrk435dm",
+   "productId": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Wallets - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2pi00hm3n6utt9yf5gp",
+   "productId": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Wallets - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2pi00hn3n6up4vcukfn",
+   "productId": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Wallets - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2pi00ho3n6uin3ee4nt",
+   "productId": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Wallets - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2pi00hp3n6u1yz49kcf",
+   "productId": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Wallets - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2pi00hq3n6ugrgzouo3",
+   "productId": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "Wallets - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2pi00hr3n6uhueetnfc",
+   "productId": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "Wallets - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2pi00hs3n6uiaahpmo2",
+   "productId": "cmq2jl2pi00hj3n6u8p3hgrq6",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "Wallets - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  }
+ ],
+ "resenas": [
+  {
+   "id": "cmtnnrii6000eo9hhovuv5gue",
+   "productId": "cmpyp8em9008h142alsbily06",
+   "userId": "cmq1l1d98000j2wbzy8mohear",
+   "rating": 5,
+   "title": "Exelente",
+   "body": "Una billetera muy práctica y de muy buena calidad",
+   "verified": true,
+   "approved": true,
+   "createdAt": "2026-09-05T00:42:14.765Z"
+  }
+ ],
+ "favoritos": [],
+ "relaciones": [],
+ "pedidos": [
+  {
+   "id": "cmt6gzkis00031038ob80dgaa",
+   "userId": "cmq1l1d98000j2wbzy8mohear",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 290,
+   "shipping": 0,
+   "total": 290,
+   "currency": "USD",
+   "displayTotal": null,
+   "mpPaymentId": "pi_3U7lJsHEGetp0Qax1bUYeudV",
+   "mpStatus": "approved",
+   "emailSentAt": null,
+   "createdAt": "2026-08-24T00:00:28.323Z",
+   "updatedAt": "2026-10-14T00:37:21.983Z",
+   "deliveryStageId": null
+  }
+ ],
+ "lineasPedido": [
+  {
+   "id": "cmt6gzkis000510384as8iark",
+   "orderId": "cmt6gzkis00031038ob80dgaa",
+   "productId": "cmpyp8em9008h142alsbily06",
+   "variantId": "cmpyp8em9008j142abmgbm02z",
+   "quantity": 1,
+   "price": 290
+  }
+ ]
+}

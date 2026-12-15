@@ -1,0 +1,46 @@
+{
+ "fecha": "2026-10-16T23:13:40.347Z",
+ "tipo": "copias-de-productos",
+ "origen": [
+  "wjewelry"
+ ],
+ "destino": "categoría women-jewellery y todas sus hijas",
+ "copias": [
+  {
+   "id": "8876d47f-e609-48ea-a046-af6d68c95951",
+   "slug": "wjewelry-dior-tribales",
+   "categoria": "dior-tribales",
+   "origen": "wjewelry"
+  },
+  {
+   "id": "55d6d41c-6ccf-4a95-b131-1837a68c351c",
+   "slug": "wjewelry-women-bracelets",
+   "categoria": "women-bracelets",
+   "origen": "wjewelry"
+  },
+  {
+   "id": "d83516e5-3cc9-4ac7-99ed-711f68bfeb8e",
+   "slug": "wjewelry-women-brooches",
+   "categoria": "women-brooches",
+   "origen": "wjewelry"
+  },
+  {
+   "id": "c64415bf-5cc8-4682-a235-631bceb25c18",
+   "slug": "wjewelry-women-earrings",
+   "categoria": "women-earrings",
+   "origen": "wjewelry"
+  },
+  {
+   "id": "67e6da2d-8b1c-4997-8666-fd87da4314ba",
+   "slug": "wjewelry-women-necklaces",
+   "categoria": "women-necklaces",
+   "origen": "wjewelry"
+  },
+  {
+   "id": "b6ef91f7-169b-429a-a8f2-28b7a5ad60d5",
+   "slug": "wjewelry-women-rings",
+   "categoria": "women-rings",
+   "origen": "wjewelry"
+  }
+ ]
+}

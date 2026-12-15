@@ -1,0 +1,22 @@
+{
+ "fecha": "2026-10-12T22:14:07.145Z",
+ "imagen": "https://res.cloudinary.com/drczgbmb0/image/upload/v1791826406/eshi/portadas/mujer-f62b1aee.avif",
+ "cambios": [
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e0x000t142abm1ir7go",
+   "slug": "women-ready-to-wear",
+   "campo": "heroVideo1",
+   "antes": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791820385/eshi/videos/mujeres-d1474c75.mp4"
+  },
+  {
+   "delegado": "category",
+   "modelo": "Category",
+   "id": "cmpyp8e0x000t142abm1ir7go",
+   "slug": "women-ready-to-wear",
+   "campo": "heroVideo2",
+   "antes": "https://res.cloudinary.com/drczgbmb0/video/upload/v1791820385/eshi/videos/mujeres-d1474c75.mp4"
+  }
+ ]
+}

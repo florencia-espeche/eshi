@@ -1,0 +1,154 @@
+{
+ "fecha": "2026-10-14T01:09:37.610Z",
+ "seleccion": "categoría gifts",
+ "productos": [
+  {
+   "id": "cmq2jl2m6009f3n6uxzkthgrh",
+   "name": "Gifts",
+   "slug": "test-gifts-g48h0u",
+   "description": "A refined piece from the Gifts collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Regalos",
+   "descriptionEs": "Una pieza refinada de la coleccion Regalos. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 1610,
+   "compareAt": null,
+   "categoryId": "cmpyp8dxr0001142a80g48h0u",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.070Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  }
+ ],
+ "variantes": [
+  {
+   "id": "cmq2jl2m6009p3n6upp12av3r",
+   "productId": "cmq2jl2m6009f3n6uxzkthgrh",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-g48h0u-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2m6009q3n6unipo0rmj",
+   "productId": "cmq2jl2m6009f3n6uxzkthgrh",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-g48h0u-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2m6009r3n6uuoyl1oou",
+   "productId": "cmq2jl2m6009f3n6uxzkthgrh",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-g48h0u-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  }
+ ],
+ "imagenes": [
+  {
+   "id": "cmq2jl2m6009g3n6uuagyozxi",
+   "productId": "cmq2jl2m6009f3n6uxzkthgrh",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Gifts - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2m6009h3n6uuznbu3of",
+   "productId": "cmq2jl2m6009f3n6uxzkthgrh",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Gifts - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2m6009i3n6uf5ukegec",
+   "productId": "cmq2jl2m6009f3n6uxzkthgrh",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Gifts - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2m6009j3n6ug2koovwi",
+   "productId": "cmq2jl2m6009f3n6uxzkthgrh",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Gifts - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2m6009k3n6ulxobeoag",
+   "productId": "cmq2jl2m6009f3n6uxzkthgrh",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Gifts - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2m6009l3n6ur06rpt3l",
+   "productId": "cmq2jl2m6009f3n6uxzkthgrh",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Gifts - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2m6009m3n6u65nq9g2d",
+   "productId": "cmq2jl2m6009f3n6uxzkthgrh",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "Gifts - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2m6009n3n6uoumfkhhy",
+   "productId": "cmq2jl2m6009f3n6uxzkthgrh",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "Gifts - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2m6009o3n6uggbvthqn",
+   "productId": "cmq2jl2m6009f3n6uxzkthgrh",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "Gifts - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  }
+ ],
+ "resenas": [],
+ "favoritos": [],
+ "relaciones": [],
+ "pedidos": [],
+ "lineasPedido": []
+}

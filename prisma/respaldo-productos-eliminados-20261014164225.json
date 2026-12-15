@@ -1,0 +1,572 @@
+{
+ "fecha": "2026-10-14T16:42:25.322Z",
+ "seleccion": "categoría women-sandals y todas sus hijas",
+ "modo": "forzado",
+ "productos": [
+  {
+   "id": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "name": "Sandals, Slides & Espadrilles",
+   "slug": "test-sandals-slides-espadrilles-lp2mre",
+   "description": "A refined piece from the Sandals, Slides & Espadrilles collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Sandalias",
+   "descriptionEs": "Una pieza refinada de la coleccion Sandalias. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 3010,
+   "compareAt": null,
+   "categoryId": "cmpyp8e8n003p142akslp2mre",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.223Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  }
+ ],
+ "variantes": [
+  {
+   "id": "cmq2jl2qf00k83n6u9mquq8ck",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "35",
+   "color": "Beige",
+   "sku": "SKU-lp2mre-35-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00ka3n6upc0e0gdw",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "36",
+   "color": "Black",
+   "sku": "SKU-lp2mre-36-BLA",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kb3n6uoten10zi",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "36",
+   "color": "Beige",
+   "sku": "SKU-lp2mre-36-BEI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kc3n6ugerax6lt",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "36",
+   "color": "White",
+   "sku": "SKU-lp2mre-36-WHI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kd3n6ubutn7rts",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "37",
+   "color": "Black",
+   "sku": "SKU-lp2mre-37-BLA",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00ke3n6ufkguxpff",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "37",
+   "color": "Beige",
+   "sku": "SKU-lp2mre-37-BEI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kf3n6u6w9u6gcv",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "37",
+   "color": "White",
+   "sku": "SKU-lp2mre-37-WHI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kg3n6u9dlswl1c",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "38",
+   "color": "Black",
+   "sku": "SKU-lp2mre-38-BLA",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kh3n6ufrkh07tb",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "38",
+   "color": "Beige",
+   "sku": "SKU-lp2mre-38-BEI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00ki3n6u4nazduqs",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "38",
+   "color": "White",
+   "sku": "SKU-lp2mre-38-WHI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kj3n6u82toymzo",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "39",
+   "color": "Black",
+   "sku": "SKU-lp2mre-39-BLA",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kk3n6u4pdon3ao",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "39",
+   "color": "Beige",
+   "sku": "SKU-lp2mre-39-BEI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kl3n6u2ewnwt0k",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "39",
+   "color": "White",
+   "sku": "SKU-lp2mre-39-WHI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00km3n6utp1mb8iw",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "40",
+   "color": "Black",
+   "sku": "SKU-lp2mre-40-BLA",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kn3n6ut5aoltwx",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "40",
+   "color": "Beige",
+   "sku": "SKU-lp2mre-40-BEI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00ko3n6upoxiotwt",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "40",
+   "color": "White",
+   "sku": "SKU-lp2mre-40-WHI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kp3n6uxmliciab",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "41",
+   "color": "Black",
+   "sku": "SKU-lp2mre-41-BLA",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kq3n6up5wujsei",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "41",
+   "color": "Beige",
+   "sku": "SKU-lp2mre-41-BEI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kr3n6uy4sayqhc",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "41",
+   "color": "White",
+   "sku": "SKU-lp2mre-41-WHI",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00ks3n6u193ai474",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "42",
+   "color": "Black",
+   "sku": "SKU-lp2mre-42-BLA",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kt3n6usbnl781m",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "42",
+   "color": "Beige",
+   "sku": "SKU-lp2mre-42-BEI",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00ku3n6ucbrem4tq",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "42",
+   "color": "White",
+   "sku": "SKU-lp2mre-42-WHI",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kv3n6u1tjtc3l1",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "43",
+   "color": "Black",
+   "sku": "SKU-lp2mre-43-BLA",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kw3n6ult33htug",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "43",
+   "color": "Beige",
+   "sku": "SKU-lp2mre-43-BEI",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00k93n6uf6hwu4dn",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "35",
+   "color": "White",
+   "sku": "SKU-lp2mre-35-WHI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kx3n6uktkbwe0c",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "43",
+   "color": "White",
+   "sku": "SKU-lp2mre-43-WHI",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00ky3n6u3gpyjnpf",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "44",
+   "color": "Black",
+   "sku": "SKU-lp2mre-44-BLA",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00kz3n6u3y5rx9z8",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "44",
+   "color": "Beige",
+   "sku": "SKU-lp2mre-44-BEI",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00l03n6uu8hezmwm",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "44",
+   "color": "White",
+   "sku": "SKU-lp2mre-44-WHI",
+   "stock": 16,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00l13n6uvmavhshe",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "45",
+   "color": "Black",
+   "sku": "SKU-lp2mre-45-BLA",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00l23n6uit6ey3w2",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "45",
+   "color": "Beige",
+   "sku": "SKU-lp2mre-45-BEI",
+   "stock": 16,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00l33n6u7vf5i4vx",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "45",
+   "color": "White",
+   "sku": "SKU-lp2mre-45-WHI",
+   "stock": 17,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2qf00k73n6u6l40mxls",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "size": "35",
+   "color": "Black",
+   "sku": "SKU-lp2mre-35-BLA",
+   "stock": 6,
+   "price": null
+  }
+ ],
+ "imagenes": [
+  {
+   "id": "cmq2jl2qf00jy3n6u3ozio93r",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Sandals, Slides & Espadrilles - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2qf00jz3n6uu6cdkozi",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Sandals, Slides & Espadrilles - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2qf00k03n6u5cz904t4",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Sandals, Slides & Espadrilles - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2qf00k13n6u111hw899",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Sandals, Slides & Espadrilles - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2qf00k23n6u1ac8vm5i",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Sandals, Slides & Espadrilles - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2qf00k33n6upcsd0d78",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Sandals, Slides & Espadrilles - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2qf00k43n6uhjsk1bzd",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80",
+   "alt": "Sandals, Slides & Espadrilles - White",
+   "position": 6,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2qf00k53n6u078d826g",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "url": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800&q=80",
+   "alt": "Sandals, Slides & Espadrilles - White",
+   "position": 7,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2qf00k63n6u8lpvmj8f",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "url": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80",
+   "alt": "Sandals, Slides & Espadrilles - White",
+   "position": 8,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  }
+ ],
+ "resenas": [],
+ "favoritos": [
+  {
+   "id": "cmtjbnhvl0007naqxmv8ixt8y",
+   "userId": "cmq1l1d98000j2wbzy8mohear",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "createdAt": "2026-09-01T23:52:07.234Z"
+  },
+  {
+   "id": "cmtvxrpgl000z10qr1ken6wf8",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "createdAt": "2026-09-10T19:44:29.349Z"
+  }
+ ],
+ "relaciones": [
+  {
+   "id": "cmrfint4h0005oas7vh7pu2ut",
+   "fromId": "cmqmlvkwm00015a2sn22536eo",
+   "toId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "sortOrder": 4
+  }
+ ],
+ "pedidos": [
+  {
+   "id": "cmqlafrrz0003zovppjhwakh2",
+   "userId": "cmq1kg83c00082wbzo7t1hnbf",
+   "addressId": "cmqlafrr00001zovp9guqi4qz",
+   "status": "CANCELLED",
+   "subtotal": 3010,
+   "shipping": 0,
+   "total": 3010,
+   "currency": "USD",
+   "displayTotal": null,
+   "mpPaymentId": "3442108039-0408550b-335d-4bd5-8ad1-1e2ea28f9ffa",
+   "mpStatus": null,
+   "emailSentAt": null,
+   "createdAt": "2026-06-19T18:54:32.543Z",
+   "updatedAt": "2026-10-14T00:37:33.700Z",
+   "deliveryStageId": null
+  },
+  {
+   "id": "cmtjc3ipt000bnaqx3i0slmz0",
+   "userId": "cmq1l1d98000j2wbzy8mohear",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 3010,
+   "shipping": 0,
+   "total": 3010,
+   "currency": "USD",
+   "displayTotal": null,
+   "mpPaymentId": "175832135567",
+   "mpStatus": "approved",
+   "emailSentAt": null,
+   "createdAt": "2026-09-02T00:04:34.818Z",
+   "updatedAt": "2026-10-14T00:38:34.374Z",
+   "deliveryStageId": null
+  },
+  {
+   "id": "cmtvlrjsw000310rgm60lgsif",
+   "userId": "cmq1l1d98000j2wbzy8mohear",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 3010,
+   "shipping": 0,
+   "total": 3010,
+   "currency": "ARS",
+   "displayTotal": 4560150,
+   "mpPaymentId": "3442108039-2c4065df-75ad-4e90-ae5b-bfa227c2ffd8",
+   "mpStatus": null,
+   "emailSentAt": null,
+   "createdAt": "2026-09-10T14:08:26.625Z",
+   "updatedAt": "2026-09-20T15:59:29.825Z",
+   "deliveryStageId": null
+  },
+  {
+   "id": "cmtvpbcgh001d10rgf0ebf78o",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 3010,
+   "shipping": 0,
+   "total": 3010,
+   "currency": "ARS",
+   "displayTotal": 4560150,
+   "mpPaymentId": "3442108039-a749e7af-924f-46a9-889c-0676d94673c4",
+   "mpStatus": null,
+   "emailSentAt": null,
+   "createdAt": "2026-09-10T15:47:49.073Z",
+   "updatedAt": "2026-09-20T15:59:29.838Z",
+   "deliveryStageId": null
+  },
+  {
+   "id": "cmtvxtevo001310qrrmam0r8p",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 3010,
+   "shipping": 0,
+   "total": 3010,
+   "currency": "ARS",
+   "displayTotal": 4560150,
+   "mpPaymentId": "177374126847",
+   "mpStatus": "approved",
+   "emailSentAt": null,
+   "createdAt": "2026-09-10T19:45:48.949Z",
+   "updatedAt": "2026-10-14T00:36:19.977Z",
+   "deliveryStageId": null
+  }
+ ],
+ "lineasPedido": [
+  {
+   "id": "cmqlafrrz0005zovpn1hlz3lh",
+   "orderId": "cmqlafrrz0003zovppjhwakh2",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "variantId": "cmq2jl2qf00kh3n6ufrkh07tb",
+   "quantity": 1,
+   "price": 3010
+  },
+  {
+   "id": "cmtjc3ipt000dnaqx6x7zisoz",
+   "orderId": "cmtjc3ipt000bnaqx3i0slmz0",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "variantId": "cmq2jl2qf00k93n6uf6hwu4dn",
+   "quantity": 1,
+   "price": 3010
+  },
+  {
+   "id": "cmtvlrjsx000510rg7jyw1m41",
+   "orderId": "cmtvlrjsw000310rgm60lgsif",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "variantId": "cmq2jl2qf00k73n6u6l40mxls",
+   "quantity": 1,
+   "price": 3010
+  },
+  {
+   "id": "cmtvpbcgh001f10rgglrjtuhr",
+   "orderId": "cmtvpbcgh001d10rgf0ebf78o",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "variantId": "cmq2jl2qf00k93n6uf6hwu4dn",
+   "quantity": 1,
+   "price": 3010
+  },
+  {
+   "id": "cmtvxtevo001510qrz5dx75nh",
+   "orderId": "cmtvxtevo001310qrrmam0r8p",
+   "productId": "cmq2jl2qf00jx3n6uxbjh6zfc",
+   "variantId": "cmq2jl2qf00l33n6u7vf5i4vx",
+   "quantity": 1,
+   "price": 3010
+  }
+ ]
+}

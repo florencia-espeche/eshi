@@ -1,0 +1,590 @@
+{
+ "fecha": "2026-10-14T16:40:40.231Z",
+ "seleccion": "categoría women-pumps y todas sus hijas",
+ "modo": "forzado",
+ "productos": [
+  {
+   "id": "cmv6x6jya0001v2ypqgmg81yw",
+   "name": "Darsey",
+   "slug": "darsey",
+   "description": "",
+   "nameEs": "Darsey",
+   "descriptionEs": "",
+   "price": 1,
+   "compareAt": 1.5,
+   "categoryId": "cmpyp8e8h003n142aotj4lwir",
+   "gender": "WOMEN",
+   "featured": true,
+   "isNew": true,
+   "createdAt": "2026-10-13T16:53:12.706Z",
+   "updatedAt": "2026-10-13T17:43:59.272Z",
+   "accordionDetails": "[]",
+   "accordionShipping": "[]",
+   "accordionPayment": "[]",
+   "accordionDetailsEs": "[]",
+   "accordionShippingEs": "[]",
+   "accordionPaymentEs": "[]"
+  },
+  {
+   "id": "cmq2jl2jb00173n6ump9qas09",
+   "name": "Pumps",
+   "slug": "test-pumps-j4lwir",
+   "description": "A refined piece from the Pumps collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Stilettos",
+   "descriptionEs": "Una pieza refinada de la coleccion Stilettos. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 2680,
+   "compareAt": null,
+   "categoryId": "cmpyp8e8h003n142aotj4lwir",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:58.967Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  }
+ ],
+ "variantes": [
+  {
+   "id": "cmv6yzup4000ielxmyajb4786",
+   "productId": "cmv6x6jya0001v2ypqgmg81yw",
+   "size": "37",
+   "color": "Black",
+   "sku": "SKU002",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmv6yzup4000jelxm5yubxsow",
+   "productId": "cmv6x6jya0001v2ypqgmg81yw",
+   "size": "37",
+   "color": "Pink",
+   "sku": "SKU001",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001h3n6uy7guq763",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "35",
+   "color": "Black",
+   "sku": "SKU-j4lwir-35-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001i3n6urrd4en5d",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "35",
+   "color": "Beige",
+   "sku": "SKU-j4lwir-35-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001j3n6uu4wxue01",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "35",
+   "color": "White",
+   "sku": "SKU-j4lwir-35-WHI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001k3n6ucajrd7qp",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "36",
+   "color": "Black",
+   "sku": "SKU-j4lwir-36-BLA",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001l3n6uvmvoodk0",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "36",
+   "color": "Beige",
+   "sku": "SKU-j4lwir-36-BEI",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001m3n6uy8spbkgs",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "36",
+   "color": "White",
+   "sku": "SKU-j4lwir-36-WHI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001n3n6ugf9vov5t",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "37",
+   "color": "Black",
+   "sku": "SKU-j4lwir-37-BLA",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001o3n6urmth5h6b",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "37",
+   "color": "Beige",
+   "sku": "SKU-j4lwir-37-BEI",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001q3n6uz61jqqll",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "38",
+   "color": "Black",
+   "sku": "SKU-j4lwir-38-BLA",
+   "stock": 8,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001r3n6urg8w46h7",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "38",
+   "color": "Beige",
+   "sku": "SKU-j4lwir-38-BEI",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001s3n6unr2d0lk9",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "38",
+   "color": "White",
+   "sku": "SKU-j4lwir-38-WHI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001t3n6unoug841c",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "39",
+   "color": "Black",
+   "sku": "SKU-j4lwir-39-BLA",
+   "stock": 9,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001u3n6uqc4xzjwj",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "39",
+   "color": "Beige",
+   "sku": "SKU-j4lwir-39-BEI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001w3n6upr3kuhts",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "40",
+   "color": "Black",
+   "sku": "SKU-j4lwir-40-BLA",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001x3n6up3tclnnx",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "40",
+   "color": "Beige",
+   "sku": "SKU-j4lwir-40-BEI",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001y3n6utv2sy14n",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "40",
+   "color": "White",
+   "sku": "SKU-j4lwir-40-WHI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001z3n6uyxm5gbe7",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "41",
+   "color": "Black",
+   "sku": "SKU-j4lwir-41-BLA",
+   "stock": 11,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc00203n6ukn5czlc9",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "41",
+   "color": "Beige",
+   "sku": "SKU-j4lwir-41-BEI",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc00213n6uwvcf9mg0",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "41",
+   "color": "White",
+   "sku": "SKU-j4lwir-41-WHI",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc00223n6uizl4g6mz",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "42",
+   "color": "Black",
+   "sku": "SKU-j4lwir-42-BLA",
+   "stock": 12,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc00233n6uyknpj9gu",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "42",
+   "color": "Beige",
+   "sku": "SKU-j4lwir-42-BEI",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc00243n6uka509whf",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "42",
+   "color": "White",
+   "sku": "SKU-j4lwir-42-WHI",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc00253n6uy64qmnkh",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "43",
+   "color": "Black",
+   "sku": "SKU-j4lwir-43-BLA",
+   "stock": 13,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc00263n6uioxgc77m",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "43",
+   "color": "Beige",
+   "sku": "SKU-j4lwir-43-BEI",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc00273n6u6wa8zldv",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "43",
+   "color": "White",
+   "sku": "SKU-j4lwir-43-WHI",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc00283n6uhgyh1gyk",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "44",
+   "color": "Black",
+   "sku": "SKU-j4lwir-44-BLA",
+   "stock": 14,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc00293n6unmf75cb5",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "44",
+   "color": "Beige",
+   "sku": "SKU-j4lwir-44-BEI",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc002a3n6unny7l1w0",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "44",
+   "color": "White",
+   "sku": "SKU-j4lwir-44-WHI",
+   "stock": 16,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc002b3n6uiijxjhwr",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "45",
+   "color": "Black",
+   "sku": "SKU-j4lwir-45-BLA",
+   "stock": 15,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc002c3n6ucnkpx2ot",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "45",
+   "color": "Beige",
+   "sku": "SKU-j4lwir-45-BEI",
+   "stock": 16,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc002d3n6ue694q8z1",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "45",
+   "color": "White",
+   "sku": "SKU-j4lwir-45-WHI",
+   "stock": 17,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001p3n6uugokkkyh",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "37",
+   "color": "White",
+   "sku": "SKU-j4lwir-37-WHI",
+   "stock": 10,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2jc001v3n6ug3ncklaa",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "size": "39",
+   "color": "White",
+   "sku": "SKU-j4lwir-39-WHI",
+   "stock": 12,
+   "price": null
+  }
+ ],
+ "imagenes": [
+  {
+   "id": "cmv6yzup4000felxmn2p4ldsi",
+   "productId": "cmv6x6jya0001v2ypqgmg81yw",
+   "url": "https://res.cloudinary.com/drczgbmb0/image/upload/v1791911173/eshi/productos/1-da0e82b8.webp",
+   "alt": null,
+   "position": 0,
+   "color": null,
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmv6yzup4000gelxm17mwxodr",
+   "productId": "cmv6x6jya0001v2ypqgmg81yw",
+   "url": "https://res.cloudinary.com/drczgbmb0/image/upload/v1791912023/eshi/productos/1-391ad3a5.webp",
+   "alt": null,
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmv6yzup4000helxmlqnol24l",
+   "productId": "cmv6x6jya0001v2ypqgmg81yw",
+   "url": "https://res.cloudinary.com/drczgbmb0/image/upload/v1791911173/eshi/productos/1-da0e82b8.webp",
+   "alt": null,
+   "position": 2,
+   "color": "Yellow",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2jb00183n6uthdaw4hl",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Pumps - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2jb00193n6u4g56kw6v",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Pumps - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2jb001a3n6ux737jkjn",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Pumps - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2jb001b3n6uyyif4xzw",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Pumps - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2jb001c3n6u1tvbvz3i",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Pumps - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2jb001d3n6us7jclld2",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Pumps - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2jb001e3n6ux3gbqhm5",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80",
+   "alt": "Pumps - White",
+   "position": 6,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2jb001f3n6u7dee58g1",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "url": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800&q=80",
+   "alt": "Pumps - White",
+   "position": 7,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2jb001g3n6u2u3f6lug",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "url": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80",
+   "alt": "Pumps - White",
+   "position": 8,
+   "color": "White",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  }
+ ],
+ "resenas": [
+  {
+   "id": "cmtiranxt000exftcu3o7tbb3",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "rating": 5,
+   "title": "Muy bueno",
+   "body": "Esta exelente. Lo recomiendo",
+   "verified": true,
+   "approved": true,
+   "createdAt": "2026-09-01T14:22:16.242Z"
+  }
+ ],
+ "favoritos": [],
+ "relaciones": [
+  {
+   "id": "cmrfinst70003oas74h0d0y8m",
+   "fromId": "cmqmlvkwm00015a2sn22536eo",
+   "toId": "cmq2jl2jb00173n6ump9qas09",
+   "sortOrder": 3
+  }
+ ],
+ "pedidos": [
+  {
+   "id": "cmt7jj3n6000964yu97s1pwkl",
+   "userId": "cmq1l1d98000j2wbzy8mohear",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 2680,
+   "shipping": 0,
+   "total": 2680,
+   "currency": "USD",
+   "displayTotal": null,
+   "mpPaymentId": "3442108039-f39a288a-08ff-46d8-8bb0-fca37a44afc1",
+   "mpStatus": null,
+   "emailSentAt": null,
+   "createdAt": "2026-08-24T17:59:24.967Z",
+   "updatedAt": "2026-09-20T15:59:29.656Z",
+   "deliveryStageId": null
+  },
+  {
+   "id": "cmtyxoodb0009es9nr8pmydyc",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 2680,
+   "shipping": 0,
+   "total": 2680,
+   "currency": "USD",
+   "displayTotal": 2680,
+   "mpPaymentId": "pi_3UEz3WHEGetp0Qax0FrNoiQC",
+   "mpStatus": "approved",
+   "emailSentAt": null,
+   "createdAt": "2026-09-12T22:05:26.495Z",
+   "updatedAt": "2026-10-14T00:36:07.642Z",
+   "deliveryStageId": null
+  }
+ ],
+ "lineasPedido": [
+  {
+   "id": "cmt7jj3n8000b64yug816hfbn",
+   "orderId": "cmt7jj3n6000964yu97s1pwkl",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "variantId": "cmq2jl2jc001p3n6uugokkkyh",
+   "quantity": 1,
+   "price": 2680
+  },
+  {
+   "id": "cmt7jr4o1000i64yull85rpef",
+   "orderId": "cmt7jr4o0000f64yuacd622rg",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "variantId": "cmq2jl2jc001v3n6ug3ncklaa",
+   "quantity": 1,
+   "price": 2680
+  },
+  {
+   "id": "cmtiqu0uz0009xftctogdpa78",
+   "orderId": "cmtiqu0uz0007xftcda890tye",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "variantId": "cmq2jl2jc001h3n6uy7guq763",
+   "quantity": 1,
+   "price": 2680
+  },
+  {
+   "id": "cmtiqu0uz000axftcnt0eubld",
+   "orderId": "cmtiqu0uz0007xftcda890tye",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "variantId": "cmq2jl2jc001n3n6ugf9vov5t",
+   "quantity": 1,
+   "price": 2680
+  },
+  {
+   "id": "cmtyxoodb000bes9nyz651t65",
+   "orderId": "cmtyxoodb0009es9nr8pmydyc",
+   "productId": "cmq2jl2jb00173n6ump9qas09",
+   "variantId": "cmq2jl2jc002c3n6ucnkpx2ot",
+   "quantity": 1,
+   "price": 2680
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  position: relative;
+}
+
+:root {
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-jost: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  --color-black: #1a1a1a;
+  --color-white: #ffffff;
+  --color-cream: #f8f5f0;
+  --color-beige: #e8ddd0;
+  --color-gold: #b8975a;
+  --color-gray-light: #e8e8e8;
+  --color-gray-mid: #a8a8a8;
+  --color-gray-dark: #525252;
+
+  --header-height: 56px;
+  --announcement-height: 36px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-jost);
+  font-weight: 300;
+  color: var(--color-black);
+  background: var(--color-white);
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-gray-light); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-gray-mid); }
+
+/* ── Selection ── */
+::selection { background: var(--color-black); color: var(--color-white); }
+
+/* ── Typography base ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cormorant);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+/* ── Focus ── */
+:focus-visible {
+  outline: 1px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+/* ── Links ── */
+a { color: inherit; text-decoration: none; }
+
+/* ── Images ── */
+img { max-width: 100%; height: auto; display: block; }
+
+/* ── Custom utilities ── */
+@layer utilities {
+  .font-display { font-family: var(--font-cormorant); }
+  .font-body    { font-family: var(--font-jost); }
+
+  .text-dior {
+    font-family: var(--font-cormorant);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .label-dior {
+    font-family: var(--font-jost);
+    font-size: 0.625rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .underline-hover {
+    position: relative;
+  }
+  .underline-hover::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .underline-hover:hover::after { width: 100%; }
+
+  .btn-dior {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 40px;
+    background: var(--color-black);
+    color: var(--color-white);
+    font-family: var(--font-jost);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid var(--color-black);
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .btn-dior:hover {
+    background: transparent;
+    color: var(--color-black);
+  }
+
+  .btn-dior-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 40px;
+    background: transparent;
+    color: var(--color-black);
+    font-family: var(--font-jost);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid var(--color-black);
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .btn-dior-outline:hover {
+    background: var(--color-black);
+    color: var(--color-white);
+  }
+
+  .section-label {
+    font-family: var(--font-jost);
+    font-size: 0.625rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-gray-mid);
+    font-weight: 400;
+  }
+
+  .product-card-zoom img {
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .product-card-zoom:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes slideDown {
+  from { transform: translateY(-10px); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0);    }
+}
+@keyframes slideOutRight {
+  from { transform: translateX(0);    }
+  to   { transform: translateX(100%); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-fade-in      { animation: fadeIn 0.6s ease-out forwards; }
+.animate-slide-up     { animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slide-down   { animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slide-right  { animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-marquee      { animation: marquee 12s linear infinite; }
+
+/* ── Cart drawer overlay ── */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 50;
+  animation: fadeIn 0.3s ease-out;
+}
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  z-index: 51;
+  animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Nav mega menu ── */
+.mega-menu {
+  animation: slideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Product image hover ── */
+.product-image-swap .img-alt {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.product-image-swap:hover .img-alt { opacity: 1; }
+.product-image-swap:hover .img-main { opacity: 0; }
+.product-image-swap .img-main {
+  transition: opacity 0.5s ease;
+}
+
+/* ── Homepage animations ── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Video sections ── */
+.hero-video-section video {
+  object-fit: cover;
+}
+
+/* ── Newsletter form ── */
+.newsletter-form input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #1a1a1a inset;
+  -webkit-text-fill-color: #ffffff;
+}
+
+/* ── Split section image ── */
+.split-image {
+  position: relative;
+  overflow: hidden;
+}
+.split-image img {
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.split-image:hover img {
+  transform: scale(1.04);
+}
+
+/* ── Categories mosaic ── */
+.category-card {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── Scroll-triggered fade (progressive enhancement) ── */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in-on-scroll {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header mega-menu animations */
+@keyframes hdrSlideR { from{transform:translateX(12px);opacity:0} to{transform:translateX(0);opacity:1} }
+@keyframes hdrSlideL { from{transform:translateX(-12px);opacity:0} to{transform:translateX(0);opacity:1} }
+@keyframes hdrFade   { from{opacity:0} to{opacity:1} }
+@keyframes hdrPanel  { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+
+/* Fashion loader animations */
+@keyframes fl-fade {
+  0%, 100% { opacity: 0.25; }
+  50%      { opacity: 1; }
+}
+@keyframes fl-sweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(363%); }
+}

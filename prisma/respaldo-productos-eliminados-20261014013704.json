@@ -1,0 +1,402 @@
+{
+ "fecha": "2026-10-14T01:37:04.693Z",
+ "seleccion": "categoría gifts y todas sus hijas",
+ "productos": [
+  {
+   "id": "cmq2jl2la00613n6ue2pokb0w",
+   "name": "Gifts for Her",
+   "slug": "test-gifts-for-her-2k8jrb",
+   "description": "A refined piece from the Gifts for Her collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Regalos para Ella",
+   "descriptionEs": "Una pieza refinada de la coleccion Regalos para Ella. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 1490,
+   "compareAt": null,
+   "categoryId": "cmpyp8dyy0003142a9u2k8jrb",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.038Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  },
+  {
+   "id": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "name": "Gifts for Him",
+   "slug": "test-gifts-for-him-kmvtmg",
+   "description": "A refined piece from the Gifts for Him collection. Crafted with the precision and elegance of the House of Dior.",
+   "nameEs": "Regalos para El",
+   "descriptionEs": "Una pieza refinada de la coleccion Regalos para El. Elaborada con la precision y elegancia de la Maison Dior.",
+   "price": 1110,
+   "compareAt": null,
+   "categoryId": "cmpyp8dz80007142aoikmvtmg",
+   "gender": "WOMEN",
+   "featured": false,
+   "isNew": true,
+   "createdAt": "2026-06-06T16:02:59.320Z",
+   "updatedAt": "2026-10-04T17:03:45.552Z",
+   "accordionDetails": null,
+   "accordionShipping": null,
+   "accordionPayment": null,
+   "accordionDetailsEs": null,
+   "accordionShippingEs": null,
+   "accordionPaymentEs": null
+  }
+ ],
+ "variantes": [
+  {
+   "id": "cmq2jl2la006c3n6uvtt0b4yj",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-2k8jrb-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2la006d3n6up5uys8br",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-2k8jrb-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2la006b3n6ui0unlqn9",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-2k8jrb-ONESIZE-BLA",
+   "stock": 4,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2t400s93n6uyaeiuixp",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "size": "ONE SIZE",
+   "color": "Black",
+   "sku": "SKU-kmvtmg-ONESIZE-BLA",
+   "stock": 5,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2t400sa3n6ugts4ejmj",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "size": "ONE SIZE",
+   "color": "Beige",
+   "sku": "SKU-kmvtmg-ONESIZE-BEI",
+   "stock": 6,
+   "price": null
+  },
+  {
+   "id": "cmq2jl2t400sb3n6uur9zuiua",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "size": "ONE SIZE",
+   "color": "Camel",
+   "sku": "SKU-kmvtmg-ONESIZE-CAM",
+   "stock": 7,
+   "price": null
+  }
+ ],
+ "imagenes": [
+  {
+   "id": "cmq2jl2la00623n6uotaa5dk4",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Gifts for Her - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2la00633n6u4gdcsqb8",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Gifts for Her - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2la00643n6u6tt7jokg",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Gifts for Her - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2la00653n6uvf70qlcj",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Gifts for Her - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2la00663n6um1zum7a8",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Gifts for Her - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2la00673n6u3vo2q6tt",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Gifts for Her - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2la00683n6updfh1loe",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "Gifts for Her - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2la00693n6uf0zoykf0",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "Gifts for Her - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2la006a3n6ukjdsb56e",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "Gifts for Her - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2t400s03n6um5mhavf2",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80",
+   "alt": "Gifts for Him - Black",
+   "position": 0,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2t400s13n6uc5g143b4",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80",
+   "alt": "Gifts for Him - Black",
+   "position": 1,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2t400s23n6u7aen8j13",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "url": "https://images.unsplash.com/photo-1591410928122-97e5a07f1fe8?w=800&q=80",
+   "alt": "Gifts for Him - Black",
+   "position": 2,
+   "color": "Black",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2t400s33n6ufrynpfs2",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800&q=80",
+   "alt": "Gifts for Him - Beige",
+   "position": 3,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2t400s43n6uiqxb9wab",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "url": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80",
+   "alt": "Gifts for Him - Beige",
+   "position": 4,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2t400s53n6use5ia1xw",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "url": "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=800&q=80",
+   "alt": "Gifts for Him - Beige",
+   "position": 5,
+   "color": "Beige",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2t400s63n6uduu7dzfb",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "url": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=800&q=80",
+   "alt": "Gifts for Him - Camel",
+   "position": 6,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2t400s73n6u5nz4dtpa",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "url": "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80",
+   "alt": "Gifts for Him - Camel",
+   "position": 7,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  },
+  {
+   "id": "cmq2jl2t400s83n6uyed4vlwo",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "url": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&q=80",
+   "alt": "Gifts for Him - Camel",
+   "position": 8,
+   "color": "Camel",
+   "cloudinaryPublicId": null,
+   "videoUrl": null
+  }
+ ],
+ "resenas": [],
+ "favoritos": [
+  {
+   "id": "cmu5h026h0002bk5rjizi65l2",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "createdAt": "2026-09-17T11:52:47.370Z"
+  }
+ ],
+ "relaciones": [],
+ "pedidos": [
+  {
+   "id": "cmtqinpgc000a5awgl5idg8du",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 3350,
+   "shipping": 0,
+   "total": 3350,
+   "currency": "ARS",
+   "displayTotal": 5048450,
+   "mpPaymentId": "176708335739",
+   "mpStatus": "approved",
+   "emailSentAt": null,
+   "createdAt": "2026-09-07T00:42:37.596Z",
+   "updatedAt": "2026-10-14T00:36:49.405Z",
+   "deliveryStageId": null
+  },
+  {
+   "id": "cmtvuxdi0000fp5417g7xbdv9",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 1490,
+   "shipping": 0,
+   "total": 1490,
+   "currency": "ARS",
+   "displayTotal": 2257350,
+   "mpPaymentId": "178329251558",
+   "mpStatus": "approved",
+   "emailSentAt": null,
+   "createdAt": "2026-09-10T18:24:54.936Z",
+   "updatedAt": "2026-10-14T00:36:36.032Z",
+   "deliveryStageId": null
+  },
+  {
+   "id": "cmtyxww14000fes9ncqxyeowl",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 1490,
+   "shipping": 0,
+   "total": 1490,
+   "currency": "ARS",
+   "displayTotal": 2249900,
+   "mpPaymentId": "177758134825",
+   "mpStatus": "approved",
+   "emailSentAt": null,
+   "createdAt": "2026-09-12T22:11:49.672Z",
+   "updatedAt": "2026-10-14T00:36:05.079Z",
+   "deliveryStageId": null
+  },
+  {
+   "id": "cmu5s8gts0004yvxhbx9ocaao",
+   "userId": "cmrassm3d0000doxtyk3m7a8n",
+   "addressId": null,
+   "status": "CANCELLED",
+   "subtotal": 1490,
+   "shipping": 0,
+   "total": 1490,
+   "currency": "ARS",
+   "displayTotal": 2248410,
+   "mpPaymentId": "179510942366",
+   "mpStatus": "approved",
+   "emailSentAt": "2026-09-17T17:08:40.254Z",
+   "createdAt": "2026-09-17T17:07:15.375Z",
+   "updatedAt": "2026-10-14T00:26:18.293Z",
+   "deliveryStageId": null
+  }
+ ],
+ "lineasPedido": [
+  {
+   "id": "cmtqinpgc000c5awgmik36xv7",
+   "orderId": "cmtqinpgc000a5awgl5idg8du",
+   "productId": "cmq2jl2t400rz3n6uwmj7k9e1",
+   "variantId": "cmq2jl2t400s93n6uyaeiuixp",
+   "quantity": 1,
+   "price": 1110
+  },
+  {
+   "id": "cmtvuxdi0000hp541qd2i91pw",
+   "orderId": "cmtvuxdi0000fp5417g7xbdv9",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "variantId": "cmq2jl2la006c3n6uvtt0b4yj",
+   "quantity": 1,
+   "price": 1490
+  },
+  {
+   "id": "cmtyxww14000hes9nv18p86qh",
+   "orderId": "cmtyxww14000fes9ncqxyeowl",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "variantId": "cmq2jl2la006d3n6up5uys8br",
+   "quantity": 1,
+   "price": 1490
+  },
+  {
+   "id": "cmu5s8gts0006yvxhomnfy7am",
+   "orderId": "cmu5s8gts0004yvxhbx9ocaao",
+   "productId": "cmq2jl2la00613n6ue2pokb0w",
+   "variantId": "cmq2jl2la006b3n6ui0unlqn9",
+   "quantity": 1,
+   "price": 1490
+  }
+ ]
+}
