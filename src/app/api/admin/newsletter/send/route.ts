@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
 
   if (isFree) {
     // Plan free: enviar al admin. Usar el idioma de la audiencia seleccionada.
-    const previewLocale = lang === 'es' ? 'es' : 'en'
+    const previewLocale = ['es', 'fr', 'it'].includes(lang) ? lang : 'en'
     const previewSubject = previewLocale === 'es' && subjectEs ? subjectEs : subjectEn
     const note = `<div style="background:#fff8e7;border:1px solid #f0e0a0;padding:12px 16px;font-family:sans-serif;font-size:11px;color:#806000;margin-bottom:8px;"><strong>Plan free Resend — idioma: ${previewLocale.toUpperCase()}</strong><br>Destinatarios (${subscribers.length}): ${subscribers.map((s: any) => s.email).join(', ')}</div>`
     const html = bodyMode === 'html' ? note + customHtml : note + buildHtml(previewLocale, TO)

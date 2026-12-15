@@ -1,6 +1,7 @@
 import { isValidLocale, defaultLocale } from '@/i18n/config'
 import { getSiteName } from '@/lib/site-name'
 import { ResetPasswordForm } from '@/components/auth/ResetPasswordForm'
+import { pick4 } from '@/i18n/pick'
 
 export default async function ResetPasswordPage({
   params, searchParams,
@@ -21,9 +22,9 @@ export default async function ResetPasswordPage({
     return (
       <div className="overflow-x-hidden w-full min-h-screen bg-dior-cream flex items-center justify-center px-6 py-20">
         <div className="text-center">
-          <h1 className="font-display text-3xl font-light mb-4">{isEs ? 'Link invalido' : 'Invalid link'}</h1>
+          <h1 className="font-display text-3xl font-light mb-4">{pick4(lang, 'Link invalido', 'Invalid link', 'Lien invalide', 'Link non valido')}</h1>
           <p className="font-body text-sm text-dior-gray-500">
-            {isEs ? 'El link de restablecimiento no es valido.' : 'The reset link is not valid.'}
+            {pick4(lang, 'El link de restablecimiento no es valido.', 'The reset link is not valid.', 'Le lien de réinitialisation n\'est pas valide.', 'Il link di reimpostazione non è valido.')}
           </p>
         </div>
       </div>
@@ -36,10 +37,10 @@ export default async function ResetPasswordPage({
         <div className="text-center mb-10">
           <p className="label-dior text-[10px] text-dior-gray-400 tracking-[0.4em] mb-6">{siteName.toUpperCase()}</p>
           <h1 className="font-display text-3xl font-light mb-3">
-            {isEs ? 'Nueva Contrasena' : 'New Password'}
+            {pick4(lang, 'Nueva Contrasena', 'New Password', 'Nouveau mot de passe', 'Nuova password')}
           </h1>
           <p className="font-body text-sm text-dior-gray-500">
-            {isEs ? `Para: ${email}` : `For: ${email}`}
+            {pick4(lang, `Para: ${email}`, `For: ${email}`, `Pour : ${email}`, `Per: ${email}`)}
           </p>
         </div>
         <ResetPasswordForm lang={lang} token={token} email={email} source={source} />

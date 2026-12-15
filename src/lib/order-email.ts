@@ -1,6 +1,7 @@
 import { getSiteName } from '@/lib/site-name'
 import { getAppUrl } from '@/lib/app-url'
 import { Resend } from 'resend'
+import { pick4 } from '@/i18n/pick'
 
 const FROM     = process.env.FROM_DOMAIN ?? 'onboarding@resend.dev'
 const ADMIN_TO = process.env.ADMIN_EMAIL ?? 'orespeche@hotmail.com'
@@ -73,7 +74,7 @@ const RESPONSIVE_HEAD = `
   </style>
 `
 
-function itemsTableHtml(items: OrderEmailData['items'], fmt: (n: number) => string, isEs: boolean) {
+function itemsTableHtml(items: OrderEmailData['items'], fmt: (n: number) => string, lang: string) {
   const rows = items.map(item => `
     <tr>
       <td class="cell col-name" style="padding:10px 0; border-bottom:1px solid #f0f0f0; font-size:13px; color:#333; word-break:break-word;">
@@ -95,13 +96,13 @@ function itemsTableHtml(items: OrderEmailData['items'], fmt: (n: number) => stri
       <thead>
         <tr>
           <th class="cell-head" style="font-size:10px;letter-spacing:2px;color:#999;font-weight:400;text-align:left;padding-bottom:12px;border-bottom:2px solid #000;">
-            ${isEs ? 'PRODUCTO' : 'PRODUCT'}
+            ${pick4(lang, 'PRODUCTO', 'PRODUCT', 'PRODUIT', 'PRODOTTO')}
           </th>
           <th class="cell-head col-qty" style="font-size:10px;letter-spacing:2px;color:#999;font-weight:400;text-align:center;padding-bottom:12px;border-bottom:2px solid #000;width:48px;">
-            ${isEs ? 'CANT.' : 'QTY'}
+            ${pick4(lang, 'CANT.', 'QTY', 'QTÉ', 'Q.TÀ')}
           </th>
           <th class="cell-head col-price" style="font-size:10px;letter-spacing:2px;color:#999;font-weight:400;text-align:right;padding-bottom:12px;border-bottom:2px solid #000;width:110px;">
-            ${isEs ? 'PRECIO' : 'PRICE'}
+            ${pick4(lang, 'PRECIO', 'PRICE', 'PRIX', 'PREZZO')}
           </th>
         </tr>
       </thead>
@@ -110,17 +111,17 @@ function itemsTableHtml(items: OrderEmailData['items'], fmt: (n: number) => stri
   `
 }
 
-function totalsTableHtml(data: OrderEmailData, fmt: (n: number) => string, isEs: boolean) {
+function totalsTableHtml(data: OrderEmailData, fmt: (n: number) => string, lang: string) {
   return `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin-bottom:40px;">
       <tr>
-        <td style="font-size:13px;color:#666;padding:6px 0;">${isEs ? 'Subtotal' : 'Subtotal'}</td>
+        <td style="font-size:13px;color:#666;padding:6px 0;">${pick4(lang, 'Subtotal', 'Subtotal', 'Sous-total', 'Subtotale')}</td>
         <td style="font-size:13px;color:#333;text-align:right;padding:6px 0;">${fmt(data.subtotal)}</td>
       </tr>
       <tr>
-        <td style="font-size:13px;color:#666;padding:6px 0;">${isEs ? 'Envio' : 'Shipping'}</td>
+        <td style="font-size:13px;color:#666;padding:6px 0;">${pick4(lang, 'Envío', 'Shipping', 'Livraison', 'Spedizione')}</td>
         <td style="font-size:13px;color:#333;text-align:right;padding:6px 0;">
-          ${data.shipping === 0 ? (isEs ? 'Gratis' : 'Free') : fmt(data.shipping)}
+          ${data.shipping === 0 ? pick4(lang, 'Gratis', 'Free', 'Gratuite', 'Gratuita') : fmt(data.shipping)}
         </td>
       </tr>
       <tr style="border-top:1px solid #000;">
@@ -133,7 +134,7 @@ function totalsTableHtml(data: OrderEmailData, fmt: (n: number) => string, isEs:
 
 // ── BUYER email: warm confirmation, thanking them, no internal info ─────────
 function buildBuyerHtml(data: OrderEmailData, siteName: string, appUrl: string) {
-  const isEs = data.lang === 'es'
+  const lang = data.lang
   // Amounts arrive in USD; convert to ARS with the rate locked at purchase time
   const fmt  = (n: number) => formatMoney(
     data.currency === 'ARS' ? n * (data.arsRate ?? 1) : n,
@@ -153,40 +154,44 @@ function buildBuyerHtml(data: OrderEmailData, siteName: string, appUrl: string) 
         </div>
 
         <h2 class="h2" style="font-size:20px;font-weight:300;letter-spacing:2px;color:#000;margin:0 0 8px;">
-          ${isEs ? 'Pedido Confirmado' : 'Order Confirmed'}
+          ${pick4(lang, 'Pedido Confirmado', 'Order Confirmed', 'Commande confirmée', 'Ordine confermato')}
         </h2>
         <p style="font-size:13px;color:#666;margin:0 0 32px;line-height:1.6;">
-          ${isEs
-            ? `Gracias${data.buyerName ? `, ${data.buyerName}` : ''}. Tu pedido ha sido confirmado y está siendo procesado. Te avisaremos cuando esté en camino.`
-            : `Thank you${data.buyerName ? `, ${data.buyerName}` : ''}. Your order has been confirmed and is being processed. We'll let you know once it ships.`
-          }
+          ${pick4(lang,
+            `Gracias${data.buyerName ? `, ${data.buyerName}` : ''}. Tu pedido ha sido confirmado y está siendo procesado. Te avisaremos cuando esté en camino.`,
+            `Thank you${data.buyerName ? `, ${data.buyerName}` : ''}. Your order has been confirmed and is being processed. We'll let you know once it ships.`,
+            `Merci${data.buyerName ? `, ${data.buyerName}` : ''}. Votre commande a été confirmée et est en cours de préparation. Nous vous préviendrons dès son expédition.`,
+            `Grazie${data.buyerName ? `, ${data.buyerName}` : ''}. Il tuo ordine è stato confermato ed è in fase di elaborazione. Ti avviseremo quando sarà spedito.`,
+          )}
         </p>
 
         <div style="background:#f9f8f6;padding:16px 20px;margin-bottom:32px;border-left:3px solid #000;">
           <p style="font-size:10px;letter-spacing:3px;color:#999;margin:0 0 4px;">
-            ${isEs ? 'NUMERO DE PEDIDO' : 'ORDER NUMBER'}
+            ${pick4(lang, 'NUMERO DE PEDIDO', 'ORDER NUMBER', 'NUMÉRO DE COMMANDE', 'NUMERO D\'ORDINE')}
           </p>
           <p style="font-size:16px;font-weight:400;color:#000;margin:0;letter-spacing:1px;">
             #${data.orderId.slice(-8).toUpperCase()}
           </p>
         </div>
 
-        ${itemsTableHtml(data.items, fmt, isEs)}
-        ${totalsTableHtml(data, fmt, isEs)}
+        ${itemsTableHtml(data.items, fmt, lang)}
+        ${totalsTableHtml(data, fmt, lang)}
 
         <div style="text-align:center;margin-bottom:40px;">
           <a href="${appUrl}/${data.lang}/account/orders/${data.orderId}"
              class="cta" style="display:inline-block;background:#000;color:#fff;font-size:10px;letter-spacing:3px;padding:16px 40px;text-decoration:none;">
-            ${isEs ? 'VER MI PEDIDO' : 'VIEW MY ORDER'}
+            ${pick4(lang, 'VER MI PEDIDO', 'VIEW MY ORDER', 'VOIR MA COMMANDE', 'VEDI IL MIO ORDINE')}
           </a>
         </div>
 
         <div style="border-top:1px solid #eee;padding-top:24px;text-align:center;">
           <p style="font-size:11px;color:#999;line-height:1.8;margin:0;">
-            ${isEs
-              ? `Gracias por comprar en ${siteName}. Si tenés alguna consulta, respondé este email.`
-              : `Thank you for shopping with ${siteName}. If you have any questions, just reply to this email.`
-            }
+            ${pick4(lang,
+              `Gracias por comprar en ${siteName}. Si tenés alguna consulta, respondé este email.`,
+              `Thank you for shopping with ${siteName}. If you have any questions, just reply to this email.`,
+              `Merci d'avoir acheté sur ${siteName}. Pour toute question, répondez simplement à cet e-mail.`,
+              `Grazie per aver acquistato su ${siteName}. Per qualsiasi domanda, rispondi a questa email.`,
+            )}
           </p>
           <p style="font-size:10px;color:#ccc;letter-spacing:2px;margin:16px 0 0;">${siteName.toUpperCase()}</p>
         </div>
@@ -201,7 +206,7 @@ function buildBuyerHtml(data: OrderEmailData, siteName: string, appUrl: string) 
 
 // ── ADMIN email: internal notification, buyer contact info, operational tone
 function buildAdminHtml(data: OrderEmailData, siteName: string, appUrl: string, deliveredToBuyer: boolean) {
-  const isEs = data.lang === 'es'
+  const lang = data.lang
   // Amounts arrive in USD; convert to ARS with the rate locked at purchase time
   const fmt  = (n: number) => formatMoney(
     data.currency === 'ARS' ? n * (data.arsRate ?? 1) : n,
@@ -217,33 +222,35 @@ function buildAdminHtml(data: OrderEmailData, siteName: string, appUrl: string, 
       <table role="presentation" class="shell" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;margin:24px auto;background:#fff;border:1px solid #e0e0e0;">
         <tr><td class="pad" style="padding:32px;">
         <p style="font-size:11px;letter-spacing:2px;color:#888;margin:0 0 4px;text-transform:uppercase;">
-          ${isEs ? 'Nuevo pedido' : 'New order'} — ${siteName}
+          ${pick4(lang, 'Nuevo pedido', 'New order', 'Nouvelle commande', 'Nuovo ordine')} — ${siteName}
         </p>
         <h2 style="font-size:18px;font-weight:600;color:#111;margin:0 0 20px;">
           #${data.orderId.slice(-8).toUpperCase()}
         </h2>
 
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;font-size:13px;color:#333;margin-bottom:20px;">
-          <tr><td class="cell" style="padding:4px 0;color:#777;width:110px;white-space:nowrap;">${isEs ? 'Comprador' : 'Buyer'}</td><td class="cell" style="padding:4px 0;word-break:break-word;">${data.buyerName || '—'}</td></tr>
+          <tr><td class="cell" style="padding:4px 0;color:#777;width:110px;white-space:nowrap;">${pick4(lang, 'Comprador', 'Buyer', 'Acheteur', 'Acquirente')}</td><td class="cell" style="padding:4px 0;word-break:break-word;">${data.buyerName || '—'}</td></tr>
           <tr><td style="padding:4px 0;color:#777;">Email</td><td class="cell" style="padding:4px 0;word-break:break-word;"><a href="mailto:${data.buyerEmail}">${data.buyerEmail}</a></td></tr>
-          <tr><td style="padding:4px 0;color:#777;">${isEs ? 'Idioma' : 'Language'}</td><td class="cell" style="padding:4px 0;word-break:break-word;">${data.lang.toUpperCase()}</td></tr>
+          <tr><td style="padding:4px 0;color:#777;">${pick4(lang, 'Idioma', 'Language', 'Langue', 'Lingua')}</td><td class="cell" style="padding:4px 0;word-break:break-word;">${data.lang.toUpperCase()}</td></tr>
         </table>
 
-        ${itemsTableHtml(data.items, fmt, isEs)}
-        ${totalsTableHtml(data, fmt, isEs)}
+        ${itemsTableHtml(data.items, fmt, lang)}
+        ${totalsTableHtml(data, fmt, lang)}
 
         ${!deliveredToBuyer ? `
         <div style="background:#fff8e7;border:1px solid #f0e0a0;padding:12px 16px;margin-bottom:20px;font-size:11px;color:#806000;">
-          ${isEs
-            ? `Plan free de Resend: este email de confirmación NO llegó al comprador. Solo vos lo estás recibiendo. Verificá un dominio en resend.com/domains para que el comprador reciba su propia confirmación.`
-            : `Resend free plan: this confirmation email did NOT reach the buyer. Only you are receiving it. Verify a domain at resend.com/domains so the buyer gets their own confirmation.`
-          }
+          ${pick4(lang,
+            `Plan free de Resend: este email de confirmación NO llegó al comprador. Solo vos lo estás recibiendo. Verificá un dominio en resend.com/domains para que el comprador reciba su propia confirmación.`,
+            `Resend free plan: this confirmation email did NOT reach the buyer. Only you are receiving it. Verify a domain at resend.com/domains so the buyer gets their own confirmation.`,
+            `Offre gratuite Resend : cet e-mail de confirmation n'a PAS été remis à l'acheteur. Vous seul le recevez. Vérifiez un domaine sur resend.com/domains pour que l'acheteur reçoive sa propre confirmation.`,
+            `Piano gratuito di Resend: questa email di conferma NON è arrivata all'acquirente. La ricevi solo tu. Verifica un dominio su resend.com/domains affinché l'acquirente riceva la propria conferma.`,
+          )}
         </div>` : ''}
 
         <div style="text-align:center;">
           <a href="${appUrl}/admin/orders"
              class="cta" style="display:inline-block;background:#111;color:#fff;font-size:11px;letter-spacing:1px;padding:12px 28px;text-decoration:none;">
-            ${isEs ? 'VER EN ADMIN' : 'VIEW IN ADMIN'}
+            ${pick4(lang, 'VER EN ADMIN', 'VIEW IN ADMIN', 'VOIR DANS L\'ADMIN', 'VEDI NELL\'ADMIN')}
           </a>
         </div>
         </td></tr>
@@ -262,11 +269,11 @@ export async function sendOrderConfirmation(data: OrderEmailData) {
   const siteName = await getSiteName()
   const appUrl   = await getAppUrl()
   const resend   = new Resend(apiKey)
-  const isEs     = data.lang === 'es'
+  const lang     = data.lang
   const shortId  = data.orderId.slice(-8).toUpperCase()
 
-  const buyerSubject = isEs ? `Pedido confirmado #${shortId} - ${siteName}` : `Order confirmed #${shortId} - ${siteName}`
-  const adminSubject = isEs ? `Nuevo pedido #${shortId} - ${siteName}`     : `New order #${shortId} - ${siteName}`
+  const buyerSubject = pick4(lang, `Pedido confirmado #${shortId} - ${siteName}`, `Order confirmed #${shortId} - ${siteName}`, `Commande confirmée #${shortId} - ${siteName}`, `Ordine confermato #${shortId} - ${siteName}`)
+  const adminSubject = pick4(lang, `Nuevo pedido #${shortId} - ${siteName}`, `New order #${shortId} - ${siteName}`, `Nouvelle commande #${shortId} - ${siteName}`, `Nuovo ordine #${shortId} - ${siteName}`)
 
   // Al comprador se le intenta mandar SIEMPRE su confirmacion. Con el remitente de prueba de
   // Resend (plan gratis) solo se entrega si su direccion es la duena de la cuenta, como en las

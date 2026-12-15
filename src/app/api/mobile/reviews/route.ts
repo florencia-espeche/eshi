@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { getMobileUser } from '@/lib/mobile-auth'
-import type { Locale } from '@/i18n/config'
+import { parseLocale, type Locale } from '@/i18n/config'
+import { trField } from '@/i18n/fields'
 
 // GET /api/mobile/reviews?lang=es
 // Espejo de la lógica de src/app/[lang]/account/reviews/page.tsx: productos
@@ -11,7 +12,7 @@ export async function GET(req: NextRequest) {
   if (!auth) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
 
   const { searchParams } = new URL(req.url)
-  const lang = (searchParams.get('lang') === 'en' ? 'en' : 'es') as Locale
+  const lang = parseLocale(searchParams.get('lang'))
   const isEs = lang === 'es'
 
   const paidOrders = await prisma.order.findMany({
@@ -37,7 +38,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(
     purchasedProducts.map(p => ({
       id: p.id,
-      name: isEs && p.nameEs ? p.nameEs : p.name,
+      name: trField<string>(p, 'name', lang),
       slug: p.slug,
       image: p.images[0]?.url ?? null,
       reviewed: reviewByProductId.has(p.id),

@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { trField } from '@/i18n/fields'
+import { parseLocale } from '@/i18n/config'
 
 // Relevance scoring weights
 const W = { nameExact: 100, nameStart: 80, nameContains: 50, descContains: 20, slugContains: 30 }
@@ -26,7 +28,7 @@ function score(text: string | null | undefined, q: string, weight: number): numb
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
   const q    = (searchParams.get('q') ?? '').trim()
-  const lang = searchParams.get('lang') ?? 'en'
+  const lang = parseLocale(searchParams.get('lang'), 'en')
   const isEs = lang === 'es'
 
   if (q.length < 2) return NextResponse.json({ products: [], categories: [], pages: [], suggestions: [] })
@@ -99,30 +101,40 @@ export async function GET(req: NextRequest) {
       OR: [
         ...buildTermConditions('name'),
         ...buildTermConditions('nameEs'),
+        ...buildTermConditions('nameFr'),
+        ...buildTermConditions('nameIt'),
         ...buildTermConditions('description'),
         ...buildTermConditions('descriptionEs'),
+        ...buildTermConditions('descriptionFr'),
+        ...buildTermConditions('descriptionIt'),
         ...buildTermConditions('slug'),
         // Also search by category name
         { category: { name:   { contains: q, mode: 'insensitive' } } },
         { category: { nameEs: { contains: q, mode: 'insensitive' } } },
+        { category: { nameFr: { contains: q, mode: 'insensitive' } } },
+        { category: { nameIt: { contains: q, mode: 'insensitive' } } },
         ...allTerms.map(t => ({ category: { name:   { contains: t, mode: 'insensitive' } } })),
         ...allTerms.map(t => ({ category: { nameEs: { contains: t, mode: 'insensitive' } } })),
+        ...allTerms.map(t => ({ category: { nameFr: { contains: t, mode: 'insensitive' as const } } })),
+        ...allTerms.map(t => ({ category: { nameIt: { contains: t, mode: 'insensitive' as const } } })),
       ],
     },
     take: 20,
     include: {
       images:   { orderBy: { position: 'asc' }, take: 1 },
-      category: { select: { name: true, nameEs: true } },
+      category: { select: { name: true, nameEs: true, nameFr: true, nameIt: true } },
     },
   })
 
   const scoredProducts = products.map(p => {
-    const name = (isEs && p.nameEs) ? p.nameEs : p.name
-    const desc = (isEs && p.descriptionEs) ? p.descriptionEs : p.description
-    const catName = isEs ? (p.category?.nameEs ?? p.category?.name) : p.category?.name
+    const name = trField<string>(p, 'name', lang)
+    const desc = trField<string | null>(p, 'description', lang)
+    const catName = p.category ? trField<string>(p.category, 'name', lang) : undefined
     const s =
       score(p.name, q, W.nameContains) +
       score(p.nameEs, q, W.nameContains) +
+      score(p.nameFr, q, W.nameContains) +
+      score(p.nameIt, q, W.nameContains) +
       score(desc, q, W.descContains) +
       score(p.slug, q, W.slugContains)
     return {
@@ -145,22 +157,26 @@ export async function GET(req: NextRequest) {
       OR: [
         { name:        { contains: q, mode: 'insensitive' } },
         { nameEs:      { contains: q, mode: 'insensitive' } },
+        { nameFr:      { contains: q, mode: 'insensitive' } },
+        { nameIt:      { contains: q, mode: 'insensitive' } },
         { description: { contains: q, mode: 'insensitive' } },
         { slug:        { contains: q, mode: 'insensitive' } },
         ...allTerms.map(t => ({ name:   { contains: t, mode: 'insensitive' } })),
         ...allTerms.map(t => ({ nameEs: { contains: t, mode: 'insensitive' } })),
+        ...allTerms.map(t => ({ nameFr: { contains: t, mode: 'insensitive' as const } })),
+        ...allTerms.map(t => ({ nameIt: { contains: t, mode: 'insensitive' as const } })),
         ...allTerms.map(t => ({ slug:   { contains: t, mode: 'insensitive' } })),
-      ],
+      ] as any,
     },
     take: 6,
-    select: { id: true, name: true, nameEs: true, slug: true, parentId: true },
+    select: { id: true, name: true, nameEs: true, nameFr: true, nameIt: true, slug: true, parentId: true },
   })
 
   const scoredCats = categories.map(c => ({
     id:   c.id,
-    name: (isEs && c.nameEs) ? c.nameEs : c.name,
+    name: trField<string>(c, 'name', lang),
     slug: c.slug,
-    score: score(c.name, q, W.nameContains) + score(c.nameEs, q, W.nameContains),
+    score: score(c.name, q, W.nameContains) + score(c.nameEs, q, W.nameContains) + score(c.nameFr, q, W.nameContains) + score(c.nameIt, q, W.nameContains),
   })).sort((a, b) => b.score - a.score)
 
   // ── Static pages ──────────────────────────────────────────────────────────
@@ -169,15 +185,17 @@ export async function GET(req: NextRequest) {
       OR: [
         { title:   { contains: q, mode: 'insensitive' } },
         { titleEs: { contains: q, mode: 'insensitive' } },
+        { titleFr: { contains: q, mode: 'insensitive' } },
+        { titleIt: { contains: q, mode: 'insensitive' } },
       ],
     },
     take: 3,
-    select: { id: true, slug: true, title: true, titleEs: true },
+    select: { id: true, slug: true, title: true, titleEs: true, titleFr: true, titleIt: true },
   })
 
   const scoredPages = pages.map(p => ({
     slug:  p.slug,
-    title: (isEs && p.titleEs) ? p.titleEs : p.title,
+    title: trField<string>(p, 'title', lang),
   }))
 
   // ── Smart suggestions (related terms) ─────────────────────────────────────

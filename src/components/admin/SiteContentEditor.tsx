@@ -7,6 +7,8 @@ export interface ContentRow {
   key: string
   valueEn: string
   valueEs: string
+  valueFr: string
+  valueIt: string
 }
 
 const GROUPS = [
@@ -36,7 +38,7 @@ export function SiteContentEditor({ initialRows }: { initialRows: Record<string,
 
   const current = rows[activeGroup] ?? []
 
-  const update = (key: string, field: 'valueEn' | 'valueEs', value: string) => {
+  const update = (key: string, field: 'valueEn' | 'valueEs' | 'valueFr' | 'valueIt', value: string) => {
     setRows(prev => ({
       ...prev,
       [activeGroup]: prev[activeGroup].map(r => r.key === key ? { ...r, [field]: value } : r),
@@ -85,9 +87,9 @@ export function SiteContentEditor({ initialRows }: { initialRows: Record<string,
         {error && <span className="font-body text-[12px] text-red-600">{error}</span>}
       </div>
 
-      <div className="bg-white border border-dior-gray-200">
-        <div className="grid grid-cols-[1fr_1.4fr_1.4fr] gap-3 px-4 py-2.5 bg-dior-gray-50 border-b border-dior-gray-200">
-          {['Clave', 'Ingles', 'Espanol'].map(h => (
+      <div className="bg-white border border-dior-gray-200 overflow-x-auto"><div className="min-w-[900px]">
+        <div className="grid grid-cols-[0.8fr_1.2fr_1.2fr_1.2fr_1.2fr] gap-3 px-4 py-2.5 bg-dior-gray-50 border-b border-dior-gray-200">
+          {['Clave', 'Ingles', 'Espanol', 'Frances', 'Italiano'].map(h => (
             <span key={h} className="label-dior text-[9px] text-dior-gray-400 tracking-[0.1em]">{h}</span>
           ))}
         </div>
@@ -96,15 +98,17 @@ export function SiteContentEditor({ initialRows }: { initialRows: Record<string,
             <p className="font-body text-sm text-dior-gray-400 text-center py-12">Sin textos en este grupo todavia.</p>
           ) : (
             current.map(row => (
-              <div key={row.key} className="grid grid-cols-[1fr_1.4fr_1.4fr] gap-3 px-4 py-2.5 items-center">
+              <div key={row.key} className="grid grid-cols-[0.8fr_1.2fr_1.2fr_1.2fr_1.2fr] gap-3 px-4 py-2.5 items-center">
                 <span className="font-body text-[12px] text-dior-gray-500 truncate" title={row.key}>{shortKey(row.key)}</span>
                 <input value={row.valueEn} onChange={e => update(row.key, 'valueEn', e.target.value)} className={inputCls} />
                 <input value={row.valueEs} onChange={e => update(row.key, 'valueEs', e.target.value)} className={inputCls} />
+                <input value={row.valueFr} onChange={e => update(row.key, 'valueFr', e.target.value)} className={inputCls} />
+                <input value={row.valueIt} onChange={e => update(row.key, 'valueIt', e.target.value)} className={inputCls} />
               </div>
             ))
           )}
         </div>
-      </div>
+      </div></div>
     </div>
   )
 }

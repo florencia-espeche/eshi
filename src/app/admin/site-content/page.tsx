@@ -18,7 +18,7 @@ export default async function AdminSiteContentPage() {
   for (const g of EDITABLE_GROUPS) grouped[g] = []
   for (const r of rows) {
     if (!grouped[r.group]) grouped[r.group] = []
-    grouped[r.group].push({ key: r.key, valueEn: r.valueEn, valueEs: r.valueEs })
+    grouped[r.group].push({ key: r.key, valueEn: r.valueEn, valueEs: r.valueEs, valueFr: (r as any).valueFr ?? '', valueIt: (r as any).valueIt ?? '' })
   }
 
   return (

@@ -7,10 +7,10 @@ export const dynamic = 'force-dynamic'
 const CARD_FIELDS = {
   select: {
     id: true, name: true, slug: true, parentId: true,
-    menuCard1Type: true, menuCard1Src: true, menuCard1Poster: true, menuCard1Label: true, menuCard1LabelEs: true, menuCard1Href: true,
-    menuCard2Type: true, menuCard2Src: true, menuCard2Poster: true, menuCard2Label: true, menuCard2LabelEs: true, menuCard2Href: true,
-    menuCard3Type: true, menuCard3Src: true, menuCard3Poster: true, menuCard3Label: true, menuCard3LabelEs: true, menuCard3Href: true,
-    menuCard4Type: true, menuCard4Src: true, menuCard4Poster: true, menuCard4Label: true, menuCard4LabelEs: true, menuCard4Href: true,
+    menuCard1Type: true, menuCard1Src: true, menuCard1Poster: true, menuCard1Label: true, menuCard1LabelEs: true, menuCard1LabelFr: true, menuCard1LabelIt: true, menuCard1Href: true,
+    menuCard2Type: true, menuCard2Src: true, menuCard2Poster: true, menuCard2Label: true, menuCard2LabelEs: true, menuCard2LabelFr: true, menuCard2LabelIt: true, menuCard2Href: true,
+    menuCard3Type: true, menuCard3Src: true, menuCard3Poster: true, menuCard3Label: true, menuCard3LabelEs: true, menuCard3LabelFr: true, menuCard3LabelIt: true, menuCard3Href: true,
+    menuCard4Type: true, menuCard4Src: true, menuCard4Poster: true, menuCard4Label: true, menuCard4LabelEs: true, menuCard4LabelFr: true, menuCard4LabelIt: true, menuCard4Href: true,
   }
 }
 

@@ -31,8 +31,12 @@ export async function POST(req: NextRequest) {
       slug:      body.slug,
       title:     body.title,
       titleEs:   body.titleEs ?? null,
+      titleFr:   body.titleFr || null,
+      titleIt:   body.titleIt || null,
       content:   body.content,
       contentEs: body.contentEs ?? null,
+      contentFr: body.contentFr || null,
+      contentIt: body.contentIt || null,
     },
   })
 

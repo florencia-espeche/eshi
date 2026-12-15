@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { formatPrice } from '@/lib/utils'
+import { pick4 } from '@/i18n/pick'
 
 interface Product {
   id: string; name: string; slug: string; price: number
@@ -117,13 +118,15 @@ export function SmartSearch({ lang, placeholder, closeLabel, onClose }: Props) {
           // Empty state - trending / recent
           <div className="px-6 md:px-10 py-8">
             <p className="label-dior text-[9px] text-dior-gray-400 tracking-[0.2em] mb-5">
-              {isEs ? 'BUSQUEDAS POPULARES' : 'POPULAR SEARCHES'}
+              {pick4(lang, 'BUSQUEDAS POPULARES', 'POPULAR SEARCHES', 'RECHERCHES POPULAIRES', 'RICERCHE POPOLARI')}
             </p>
             <div className="flex flex-wrap gap-2">
-              {(isEs
-                ? ['Bolsos', 'Vestidos', 'Zapatos de tacon', 'Perfume', 'Joyeria', 'Bolsos de mano', 'Coleccion Otoño']
-                : ['Bags', 'Ready-To-Wear', 'Pumps', 'Perfume', 'Jewelry', 'Handbags', 'Fall Collection']
-              ).map(term => (
+              {(({
+                es: ['Bolsos', 'Vestidos', 'Zapatos de tacon', 'Perfume', 'Joyeria', 'Bolsos de mano', 'Coleccion Otoño'],
+                en: ['Bags', 'Ready-To-Wear', 'Pumps', 'Perfume', 'Jewelry', 'Handbags', 'Fall Collection'],
+                fr: ['Sacs', 'Prêt-à-porter', 'Escarpins', 'Parfum', 'Bijoux', 'Sacs à main', 'Collection automne'],
+                it: ['Borse', 'Abbigliamento', 'Décolleté', 'Profumo', 'Gioielli', 'Borsette', 'Collezione autunno'],
+              } as Record<string, string[]>)[lang] ?? ['Bags', 'Ready-To-Wear', 'Pumps', 'Perfume', 'Jewelry', 'Handbags', 'Fall Collection']).map(term => (
                 <button key={term} onClick={() => handleChange(term)}
                   className="font-body text-sm text-dior-gray-600 hover:text-dior-black border border-dior-gray-200 hover:border-dior-black px-4 py-2 transition-colors">
                   {term}
@@ -136,16 +139,18 @@ export function SmartSearch({ lang, placeholder, closeLabel, onClose }: Props) {
         {query.length >= 2 && !loading && !hasResults && results && (
           <div className="px-6 md:px-10 py-12 text-center">
             <p className="font-display text-2xl font-light text-dior-gray-300 mb-3">
-              {isEs ? 'Sin resultados' : 'No results found'}
+              {pick4(lang, 'Sin resultados', 'No results found', 'Aucun résultat', 'Nessun risultato')}
             </p>
             <p className="font-body text-sm text-dior-gray-400 mb-8">
-              {isEs ? `No encontramos resultados para "${query}"` : `No results found for "${query}"`}
+              {pick4(lang, `No encontramos resultados para "${query}"`, `No results found for "${query}"`, `Aucun résultat pour « ${query} »`, `Nessun risultato per "${query}"`)}
             </p>
             <div className="flex flex-wrap justify-center gap-2">
-              {(isEs
-                ? ['Bolsos', 'Ready-To-Wear', 'Zapatos', 'Accesorios']
-                : ['Bags', 'Ready-To-Wear', 'Shoes', 'Accessories']
-              ).map(s => (
+              {(({
+                es: ['Bolsos', 'Ready-To-Wear', 'Zapatos', 'Accesorios'],
+                en: ['Bags', 'Ready-To-Wear', 'Shoes', 'Accessories'],
+                fr: ['Sacs', 'Prêt-à-porter', 'Chaussures', 'Accessoires'],
+                it: ['Borse', 'Abbigliamento', 'Scarpe', 'Accessori'],
+              } as Record<string, string[]>)[lang] ?? ['Bags', 'Ready-To-Wear', 'Shoes', 'Accessories']).map(s => (
                 <button key={s} onClick={() => handleChange(s)}
                   className="font-body text-sm text-dior-gray-500 hover:text-dior-black border border-dior-gray-200 hover:border-dior-black px-4 py-2 transition-colors">
                   {s}
@@ -162,7 +167,7 @@ export function SmartSearch({ lang, placeholder, closeLabel, onClose }: Props) {
             {results.suggestions.length > 0 && (
               <div>
                 <p className="label-dior text-[9px] text-dior-gray-400 tracking-[0.2em] mb-3">
-                  {isEs ? 'SUGERENCIAS' : 'SUGGESTIONS'}
+                  {pick4(lang, 'SUGERENCIAS', 'SUGGESTIONS', 'SUGGESTIONS', 'SUGGERIMENTI')}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {results.suggestions.map(s => (
@@ -179,7 +184,7 @@ export function SmartSearch({ lang, placeholder, closeLabel, onClose }: Props) {
             {results.categories.length > 0 && (
               <div>
                 <p className="label-dior text-[9px] text-dior-gray-400 tracking-[0.2em] mb-3">
-                  {isEs ? 'COLECCIONES' : 'COLLECTIONS'}
+                  {pick4(lang, 'COLECCIONES', 'COLLECTIONS', 'COLLECTIONS', 'COLLEZIONI')}
                 </p>
                 <div className="space-y-1">
                   {results.categories.map(cat => (
@@ -202,11 +207,11 @@ export function SmartSearch({ lang, placeholder, closeLabel, onClose }: Props) {
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <p className="label-dior text-[9px] text-dior-gray-400 tracking-[0.2em]">
-                    {isEs ? 'PRODUCTOS' : 'PRODUCTS'}
+                    {pick4(lang, 'PRODUCTOS', 'PRODUCTS', 'PRODUITS', 'PRODOTTI')}
                   </p>
                   <Link href={l(`/search?q=${encodeURIComponent(query)}`)} onClick={onClose}
                     className="label-dior text-[9px] text-dior-gray-500 hover:text-dior-black transition-colors tracking-[0.1em]">
-                    {isEs ? 'VER TODOS' : 'SEE ALL'}
+                    {pick4(lang, 'VER TODOS', 'SEE ALL', 'TOUT VOIR', 'VEDI TUTTO')}
                   </Link>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
@@ -237,7 +242,7 @@ export function SmartSearch({ lang, placeholder, closeLabel, onClose }: Props) {
             {results.pages.length > 0 && (
               <div>
                 <p className="label-dior text-[9px] text-dior-gray-400 tracking-[0.2em] mb-3">
-                  {isEs ? 'PAGINAS' : 'PAGES'}
+                  {pick4(lang, 'PAGINAS', 'PAGES', 'PAGES', 'PAGINE')}
                 </p>
                 {results.pages.map(page => (
                   <Link key={page.slug} href={l(`/${page.slug}`)} onClick={onClose}

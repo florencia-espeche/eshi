@@ -4,6 +4,7 @@ import { useSiteName } from '@/components/SiteNameProvider'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useParams } from 'next/navigation'
 import { useSession, signOut } from 'next-auth/react'
 import { useCartStore } from '@/store/cart'
 import { useMounted } from '@/hooks/useMounted'
@@ -604,6 +605,7 @@ function Slide({ children, dir }: { children: React.ReactNode; dir: 'r' | 'l' })
 // ─────────────────────────────────────────────────────────────────────────────
 export function Header() {
   const siteName = useSiteName()
+  const lang = (useParams()?.lang as string | undefined) ?? 'en'
   const [open,  setOpen]  = useState(false)
   const [depth, setDepth] = useState(0)
   const [dir,   setDir]   = useState<'r' | 'l'>('r')

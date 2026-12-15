@@ -1,23 +1,24 @@
 import type { Locale } from '@/i18n/config'
+import { trField } from '@/i18n/fields'
 
 // Return localized name/description from a DB record (Category or Product)
-export function localizeCategory<T extends { name: string; description?: string | null; nameEs?: string | null; descriptionEs?: string | null }>(
+export function localizeCategory<T extends { name: string; description?: string | null }>(
   cat: T, lang: Locale,
 ): T {
   return {
     ...cat,
-    name:        (lang === 'es' && cat.nameEs)        ? cat.nameEs        : cat.name,
-    description: (lang === 'es' && cat.descriptionEs) ? cat.descriptionEs : cat.description,
+    name:        trField<string>(cat, 'name', lang),
+    description: trField<string | null | undefined>(cat, 'description', lang),
   }
 }
 
-export function localizeProduct<T extends { name: string; description?: string | null; nameEs?: string | null; descriptionEs?: string | null }>(
+export function localizeProduct<T extends { name: string; description?: string | null }>(
   product: T, lang: Locale,
 ): T {
   return {
     ...product,
-    name:        (lang === 'es' && product.nameEs)        ? product.nameEs        : product.name,
-    description: (lang === 'es' && product.descriptionEs) ? product.descriptionEs : product.description,
+    name:        trField<string>(product, 'name', lang),
+    description: trField<string | null | undefined>(product, 'description', lang),
   }
 }
 

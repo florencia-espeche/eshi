@@ -2,7 +2,8 @@
 
 import { useState, useRef } from 'react'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { useRouter, useParams } from 'next/navigation'
+import { pick4 } from '@/i18n/pick'
 
 interface Props {
   currentImage: string | null
@@ -15,14 +16,16 @@ export function AvatarUpload({ currentImage, userName, dict }: Props & { dict?: 
   const [error,      setError]      = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
   const router   = useRouter()
+  const _params  = useParams()
+  const lang     = typeof _params?.lang === 'string' ? _params.lang : 'en'
 
   const initials = userName
     ? userName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)
     : 'D'
 
   const handleFile = async (file: File) => {
-    if (!file.type.startsWith('image/')) { setError('Please select an image file'); return }
-    if (file.size > 5 * 1024 * 1024)    { setError('Max file size is 5MB'); return }
+    if (!file.type.startsWith('image/')) { setError(pick4(lang, 'Seleccioná un archivo de imagen', 'Please select an image file', 'Veuillez sélectionner un fichier image', 'Seleziona un file immagine')); return }
+    if (file.size > 5 * 1024 * 1024)    { setError(pick4(lang, 'El tamaño máximo es 5 MB', 'Max file size is 5MB', 'La taille maximale est de 5 Mo', 'La dimensione massima è 5 MB')); return }
     setError('')
 
     // Local preview immediately
@@ -37,18 +40,18 @@ export function AvatarUpload({ currentImage, userName, dict }: Props & { dict?: 
       form.append('avatar', file)
       const res  = await fetch('/api/account/avatar', { method: 'POST', body: form })
       const data = await res.json()
-      if (!res.ok) { setError(data.error ?? 'Upload failed'); return }
+      if (!res.ok) { setError(pick4(lang, 'No se pudo subir', 'Upload failed', 'Échec du téléchargement', 'Caricamento non riuscito')); return }
       setPreview(data.url)
       router.refresh()
     } catch {
-      setError('Upload failed. Check your connection.')
+      setError(pick4(lang, 'No se pudo subir. Revisá tu conexión.', 'Upload failed. Check your connection.', 'Échec du téléchargement. Vérifiez votre connexion.', 'Caricamento non riuscito. Controlla la connessione.'))
     } finally {
       setUploading(false)
     }
   }
 
   const handleRemove = async () => {
-    if (!confirm('Remove your profile photo?')) return
+    if (!confirm(pick4(lang, '¿Quitar tu foto de perfil?', 'Remove your profile photo?', 'Supprimer votre photo de profil ?', 'Rimuovere la tua foto del profilo?'))) return
     setUploading(true)
     try {
       await fetch('/api/account/avatar', { method: 'DELETE' })
@@ -92,7 +95,7 @@ export function AvatarUpload({ currentImage, userName, dict }: Props & { dict?: 
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
           className="label-dior text-[9px] tracking-[0.2em] text-dior-black underline underline-offset-2 hover:opacity-50 transition-opacity disabled:opacity-30">
-          {preview ? dict?.changePhoto ?? 'Change photo' : dict?.uploadPhoto ?? 'Upload photo'}
+          {preview ? dict?.changePhoto ?? pick4(lang, 'Cambiar foto', 'Change photo', 'Changer la photo', 'Cambia foto') : dict?.uploadPhoto ?? pick4(lang, 'Subir foto', 'Upload photo', 'Ajouter une photo', 'Carica foto')}
         </button>
         {preview && (
           <>
@@ -101,7 +104,7 @@ export function AvatarUpload({ currentImage, userName, dict }: Props & { dict?: 
               onClick={handleRemove}
               disabled={uploading}
               className="label-dior text-[9px] tracking-[0.2em] text-dior-gray-400 hover:text-red-500 transition-colors disabled:opacity-30">
-              Remove
+              {pick4(lang, 'Quitar', 'Remove', 'Supprimer', 'Rimuovi')}
             </button>
           </>
         )}

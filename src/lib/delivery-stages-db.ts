@@ -15,9 +15,16 @@ export class StageError extends Error {
   }
 }
 
-type Row = { id: string; seq: number; nameEs: string; nameEn: string; descriptionEs: string; descriptionEn: string; kind: string }
+type Row = {
+  id: string; seq: number; nameEs: string; nameEn: string; descriptionEs: string; descriptionEn: string; kind: string
+  nameFr?: string | null; nameIt?: string | null; descriptionFr?: string | null; descriptionIt?: string | null
+}
 export function toStageLike(r: Row): StageLike {
-  return { id: r.id, seq: r.seq, nameEs: r.nameEs, nameEn: r.nameEn, descriptionEs: r.descriptionEs, descriptionEn: r.descriptionEn, kind: r.kind as StageKind }
+  return {
+    id: r.id, seq: r.seq, nameEs: r.nameEs, nameEn: r.nameEn, descriptionEs: r.descriptionEs, descriptionEn: r.descriptionEn,
+    nameFr: r.nameFr ?? '', nameIt: r.nameIt ?? '', descriptionFr: r.descriptionFr ?? '', descriptionIt: r.descriptionIt ?? '',
+    kind: r.kind as StageKind,
+  }
 }
 
 /** Etapas en orden de creación. Para las páginas del comprador: nunca lanza. */
@@ -67,6 +74,8 @@ export async function updateStage(id: string, input: StageInput) {
   const merged: StageInput = {
     nameEs: input.nameEs ?? current.nameEs, nameEn: input.nameEn ?? current.nameEn,
     descriptionEs: input.descriptionEs ?? current.descriptionEs, descriptionEn: input.descriptionEn ?? current.descriptionEn,
+    nameFr: input.nameFr ?? current.nameFr, nameIt: input.nameIt ?? current.nameIt,
+    descriptionFr: input.descriptionFr ?? current.descriptionFr, descriptionIt: input.descriptionIt ?? current.descriptionIt,
     kind: input.kind ?? current.kind,
   }
   const v = validateStageInput(merged, { existing, editingId: id })

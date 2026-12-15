@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { signOut } from 'next-auth/react'
 
-type Lang = 'es' | 'en'
+type Lang = 'es' | 'en' | 'fr' | 'it'
 
 const T = {
   es: {
@@ -41,6 +41,40 @@ const T = {
       generic: 'The account could not be deleted. Please try again in a few minutes.',
     } as Record<string, string>,
   },
+  fr: {
+    admin: 'Ceci est un compte administrateur et il ne peut pas être supprimé d\'ici.',
+    blockedTitle: 'Nous ne pouvons pas encore supprimer votre compte',
+    blocked: (n: number) => `Vous avez ${n} commande${n === 1 ? '' : 's'} payée${n === 1 ? '' : 's'} qui n\'${n === 1 ? 'a' : 'ont'} pas encore été livrée${n === 1 ? '' : 's'}. Nous avons besoin de votre adresse pour ${n === 1 ? 'l\'' : 'les '}expédier. Une fois ${n === 1 ? 'livrée ou annulée' : 'livrées ou annulées'}, revenez sur cette page.`,
+    orders: 'Voir mes commandes',
+    password: 'Votre mot de passe', confirmLabel: 'Pour confirmer, saisissez SUPPRIMER', confirmWord: 'SUPPRIMER', confirmPlaceholder: 'SUPPRIMER',
+    submit: 'Supprimer définitivement mon compte', working: 'Suppression',
+    done: 'Votre compte a été supprimé. Merci d\'avoir fait partie de l\'aventure.',
+    errors: {
+      invalid_password: 'Le mot de passe est incorrect.',
+      invalid_confirmation: 'Saisissez le mot SUPPRIMER pour confirmer.',
+      too_many_attempts: 'Trop de tentatives. Réessayez dans 15 minutes.',
+      admin: 'Ceci est un compte administrateur et il ne peut pas être supprimé d\'ici.',
+      unauthorized: 'Votre session a expiré. Reconnectez-vous et réessayez.',
+      generic: 'Le compte n\'a pas pu être supprimé. Veuillez réessayer dans quelques minutes.',
+    } as Record<string, string>,
+  },
+  it: {
+    admin: 'Questo è un account amministratore e non può essere eliminato da qui.',
+    blockedTitle: 'Non possiamo ancora eliminare il tuo account',
+    blocked: (n: number) => `Hai ${n} ordine${n === 1 ? '' : 'i'} pagat${n === 1 ? 'o' : 'i'} che non ${n === 1 ? 'è' : 'sono'} ancora stat${n === 1 ? 'o' : 'i'} consegnat${n === 1 ? 'o' : 'i'}. Ci serve il tuo indirizzo per spedirl${n === 1 ? 'o' : 'i'}. Quando ${n === 1 ? 'sarà consegnato o annullato' : 'saranno consegnati o annullati'}, torna su questa pagina.`,
+    orders: 'Vedi i miei ordini',
+    password: 'La tua password', confirmLabel: 'Per confermare, scrivi ELIMINA', confirmWord: 'ELIMINA', confirmPlaceholder: 'ELIMINA',
+    submit: 'Elimina definitivamente il mio account', working: 'Eliminazione',
+    done: 'Il tuo account è stato eliminato. Grazie per aver fatto parte di noi.',
+    errors: {
+      invalid_password: 'La password non è corretta.',
+      invalid_confirmation: 'Scrivi la parola ELIMINA per confermare.',
+      too_many_attempts: 'Troppi tentativi. Riprova tra 15 minuti.',
+      admin: 'Questo è un account amministratore e non può essere eliminato da qui.',
+      unauthorized: 'La tua sessione è scaduta. Accedi di nuovo e riprova.',
+      generic: 'Non è stato possibile eliminare l\'account. Riprova tra qualche minuto.',
+    } as Record<string, string>,
+  },
 }
 
 const inputCls = 'w-full border border-dior-gray-200 px-4 py-3.5 font-body text-sm text-dior-black outline-none focus:border-dior-black transition-colors bg-white'
@@ -55,7 +89,7 @@ export function DeleteAccountForm({ lang, hasPassword, ordersInProgress, isAdmin
   isAdmin: boolean
   onDeleted?: () => void
 }) {
-  const t = T[lang === 'es' ? 'es' : 'en']
+  const t = T[lang]
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [loading, setLoading] = useState(false)

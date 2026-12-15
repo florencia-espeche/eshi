@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { pick4 } from '@/i18n/pick'
 
 interface Props {
   lang:             string
@@ -17,7 +18,6 @@ export function NewsletterForm({ lang, subscribeDesc, emailPlaceholder, subscrib
   const [success, setSuccess]     = useState(false)
   const [error,   setError]       = useState('')
   const router = useRouter()
-  const isEs   = lang === 'es'
 
   // For logged-in users, use their session email
   const sessionEmail = session?.user?.email ?? ''
@@ -43,12 +43,14 @@ export function NewsletterForm({ lang, subscribeDesc, emailPlaceholder, subscrib
       })
       const data = await res.json()
       if (!res.ok) {
-        setError(data.error ?? (isEs ? 'Error al suscribirse' : 'Failed to subscribe'))
+        setError(res.status === 401
+          ? pick4(lang, 'Debes iniciar sesión para suscribirte.', 'You must sign in to subscribe.', 'Vous devez vous connecter pour vous abonner.', 'Devi accedere per iscriverti.')
+          : pick4(lang, 'Error al suscribirse', 'Failed to subscribe', 'Échec de l\'inscription', 'Iscrizione non riuscita'))
         return
       }
       setSuccess(true)
     } catch {
-      setError(isEs ? 'Error de red.' : 'Network error.')
+      setError(pick4(lang, 'Error de red.', 'Network error.', 'Erreur réseau.', 'Errore di rete.'))
     } finally {
       setLoading(false)
     }
@@ -63,7 +65,7 @@ export function NewsletterForm({ lang, subscribeDesc, emailPlaceholder, subscrib
       {success ? (
         <div className="border border-dior-gray-700 px-4 py-3 text-center">
           <p className="font-body text-[13px] text-dior-gray-300">
-            {isEs ? 'Gracias! Te has suscripto correctamente.' : 'Thank you! You have been subscribed.'}
+            {pick4(lang, '¡Gracias! Te has suscripto correctamente.', 'Thank you! You have been subscribed.', 'Merci ! Vous êtes bien abonné(e).', 'Grazie! Ti sei iscritto correttamente.')}
           </p>
         </div>
 
@@ -74,12 +76,12 @@ export function NewsletterForm({ lang, subscribeDesc, emailPlaceholder, subscrib
         /* Not logged in — show sign in prompt */
         <div className="flex gap-0">
           <div className="flex-1 border border-dior-gray-700 px-4 py-3 font-body text-[12px] text-dior-gray-600 bg-transparent">
-            {isEs ? 'Inicia sesion para suscribirte' : 'Sign in to subscribe'}
+            {pick4(lang, 'Iniciá sesión para suscribirte', 'Sign in to subscribe', 'Connectez-vous pour vous abonner', 'Accedi per iscriverti')}
           </div>
           <button
             onClick={() => router.push(`/${lang}/auth/login`)}
             className="bg-white text-dior-black label-dior text-[9px] px-6 py-3 tracking-[0.2em] hover:bg-dior-gray-200 transition-colors shrink-0">
-            {isEs ? 'INGRESAR' : 'SIGN IN'}
+            {pick4(lang, 'INGRESAR', 'SIGN IN', 'SE CONNECTER', 'ACCEDI')}
           </button>
         </div>
 

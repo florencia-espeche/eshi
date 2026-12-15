@@ -19,6 +19,8 @@ export async function PATCH(req: NextRequest, { params }: P) {
       data: {
         titleEn:   body.titleEn,
         titleEs:   body.titleEs ?? null,
+        titleFr:   body.titleFr || null,
+        titleIt:   body.titleIt || null,
         sortOrder: body.sortOrder ?? 0,
       },
       include: { links: { orderBy: { sortOrder: 'asc' } } },

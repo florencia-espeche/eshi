@@ -1,24 +1,14 @@
 import type { Dictionary } from '@/i18n/dictionaries'
 
+// Franja fina superior: avisos de envio, devoluciones y novedades (estructura de tienda de moda rapida).
 export function AnnouncementBar({ dict }: { dict: Dictionary['footer'] }) {
-  const items = [
-    dict.delivery,
-    dict.returns,
-    dict.giftwrap,
-    dict.newArrivals,
-  ]
+  const items = [dict.delivery, dict.returns, dict.giftwrap, dict.newArrivals].filter(Boolean)
   return (
-    <div className="border-b border-dior-gray-200 py-[14px] overflow-hidden bg-white">
-      <div className="flex whitespace-nowrap animate-marquee">
-        {[0, 1, 2].map(i => (
-          <span key={i} className="label-dior text-[9px] text-dior-gray-500 tracking-[0.35em] px-10 shrink-0">
-            {items.map((item, j) => (
-              <span key={j}>
-                {item}
-                {j < items.length - 1 && <span className="mx-6">&#xB7;</span>}
-              </span>
-            ))}
-            <span className="mx-6">&#xB7;</span>
+    <div className="bg-dior-black text-white">
+      <div className="mx-auto flex h-8 max-w-[1600px] items-center justify-center gap-6 overflow-hidden px-4 text-[12px] font-medium">
+        {items.map((item, i) => (
+          <span key={i} className={`whitespace-nowrap ${i > 1 ? 'hidden md:inline' : i > 0 ? 'hidden sm:inline' : ''}`}>
+            {item}
           </span>
         ))}
       </div>

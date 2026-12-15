@@ -2,12 +2,14 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { pick4 } from '@/i18n/pick'
 
 interface Props {
   user: { id: string; name: string | null; email: string; phone: string | null }
+  lang?: string
 }
 
-export function ProfileForm({ user }: Props) {
+export function ProfileForm({ user, lang = 'en' }: Props) {
   const router = useRouter()
   const [form, setForm] = useState({
     name: user.name ?? '',
@@ -34,7 +36,7 @@ export function ProfileForm({ user }: Props) {
       setSuccess(true)
       router.refresh()
     } catch {
-      setError('Could not save changes. Please try again.')
+      setError(pick4(lang, 'No se pudieron guardar los cambios. Intentá de nuevo.', 'Could not save changes. Please try again.', 'Impossible d\'enregistrer les modifications. Veuillez réessayer.', 'Impossibile salvare le modifiche. Riprova.'))
     } finally {
       setLoading(false)
     }
@@ -44,7 +46,7 @@ export function ProfileForm({ user }: Props) {
     <form onSubmit={handleSubmit} className="space-y-6">
       {success && (
         <div className="bg-green-50 border border-green-200 px-4 py-3">
-          <p className="font-body text-xs text-green-700">Your information has been updated.</p>
+          <p className="font-body text-xs text-green-700">{pick4(lang, 'Tus datos fueron actualizados.', 'Your information has been updated.', 'Vos informations ont été mises à jour.', 'I tuoi dati sono stati aggiornati.')}</p>
         </div>
       )}
       {error && (
@@ -54,9 +56,9 @@ export function ProfileForm({ user }: Props) {
       )}
 
       {[
-        { key: 'name', label: 'Full Name', type: 'text' },
-        { key: 'email', label: 'Email Address', type: 'email' },
-        { key: 'phone', label: 'Phone Number', type: 'tel' },
+        { key: 'name', label: pick4(lang, 'Nombre completo', 'Full Name', 'Nom complet', 'Nome completo'), type: 'text' },
+        { key: 'email', label: pick4(lang, 'Correo electrónico', 'Email Address', 'Adresse e-mail', 'Indirizzo email'), type: 'email' },
+        { key: 'phone', label: pick4(lang, 'Teléfono', 'Phone Number', 'Numéro de téléphone', 'Numero di telefono'), type: 'tel' },
       ].map(({ key, label, type }) => (
         <div key={key}>
           <label className="label-dior text-[9px] text-dior-gray-500 mb-2 block tracking-[0.2em]">
@@ -76,7 +78,7 @@ export function ProfileForm({ user }: Props) {
         disabled={loading}
         className="btn-dior w-full py-4 text-[11px] disabled:opacity-60"
       >
-        {loading ? 'Saving...' : 'Save Changes'}
+        {loading ? pick4(lang, 'Guardando...', 'Saving...', 'Enregistrement...', 'Salvataggio...') : pick4(lang, 'Guardar cambios', 'Save Changes', 'Enregistrer les modifications', 'Salva modifiche')}
       </button>
     </form>
   )

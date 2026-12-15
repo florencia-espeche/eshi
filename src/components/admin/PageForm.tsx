@@ -8,11 +8,15 @@ interface PageFormData {
   slug: string
   title: string
   titleEs: string
+  titleFr: string
+  titleIt: string
   content: string
   contentEs: string
+  contentFr: string
+  contentIt: string
 }
 
-const EMPTY: PageFormData = { slug: '', title: '', titleEs: '', content: '', contentEs: '' }
+const EMPTY: PageFormData = { slug: '', title: '', titleEs: '', titleFr: '', titleIt: '', content: '', contentEs: '', contentFr: '', contentIt: '' }
 
 function slugify(s: string) {
   return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
@@ -82,6 +86,12 @@ export function PageForm({
         <Field label="Titulo (ES)">
           <input value={data.titleEs} onChange={e => set('titleEs', e.target.value)} className={inputCls} />
         </Field>
+        <Field label="Titulo (FR)">
+          <input value={data.titleFr} onChange={e => set('titleFr', e.target.value)} className={inputCls} />
+        </Field>
+        <Field label="Titulo (IT)">
+          <input value={data.titleIt} onChange={e => set('titleIt', e.target.value)} className={inputCls} />
+        </Field>
       </div>
 
       <Field label="Slug" hint={slugLocked ? 'Esta pagina esta enlazada desde el sitio; el slug no se puede cambiar.' : 'Usado en la URL: /{slug}'}>
@@ -98,6 +108,14 @@ export function PageForm({
 
       <Field label="Contenido (ES)" hint="Si se deja vacio, el sitio mostrara el contenido en ingles como respaldo.">
         <textarea rows={10} value={data.contentEs} onChange={e => set('contentEs', e.target.value)} className={textareaCls} />
+      </Field>
+
+      <Field label="Contenido (FR)" hint="Si se deja vacio, el sitio mostrara el contenido en ingles como respaldo.">
+        <textarea rows={10} value={data.contentFr} onChange={e => set('contentFr', e.target.value)} className={textareaCls} />
+      </Field>
+
+      <Field label="Contenido (IT)" hint="Si se deja vacio, el sitio mostrara el contenido en ingles como respaldo.">
+        <textarea rows={10} value={data.contentIt} onChange={e => set('contentIt', e.target.value)} className={textareaCls} />
       </Field>
 
       <div className="flex items-center gap-4 pt-4 border-t border-dior-gray-200">

@@ -15,6 +15,8 @@ export async function PATCH(req: NextRequest, { params }: P) {
     data: {
       labelEn:   body.labelEn,
       labelEs:   body.labelEs ?? null,
+      labelFr:   body.labelFr || null,
+      labelIt:   body.labelIt || null,
       href:      body.href,
       sortOrder: body.sortOrder ?? 0,
     },

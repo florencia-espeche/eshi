@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { Tracking } from '@/lib/order-tracking'
+import { pick4 } from '@/i18n/pick'
 
 // Recorrido del envío con el camioncito. Dibuja tantas paradas como etapas haya (de 1 a 12).
 // Cada parada ocupa 1/N del ancho. Si en un celular no entran con su ancho mínimo, el recorrido
@@ -125,15 +126,15 @@ export function OrderTracker({ tracking, lang }: { tracking: Tracking; lang: str
   }, [hover, pinned])
 
   const fmt = (iso: string) =>
-    new Date(iso).toLocaleString(es ? 'es-AR' : 'en-GB', {
+    new Date(iso).toLocaleString(pick4(lang, 'es-AR', 'en-GB', 'fr-FR', 'it-IT'), {
       day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false,
     })
 
   const active = hover ?? pinned
   const dateTextFor = (step: Tracking['steps'][number]) => {
-    if (step.state === 'upcoming') return es ? 'Pendiente' : 'Pending'
-    if (step.at) return mounted ? fmt(step.at) + (step.approximate ? (es ? ' (aprox.)' : ' (approx.)') : '') : ''
-    return es ? 'Sin fecha registrada' : 'No date recorded'
+    if (step.state === 'upcoming') return pick4(lang, 'Pendiente', 'Pending', 'En attente', 'In attesa')
+    if (step.at) return mounted ? fmt(step.at) + (step.approximate ? (pick4(lang, ' (aprox.)', ' (approx.)', ' (env.)', ' (circa)')) : '') : ''
+    return pick4(lang, 'Sin fecha registrada', 'No date recorded', 'Aucune date enregistrée', 'Nessuna data registrata')
   }
   const ease = `${TRAVEL_MS}ms cubic-bezier(0.65, 0, 0.35, 1)`
   // OJO: 'none' solo vale como valor completo. Escribir `left none` es CSS inválido: el navegador lo
@@ -186,9 +187,9 @@ export function OrderTracker({ tracking, lang }: { tracking: Tracking; lang: str
             const current  = step.state === 'current'
             const isOpen   = active === i
 
-            const stateText = upcoming ? (es ? 'pendiente' : 'pending')
-                            : current  ? (es ? 'etapa actual' : 'current stage')
-                            : (es ? 'completada' : 'completed')
+            const stateText = upcoming ? (pick4(lang, 'pendiente', 'pending', 'en attente', 'in attesa'))
+                            : current  ? (pick4(lang, 'etapa actual', 'current stage', 'étape actuelle', 'fase attuale'))
+                            : (pick4(lang, 'completada', 'completed', 'terminée', 'completata'))
 
             return (
               <div

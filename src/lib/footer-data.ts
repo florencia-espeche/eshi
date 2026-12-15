@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { safeQuery } from '@/lib/db'
 import type { Locale } from '@/i18n/config'
+import { trField } from '@/i18n/fields'
 
 export interface FooterLinkData { label: string; href: string }
 export interface FooterColumnData { title: string; links: FooterLinkData[] }
@@ -12,9 +13,9 @@ export async function getFooterColumns(lang: Locale): Promise<FooterColumnData[]
   }), [])
 
   return columns.map(col => ({
-    title: (lang === 'es' && col.titleEs) ? col.titleEs : col.titleEn,
+    title: trField<string>(col, 'title', lang, 'titleEn'),
     links: col.links.map(link => ({
-      label: (lang === 'es' && link.labelEs) ? link.labelEs : link.labelEn,
+      label: trField<string>(link, 'label', lang, 'labelEn'),
       href:  link.href,
     })),
   }))

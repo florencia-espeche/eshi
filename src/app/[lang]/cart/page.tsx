@@ -1,6 +1,7 @@
 'use client'
 import { useCartStore } from '@/store/cart'
 import { useMounted } from '@/hooks/useMounted'
+import { useExchangeRate } from '@/hooks/useExchangeRate'
 import { formatPrice } from '@/lib/utils'
 import { usdToArs } from '@/lib/exchange-rate'
 import Image from 'next/image'
@@ -17,6 +18,7 @@ export default function CartPage() {
   const dict    = getDictionary(lang as any)
   const d       = dict.cart
   const l       = (p: string) => `/${lang}${p}`
+  const { formatLocalized } = useExchangeRate(lang)
 
   if (!mounted) return <div className="overflow-x-hidden w-full min-h-screen bg-dior-cream"/>
 
@@ -24,7 +26,7 @@ export default function CartPage() {
     <div className="min-h-screen bg-dior-cream flex flex-col items-center justify-center text-center px-6 py-20">
       <p className="font-display text-3xl font-light mb-4">{d.empty}</p>
       <p className="font-body text-sm text-dior-gray-500 mb-8">{d.emptyDesc}</p>
-      <Link href={l('/collections/women')} className="btn-dior px-12 py-4 text-[11px]">{d.continueShopping}</Link>
+      <Link href={l('/collections')} className="btn-dior px-12 py-4 text-[11px]">{d.continueShopping}</Link>
     </div>
   )
 
@@ -52,7 +54,7 @@ export default function CartPage() {
                       <button onClick={() => updateQuantity(item.id, item.quantity + 1)} className="w-8 h-8 flex items-center justify-center text-dior-gray-500 hover:text-dior-black">+</button>
                     </div>
                     <div className="flex items-center gap-4">
-                      <p className="font-body text-sm">{formatPrice(item.price * item.quantity, lang, arsRate)}</p>
+                      <p className="font-body text-sm">{formatLocalized(item.price * item.quantity)}</p>
                       <button onClick={() => removeItem(item.id)} className="text-dior-gray-300 hover:text-red-500 transition-colors">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
                       </button>
@@ -66,11 +68,11 @@ export default function CartPage() {
             <h2 className="font-display text-xl font-light border-b border-dior-gray-200 pb-4">Summary</h2>
             <div className="flex justify-between">
               <span className="label-dior text-[9px] text-dior-gray-500 tracking-[0.2em]">{d.subtotal}</span>
-              <span className="font-body text-sm">{formatPrice(subtotal(), lang, arsRate)}</span>
+              <span className="font-body text-sm">{formatLocalized(subtotal())}</span>
             </div>
             <p className="font-body text-[11px] text-dior-gray-400">{d.shippingNote}</p>
             <Link href={l('/checkout')} className="btn-dior w-full py-4 text-[11px] text-center block">{d.checkout}</Link>
-            <Link href={l('/collections/women')} className="block text-center label-dior text-[10px] text-dior-gray-500 hover:text-dior-black">{d.continueShopping}</Link>
+            <Link href={l('/collections')} className="block text-center label-dior text-[10px] text-dior-gray-500 hover:text-dior-black">{d.continueShopping}</Link>
           </div>
         </div>
       </div>

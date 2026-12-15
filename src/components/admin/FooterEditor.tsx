@@ -4,8 +4,8 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSiteName } from '@/components/SiteNameProvider'
 
-interface LinkRow { id: string; labelEn: string; labelEs: string; href: string; sortOrder: number }
-interface ColRow  { id: string; titleEn: string; titleEs: string; sortOrder: number; links: LinkRow[] }
+interface LinkRow { id: string; labelEn: string; labelEs: string; labelFr: string; labelIt: string; href: string; sortOrder: number }
+interface ColRow  { id: string; titleEn: string; titleEs: string; titleFr: string; titleIt: string; sortOrder: number; links: LinkRow[] }
 
 const inp = "border border-dior-gray-300 px-2.5 py-1.5 font-body text-[13px] outline-none focus:border-dior-black bg-white w-full"
 
@@ -33,7 +33,7 @@ export function FooterEditor({ initialColumns }: { initialColumns: ColRow[] }) {
       // edit made to the link rows.
       const colRes = await fetch(`/api/admin/footer/columns/${col.id}`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ titleEn: col.titleEn, titleEs: col.titleEs, sortOrder: col.sortOrder }),
+        body: JSON.stringify({ titleEn: col.titleEn, titleEs: col.titleEs, titleFr: col.titleFr, titleIt: col.titleIt, sortOrder: col.sortOrder }),
       })
       const colData = await colRes.json().catch(() => ({}))
       if (!colRes.ok) {
@@ -47,7 +47,7 @@ export function FooterEditor({ initialColumns }: { initialColumns: ColRow[] }) {
         const res = await fetch(`/api/admin/footer/columns/${col.id}/links/${link.id}`, {
           method: 'PATCH', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            labelEn: link.labelEn, labelEs: link.labelEs,
+            labelEn: link.labelEn, labelEs: link.labelEs, labelFr: link.labelFr, labelIt: link.labelIt,
             href: link.href, sortOrder: link.sortOrder,
           }),
         })
@@ -70,11 +70,13 @@ export function FooterEditor({ initialColumns }: { initialColumns: ColRow[] }) {
             ...c,
             titleEn:   colData.titleEn ?? c.titleEn,
             titleEs:   colData.titleEs ?? '',
+            titleFr:   colData.titleFr ?? '',
+            titleIt:   colData.titleIt ?? '',
             sortOrder: colData.sortOrder ?? c.sortOrder,
             links: c.links.map(l => {
               const saved = linkResults.find(r => r.link.id === l.id)?.data
               return saved
-                ? { ...l, labelEn: saved.labelEn ?? l.labelEn, labelEs: saved.labelEs ?? '',
+                ? { ...l, labelEn: saved.labelEn ?? l.labelEn, labelEs: saved.labelEs ?? '', labelFr: saved.labelFr ?? '', labelIt: saved.labelIt ?? '',
                     href: saved.href ?? l.href, sortOrder: saved.sortOrder ?? l.sortOrder }
                 : l
             }),
@@ -104,7 +106,7 @@ export function FooterEditor({ initialColumns }: { initialColumns: ColRow[] }) {
   const addCol = async () => {
     const res  = await fetch('/api/admin/footer/columns', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ titleEn: 'New Column', titleEs: '' }),
+      body: JSON.stringify({ titleEn: 'New Column', titleEs: '', titleFr: '', titleIt: '' }),
     })
     const col = await res.json()
     setCols(prev => [...prev, col])
@@ -116,7 +118,7 @@ export function FooterEditor({ initialColumns }: { initialColumns: ColRow[] }) {
     try {
       const res = await fetch(`/api/admin/footer/columns/${colId}/links/${link.id}`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ labelEn: link.labelEn, labelEs: link.labelEs, href: link.href, sortOrder: link.sortOrder }),
+        body: JSON.stringify({ labelEn: link.labelEn, labelEs: link.labelEs, labelFr: link.labelFr, labelIt: link.labelIt, href: link.href, sortOrder: link.sortOrder }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
@@ -125,7 +127,7 @@ export function FooterEditor({ initialColumns }: { initialColumns: ColRow[] }) {
       }
       setCols(prev => prev.map(c => c.id === colId
         ? { ...c, links: c.links.map(l => l.id === link.id
-            ? { ...l, labelEn: data.labelEn ?? l.labelEn, labelEs: data.labelEs ?? '', href: data.href ?? l.href, sortOrder: data.sortOrder ?? l.sortOrder }
+            ? { ...l, labelEn: data.labelEn ?? l.labelEn, labelEs: data.labelEs ?? '', labelFr: data.labelFr ?? '', labelIt: data.labelIt ?? '', href: data.href ?? l.href, sortOrder: data.sortOrder ?? l.sortOrder }
             : l) }
         : c))
       setSaved(link.id)
@@ -150,7 +152,7 @@ export function FooterEditor({ initialColumns }: { initialColumns: ColRow[] }) {
   const addLink = async (colId: string) => {
     const res = await fetch(`/api/admin/footer/columns/${colId}/links`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ labelEn: 'New Link', labelEs: '', href: '/' }),
+      body: JSON.stringify({ labelEn: 'New Link', labelEs: '', labelFr: '', labelIt: '', href: '/' }),
     })
     const link = await res.json()
     setCols(prev => prev.map(c => c.id === colId ? { ...c, links: [...c.links, link] } : c))
@@ -177,7 +179,7 @@ export function FooterEditor({ initialColumns }: { initialColumns: ColRow[] }) {
           </summary>
           <div className="p-5 space-y-4">
             {/* Column title */}
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               <div>
                 <label className="label-dior text-[9px] text-dior-gray-500 block mb-1">Titulo (EN)</label>
                 <input value={col.titleEn} onChange={e => setCol(col.id, { titleEn: e.target.value })} className={inp}/>
@@ -185,6 +187,14 @@ export function FooterEditor({ initialColumns }: { initialColumns: ColRow[] }) {
               <div>
                 <label className="label-dior text-[9px] text-dior-gray-500 block mb-1">Titulo (ES)</label>
                 <input value={col.titleEs} onChange={e => setCol(col.id, { titleEs: e.target.value })} className={inp}/>
+              </div>
+              <div>
+                <label className="label-dior text-[9px] text-dior-gray-500 block mb-1">Titulo (FR)</label>
+                <input value={col.titleFr} onChange={e => setCol(col.id, { titleFr: e.target.value })} className={inp}/>
+              </div>
+              <div>
+                <label className="label-dior text-[9px] text-dior-gray-500 block mb-1">Titulo (IT)</label>
+                <input value={col.titleIt} onChange={e => setCol(col.id, { titleIt: e.target.value })} className={inp}/>
               </div>
               <div>
                 <label className="label-dior text-[9px] text-dior-gray-500 block mb-1">Orden</label>
@@ -209,7 +219,7 @@ export function FooterEditor({ initialColumns }: { initialColumns: ColRow[] }) {
               <p className="label-dior text-[9px] text-dior-gray-500 tracking-[0.15em] mb-3">Links</p>
               <div className="space-y-3">
                 {col.links.map(link => (
-                  <div key={link.id} className="grid grid-cols-[1fr_1fr_1.2fr_60px_80px_80px] gap-2 items-end">
+                  <div key={link.id} className="grid grid-cols-2 sm:grid-cols-4 gap-2 items-end pb-3 border-b border-dior-gray-100">
                     <div>
                       <label className="label-dior text-[9px] text-dior-gray-400 block mb-1">Label EN</label>
                       <input value={link.labelEn} onChange={e => setLink(col.id, link.id, { labelEn: e.target.value })} className={inp}/>
@@ -217,6 +227,14 @@ export function FooterEditor({ initialColumns }: { initialColumns: ColRow[] }) {
                     <div>
                       <label className="label-dior text-[9px] text-dior-gray-400 block mb-1">Label ES</label>
                       <input value={link.labelEs} onChange={e => setLink(col.id, link.id, { labelEs: e.target.value })} className={inp}/>
+                    </div>
+                    <div>
+                      <label className="label-dior text-[9px] text-dior-gray-400 block mb-1">Label FR</label>
+                      <input value={link.labelFr} onChange={e => setLink(col.id, link.id, { labelFr: e.target.value })} className={inp}/>
+                    </div>
+                    <div>
+                      <label className="label-dior text-[9px] text-dior-gray-400 block mb-1">Label IT</label>
+                      <input value={link.labelIt} onChange={e => setLink(col.id, link.id, { labelIt: e.target.value })} className={inp}/>
                     </div>
                     <div>
                       <label className="label-dior text-[9px] text-dior-gray-400 block mb-1">Href</label>

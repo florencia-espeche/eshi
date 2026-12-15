@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -11,19 +11,20 @@ html, body {
 }
 
 :root {
-  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
-  --font-jost: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-cormorant: var(--font-sans);
+  --font-jost: var(--font-sans);
 
-  --color-black: #1a1a1a;
+  --color-black: #222222;
   --color-white: #ffffff;
-  --color-cream: #f8f5f0;
+  --color-cream: #f6f6f6;
   --color-beige: #e8ddd0;
-  --color-gold: #b8975a;
+  --color-gold: #e8412c;
   --color-gray-light: #e8e8e8;
   --color-gray-mid: #a8a8a8;
   --color-gray-dark: #525252;
 
-  --header-height: 56px;
+  --header-height: 104px;
   --announcement-height: 36px;
 }
 
@@ -42,11 +43,11 @@ html {
 
 body {
   font-family: var(--font-jost);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--color-black);
   background: var(--color-white);
-  font-size: 0.9375rem;
-  letter-spacing: 0.02em;
+  font-size: 0.875rem;
+  letter-spacing: 0;
   line-height: 1.6;
 }
 
@@ -62,9 +63,9 @@ body {
 /* ── Typography base ── */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-cormorant);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
 }
 
 /* ── Focus ── */
@@ -85,18 +86,18 @@ img { max-width: 100%; height: auto; display: block; }
   .font-body    { font-family: var(--font-jost); }
 
   .text-dior {
-    font-family: var(--font-cormorant);
-    letter-spacing: 0.3em;
+    font-family: var(--font-sans);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    font-weight: 400;
+    font-weight: 700;
   }
 
   .label-dior {
     font-family: var(--font-jost);
-    font-size: 0.625rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    font-weight: 400;
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    font-weight: 500;
   }
 
   .underline-hover {
@@ -118,13 +119,13 @@ img { max-width: 100%; height: auto; display: block; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 14px 40px;
+    padding: 12px 32px;
     background: var(--color-black);
     color: var(--color-white);
     font-family: var(--font-jost);
-    font-size: 0.6875rem;
-    font-weight: 400;
-    letter-spacing: 0.2em;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     border: 1px solid var(--color-black);
     cursor: pointer;
@@ -139,13 +140,13 @@ img { max-width: 100%; height: auto; display: block; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 13px 40px;
+    padding: 11px 32px;
     background: transparent;
     color: var(--color-black);
     font-family: var(--font-jost);
-    font-size: 0.6875rem;
-    font-weight: 400;
-    letter-spacing: 0.2em;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     border: 1px solid var(--color-black);
     cursor: pointer;
@@ -303,3 +304,9 @@ img { max-width: 100%; height: auto; display: block; }
   0%   { transform: translateX(-100%); }
   100% { transform: translateX(363%); }
 }
+
+/* ── OSRI ── */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.osri-card-alt { opacity: 0; transition: opacity 0.4s ease; }
+.osri-card:hover .osri-card-alt { opacity: 1; }

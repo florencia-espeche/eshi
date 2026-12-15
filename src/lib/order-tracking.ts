@@ -6,10 +6,10 @@
 // Recorrido: En la tienda → Enviado → En distribución → Entregado → Devolución
 
 import {
-  type StageKind, type StageLike, sortStages, initialStage, isMainPathKind, stageName, stageDescription,
+  type StageKind, type StageLike, sortStages, initialStage, isMainPathKind, stageName, stageDescription, trFrIt,
 } from '@/lib/delivery-stages'
 
-export type TrackLang = 'es' | 'en'
+export type TrackLang = 'es' | 'en' | 'fr' | 'it'
 export type StepTone = 'default' | 'ok' | 'bad' | 'warn'
 export type StepKey = string
 
@@ -88,7 +88,7 @@ export function hasShippedHistory(events: TrackingEventInput[]): boolean {
 
 function buildLegacyTracking(input: Input): Tracking {
   const es = input.lang === 'es'
-  const t = (a: string, b: string) => (es ? a : b)
+  const t = (a: string, b: string) => (es ? a : trFrIt(b, input.lang))
   const status = input.status
 
   const events = [...input.events].sort(
@@ -259,7 +259,7 @@ const TONE_BY_KIND: Record<StageKind, StepTone> = { NORMAL: 'default', DELIVERED
 
 function buildStageTracking(input: Input, allStages: StageLike[]): Tracking | null {
   const es = input.lang === 'es'
-  const t = (a: string, b: string) => (es ? a : b)
+  const t = (a: string, b: string) => (es ? a : trFrIt(b, input.lang))
   const status = input.status
 
   if (status === 'PENDING') {
@@ -344,7 +344,7 @@ function buildStageTracking(input: Input, allStages: StageLike[]): Tracking | nu
   }
   else if (current.kind === 'RETURNED')  headline = desc || t('Tu pedido fue devuelto.', 'Your order was returned.')
   else if (current.id === initial.id)    headline = desc || t('Tu compra fue confirmada. Estamos preparando tu pedido.', 'Your purchase is confirmed. We are preparing your order.')
-  else                                   headline = desc || t(`Estado de tu pedido: ${stageName(current, 'es')}.`, `Order status: ${stageName(current, 'en')}.`)
+  else                                   headline = desc || (input.lang === 'es' ? `Estado de tu pedido: ${stageName(current, 'es')}.` : input.lang === 'fr' ? `Statut de votre commande : ${stageName(current, 'fr')}.` : input.lang === 'it' ? `Stato del tuo ordine: ${stageName(current, 'it')}.` : `Order status: ${stageName(current, 'en')}.`)
 
   return { mode: 'route', headline, detail, truckIndex: currentIdx, returning: current.kind === 'RETURNED', steps }
 }

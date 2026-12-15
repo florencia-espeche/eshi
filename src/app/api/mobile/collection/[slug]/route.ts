@@ -6,14 +6,14 @@ import { localizeProduct } from '@/lib/i18n-db'
 import { getSiteName } from '@/lib/site-name'
 import { resolveBrand } from '@/lib/resolve-brand'
 import { usdToArs } from '@/lib/exchange-rate'
-import type { Locale } from '@/i18n/config'
+import { parseLocale, type Locale } from '@/i18n/config'
 
 // GET /api/mobile/collection/[slug]?lang=es&sort=price-asc|price-desc|newest
 // Espejo de src/app/[lang]/collections/[...slug]/page.tsx, como JSON.
 export async function GET(req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const { searchParams } = new URL(req.url)
-  const lang = (searchParams.get('lang') === 'en' ? 'en' : 'es') as Locale
+  const lang = parseLocale(searchParams.get('lang'))
   const sort = searchParams.get('sort') ?? ''
 
   const [arsRate, siteName, cat, breadcrumb] = await Promise.all([

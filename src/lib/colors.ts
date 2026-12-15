@@ -4,6 +4,7 @@
 //  - Un color que no está en el catálogo (escrito a mano en el admin) sigue funcionando: se dibuja con el color
 //    más parecido que contenga su nombre ("Light Navy" → Navy), o en gris si no se parece a ninguno.
 
+import { COLOR_NAMES_FR_IT } from '@/lib/color-names-fr-it'
 export interface ColorEntry { en: string; es: string; hex: string }
 
 export const COLOR_CATALOG: ColorEntry[] = [
@@ -235,7 +236,17 @@ export function colorLabel(name: string | null | undefined, lang: string): strin
   if (!name) return ''
   const c = findColor(name)
   if (!c) return name
-  return lang === 'es' ? c.es : c.en
+  if (lang === 'es') return c.es
+  if (lang === 'fr' || lang === 'it') return catalogColorName(name, lang) ?? c.en
+  return c.en
+}
+
+/** Nombre en francés o italiano de un color del catálogo (o null si no es del catálogo). */
+export function catalogColorName(name: string | null | undefined, lang: 'fr' | 'it'): string | null {
+  const c = findColor(name)
+  if (!c) return null
+  const pair = COLOR_NAMES_FR_IT[c.en]
+  return pair ? pair[lang === 'fr' ? 0 : 1] : null
 }
 
 /** Para las sugerencias del admin: valor en inglés (lo que se guarda) y etiqueta en español. */

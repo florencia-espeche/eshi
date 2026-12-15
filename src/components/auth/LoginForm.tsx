@@ -6,11 +6,12 @@ import Link from 'next/link'
 import type { Dictionary } from '@/i18n/dictionaries'
 import { oauthErrorMessage } from '@/lib/oauth-errors'
 import { PasswordInput } from '@/components/auth/PasswordInput'
+import { pick4 } from '@/i18n/pick'
 
 export function LoginForm({ lang, dict, oauthError }: { lang: string; dict: Dictionary['auth']; oauthError?: string }) {
   const [email,    setEmail]    = useState('')
   const [password, setPassword] = useState('')
-  const [error,    setError]    = useState(oauthErrorMessage(oauthError, lang === 'es'))
+  const [error,    setError]    = useState(oauthErrorMessage(oauthError, lang))
   const [loading,  setLoading]  = useState(false)
   const [notVerified, setNotVerified] = useState(false)
   const [resending,   setResending]   = useState(false)
@@ -35,7 +36,7 @@ export function LoginForm({ lang, dict, oauthError }: { lang: string; dict: Dict
     const res = await signIn('credentials', { email, password, redirect: false })
     setLoading(false)
     if (!res?.error) { router.push(`/${lang}/account`); router.refresh(); return }
-    setError(isEs ? 'Email o contrasena incorrectos.' : 'Invalid email or password.')
+    setError(pick4(lang, 'Email o contrasena incorrectos.', 'Invalid email or password.', 'E-mail ou mot de passe incorrect.', 'Email o password non corretti.'))
   }
 
   const handleResend = async () => {
@@ -46,9 +47,9 @@ export function LoginForm({ lang, dict, oauthError }: { lang: string; dict: Dict
         body: JSON.stringify({ email, lang }),
       })
       if (res.ok) setResent(true)
-      else setError(isEs ? 'Error al reenviar. Intentalo de nuevo.' : 'Failed to resend. Please try again.')
+      else setError(pick4(lang, 'Error al reenviar. Intentalo de nuevo.', 'Failed to resend. Please try again.', 'Échec du renvoi. Veuillez réessayer.', 'Invio non riuscito. Riprova.'))
     } catch {
-      setError(isEs ? 'Error de red.' : 'Network error.')
+      setError(pick4(lang, 'Error de red.', 'Network error.', 'Erreur réseau.', 'Errore di rete.'))
     } finally {
       setResending(false)
     }
@@ -64,23 +65,21 @@ export function LoginForm({ lang, dict, oauthError }: { lang: string; dict: Dict
       {notVerified && (
         <div className="bg-amber-50 border border-amber-300 px-4 py-3 space-y-2">
           <p className="font-body text-[12px] text-amber-800 font-medium">
-            {isEs ? 'Email no verificado' : 'Email not verified'}
+            {pick4(lang, 'Email no verificado', 'Email not verified', 'E-mail non vérifié', 'Email non verificata')}
           </p>
           <p className="font-body text-[12px] text-amber-700">
-            {isEs
-              ? 'Necesitas verificar tu direccion de email antes de iniciar sesion.'
-              : 'You need to verify your email address before signing in.'}
+            {pick4(lang, 'Necesitas verificar tu direccion de email antes de iniciar sesion.', 'You need to verify your email address before signing in.', 'Vous devez vérifier votre adresse e-mail avant de vous connecter.', 'Devi verificare il tuo indirizzo email prima di accedere.')}
           </p>
           {!resent ? (
             <button type="button" onClick={handleResend} disabled={resending}
               className="label-dior text-[10px] text-amber-800 underline underline-offset-2 disabled:opacity-50">
               {resending
-                ? (isEs ? 'Enviando...' : 'Sending...')
-                : (isEs ? 'Reenviar email de verificacion' : 'Resend verification email')}
+                ? (pick4(lang, 'Enviando...', 'Sending...', 'Envoi...', 'Invio...'))
+                : (pick4(lang, 'Reenviar email de verificacion', 'Resend verification email', 'Renvoyer l\'e-mail de vérification', 'Invia di nuovo l\'email di verifica'))}
             </button>
           ) : (
             <p className="font-body text-[12px] text-green-700">
-              {isEs ? 'Email reenviado. Revisa tu bandeja de entrada.' : 'Email resent. Check your inbox.'}
+              {pick4(lang, 'Email reenviado. Revisa tu bandeja de entrada.', 'Email resent. Check your inbox.', 'E-mail renvoyé. Consultez votre boîte de réception.', 'Email inviata di nuovo. Controlla la posta in arrivo.')}
             </p>
           )}
         </div>

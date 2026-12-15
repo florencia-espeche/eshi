@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
+import { pick4 } from '@/i18n/pick'
 
 export function ForgotPasswordForm({ lang }: { lang: string }) {
   const [email,   setEmail]   = useState('')
@@ -19,9 +20,11 @@ export function ForgotPasswordForm({ lang }: { lang: string }) {
       })
       if (res.ok) { setSent(true); return }
       const data = await res.json()
-      setError(data.error ?? (isEs ? 'Error al enviar' : 'Failed to send'))
+      setError(res.status === 400
+        ? pick4(lang, 'Email inválido.', 'Invalid email.', 'E-mail invalide.', 'Email non valida.')
+        : pick4(lang, 'Error al enviar', 'Failed to send', 'Échec de l\'envoi', 'Invio non riuscito'))
     } catch {
-      setError(isEs ? 'Error de red.' : 'Network error.')
+      setError(pick4(lang, 'Error de red.', 'Network error.', 'Erreur réseau.', 'Errore di rete.'))
     } finally {
       setLoading(false)
     }
@@ -35,19 +38,21 @@ export function ForgotPasswordForm({ lang }: { lang: string }) {
         </svg>
       </div>
       <h2 className="font-display text-xl font-light">
-        {isEs ? 'Email enviado' : 'Email sent'}
+        {pick4(lang, 'Email enviado', 'Email sent', 'E-mail envoyé', 'Email inviata')}
       </h2>
       <p className="font-body text-sm text-dior-gray-500 leading-relaxed">
-        {isEs
-          ? `Si existe una cuenta con ${email}, recibirás un link para restablecer tu contrasena. Revisa también tu carpeta de spam.`
-          : `If an account exists for ${email}, you will receive a password reset link. Check your spam folder too.`
+        {pick4(lang,
+          `Si existe una cuenta con ${email}, recibirás un link para restablecer tu contrasena. Revisa también tu carpeta de spam.`,
+          `If an account exists for ${email}, you will receive a password reset link. Check your spam folder too.`,
+          `Si un compte existe pour ${email}, vous recevrez un lien pour réinitialiser votre mot de passe. Vérifiez aussi votre dossier spam.`,
+          `Se esiste un account per ${email}, riceverai un link per reimpostare la password. Controlla anche la cartella spam.`)
         }
       </p>
       <p className="font-body text-[11px] text-dior-gray-400">
-        {isEs ? 'El link expira en 1 hora.' : 'The link expires in 1 hour.'}
+        {pick4(lang, 'El link expira en 1 hora.', 'The link expires in 1 hour.', 'Le lien expire dans 1 heure.', 'Il link scade tra 1 ora.')}
       </p>
       <Link href={`/${lang}/auth/login`} className="btn-dior px-10 py-3 text-[11px] inline-block mt-2">
-        {isEs ? 'Volver al login' : 'Back to Sign In'}
+        {pick4(lang, 'Volver al login', 'Back to Sign In', 'Retour à la connexion', 'Torna all\'accesso')}
       </Link>
     </div>
   )
@@ -59,16 +64,16 @@ export function ForgotPasswordForm({ lang }: { lang: string }) {
       {error && <p className="font-body text-xs text-red-500 text-center">{error}</p>}
       <div>
         <label className="label-dior text-[9px] text-dior-gray-500 tracking-[0.2em] block mb-2">
-          {isEs ? 'EMAIL' : 'EMAIL'}
+          {pick4(lang, 'EMAIL', 'EMAIL', 'E-MAIL', 'EMAIL')}
         </label>
         <input type="email" required value={email} onChange={e => setEmail(e.target.value)} className={inp}/>
       </div>
       <button type="submit" disabled={loading} className="btn-dior w-full py-4 text-[11px] disabled:opacity-60">
-        {loading ? '...' : (isEs ? 'Enviar link' : 'Send reset link')}
+        {loading ? '...' : (pick4(lang, 'Enviar link', 'Send reset link', 'Envoyer le lien', 'Invia il link'))}
       </button>
       <div className="text-center">
         <Link href={`/${lang}/auth/login`} className="font-body text-[12px] text-dior-gray-400 hover:text-dior-black transition-colors">
-          {isEs ? 'Volver al login' : 'Back to Sign In'}
+          {pick4(lang, 'Volver al login', 'Back to Sign In', 'Retour à la connexion', 'Torna all\'accesso')}
         </Link>
       </div>
     </form>

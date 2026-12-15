@@ -1,4 +1,5 @@
 import { auth } from '@/auth'
+import { orderItemImage } from '@/lib/order-item-image'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
@@ -11,6 +12,7 @@ import { trackingAvailability } from '@/lib/order-tracking'
 import { formatOrderNumber } from '@/lib/order-number'
 import { listStages } from '@/lib/delivery-stages-db'
 import { stageLabelForOrder } from '@/lib/delivery-stages'
+import { pick4 } from '@/i18n/pick'
 
 export default async function OrdersPage({ params }: { params: Promise<{ lang: string }> }) {
   const session = await auth()
@@ -82,9 +84,13 @@ export default async function OrdersPage({ params }: { params: Promise<{ lang: s
   // Etapas del seguimiento (las crea el admin). Si no hay, se usan los nombres de siempre.
   const stages = await listStages()
 
-  const STATUS_LABEL: Record<string, string> = lang === 'es'
-    ? { PENDING:'Pendiente', PAID:'Confirmado', PROCESSING:'En distribución', SHIPPED:'Enviado', DELIVERED:'Entregado', CANCELLED:'Cancelado', REFUNDED:'Devolución' }
-    : { PENDING:'Pending',   PAID:'Confirmed',  PROCESSING:'Out for delivery', SHIPPED:'Shipped', DELIVERED:'Delivered', CANCELLED:'Cancelled', REFUNDED:'Returned' }
+  const STATUS_LABEL_ALL: Record<string, Record<string, string>> = {
+    es: { PENDING:'Pendiente', PAID:'Confirmado', PROCESSING:'En distribución', SHIPPED:'Enviado', DELIVERED:'Entregado', CANCELLED:'Cancelado', REFUNDED:'Devolución' },
+    en: { PENDING:'Pending',   PAID:'Confirmed',  PROCESSING:'Out for delivery', SHIPPED:'Shipped', DELIVERED:'Delivered', CANCELLED:'Cancelled', REFUNDED:'Returned' },
+    fr: { PENDING:'En attente', PAID:'Confirmée', PROCESSING:'En cours de livraison', SHIPPED:'Expédiée', DELIVERED:'Livrée', CANCELLED:'Annulée', REFUNDED:'Retournée' },
+    it: { PENDING:'In attesa', PAID:'Confermato', PROCESSING:'In consegna', SHIPPED:'Spedito', DELIVERED:'Consegnato', CANCELLED:'Annullato', REFUNDED:'Reso' },
+  }
+  const STATUS_LABEL: Record<string, string> = STATUS_LABEL_ALL[lang] ?? STATUS_LABEL_ALL.en
 
   const STATUS_COLOR: Record<string, string> = {
     PENDING:'text-amber-600', PAID:'text-green-700', PROCESSING:'text-blue-600',
@@ -100,14 +106,14 @@ export default async function OrdersPage({ params }: { params: Promise<{ lang: s
             {dict.account.myOrders}
           </Link>
           <span className="text-dior-gray-300">›</span>
-          <span className="label-dior text-[9px] text-dior-black">{lang === 'es' ? 'Pedidos' : 'Orders'}</span>
+          <span className="label-dior text-[9px] text-dior-black">{pick4(lang, 'Pedidos', 'Orders', 'Commandes', 'Ordini')}</span>
         </div>
         <h1 className="font-display text-4xl font-light mb-10">{dict.account.myOrders}</h1>
         {orders.length === 0 ? (
           <div className="text-center py-24 bg-white border border-dior-gray-200">
             <p className="font-display text-2xl font-light text-dior-gray-400 mb-4">{dict.account.noOrders}</p>
             <p className="font-body text-sm text-dior-gray-400 mb-8">{dict.account.noOrdersDesc}</p>
-            <Link href={l('/collections/women')} className="btn-dior px-10 py-3 text-[11px]">{dict.account.discoverCollections}</Link>
+            <Link href={l('/collections')} className="btn-dior px-10 py-3 text-[11px]">{dict.account.discoverCollections}</Link>
           </div>
         ) : (
           <div className="space-y-3">
@@ -120,16 +126,13 @@ export default async function OrdersPage({ params }: { params: Promise<{ lang: s
                     y eso le quitaba lugar al enlace "Seguir envío": un toque apenas corrido
                     abría el detalle en vez del seguimiento. */}
                 <Link href={l(`/account/orders/${order.id}`)}
-                  aria-label={(lang === 'es' ? 'Ver detalle del pedido ' : 'View order details ') + formatOrderNumber(order.id)}
-                  title={lang === 'es' ? 'Ver detalle del pedido' : 'View order details'}
+                  aria-label={(pick4(lang, 'Ver detalle del pedido ', 'View order details ', 'Voir le détail de la commande ', 'Vedi il dettaglio dell\'ordine ')) + formatOrderNumber(order.id)}
+                  title={pick4(lang, 'Ver detalle del pedido', 'View order details', 'Voir le détail de la commande', 'Vedi il dettaglio dell\'ordine')}
                   className="flex gap-2 shrink-0 hover:opacity-75 transition-opacity">
                   {order.items.slice(0, 3).map(item => {
                     // Show the image for the color the buyer actually purchased;
                     // fall back to the first image if that color has none.
-                    const purchasedColor = (item as any).variant?.color
-                    const img = (purchasedColor
-                      ? item.product.images.find((im: any) => im.color === purchasedColor)
-                      : null) ?? item.product.images[0]
+                    const img = orderItemImage((item as any).image, item.product.images, (item as any).variant?.color)
                     return (
                     <div key={item.id} className="relative w-12 h-14 sm:w-14 sm:h-16 bg-dior-cream overflow-hidden">
                       {img
@@ -147,24 +150,24 @@ export default async function OrdersPage({ params }: { params: Promise<{ lang: s
                     </div>
                     <p className="font-body text-sm shrink-0 font-medium">{formatOrderPrice(order.total, (order as any).currency ?? 'USD', (order as any).displayTotal)}</p>
                   </div>
-                  <p className="font-body text-xs text-dior-gray-500">{order.items.length} {lang === 'es' ? 'artículos' : 'items'}</p>
+                  <p className="font-body text-xs text-dior-gray-500">{order.items.length} {pick4(lang, 'artículos', 'items', 'articles', 'articoli')}</p>
                   <p className="font-body text-[11px] text-dior-gray-400">
-                    {new Date(order.createdAt).toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-GB', { day:'numeric', month:'short', year:'numeric' })}
+                    {new Date(order.createdAt).toLocaleDateString(pick4(lang, 'es-AR', 'en-GB', 'fr-FR', 'it-IT'), { day:'numeric', month:'short', year:'numeric' })}
                   </p>
                   {track === 'available' && (
                     <Link href={l(`/account/orders/${order.id}/delivery`)}
                       className="self-start py-2 -mb-2 inline-flex items-center gap-2 label-dior text-[9px] text-dior-black underline underline-offset-4 hover:text-dior-gray-500 transition-colors">
                       <TruckIcon/>
-                      {lang === 'es' ? 'Seguir envío' : 'Track delivery'}
+                      {pick4(lang, 'Seguir envío', 'Track delivery', 'Suivre la livraison', 'Segui la spedizione')}
                     </Link>
                   )}
                   {track === 'waiting' && (
                     <span aria-disabled="true"
                       className="self-start mt-2 inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 text-dior-gray-300 cursor-not-allowed">
                       <TruckIcon/>
-                      <span className="label-dior text-[9px]">{lang === 'es' ? 'Seguir envío' : 'Track delivery'}</span>
+                      <span className="label-dior text-[9px]">{pick4(lang, 'Seguir envío', 'Track delivery', 'Suivre la livraison', 'Segui la spedizione')}</span>
                       <span className="font-body text-[10px] text-dior-gray-400">
-                        {lang === 'es' ? '· se habilita al confirmarse el pago' : '· available once payment is confirmed'}
+                        {pick4(lang, '· se habilita al confirmarse el pago', '· available once payment is confirmed', '· disponible après confirmation du paiement', '· disponibile dopo la conferma del pagamento')}
                       </span>
                     </span>
                   )}

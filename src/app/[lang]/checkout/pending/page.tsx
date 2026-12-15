@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { isValidLocale, defaultLocale } from '@/i18n/config'
 import { prisma } from '@/lib/prisma'
 import { safeQuery } from '@/lib/db'
+import { pick4 } from '@/i18n/pick'
 
 export default async function CheckoutStatusPage({
 params, searchParams,
@@ -35,30 +36,30 @@ params, searchParams,
           </div>
         </div>
         <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-light leading-[1.15] mb-5 break-words">
-          {isSuccess ? (lang === 'es' ? 'Pedido Confirmado' : 'Order Confirmed')
-           : isFailure ? (lang === 'es' ? 'Pago Fallido' : 'Payment Failed')
-           : (lang === 'es' ? 'Pago Pendiente' : 'Payment Pending')}
+          {isSuccess ? (pick4(lang, 'Pedido Confirmado', 'Order Confirmed', 'Commande confirmée', 'Ordine confermato'))
+           : isFailure ? (pick4(lang, 'Pago Fallido', 'Payment Failed', 'Échec du paiement', 'Pagamento non riuscito'))
+           : (pick4(lang, 'Pago Pendiente', 'Payment Pending', 'Paiement en attente', 'Pagamento in sospeso'))}
         </h1>
         <p className="font-body text-sm text-dior-gray-500 leading-relaxed mb-10">
           {isSuccess
-            ? (lang === 'es' ? 'Tu pedido fue recibido. Te enviaremos una confirmación por email.' : 'Your order has been received. A confirmation email is on its way.')
+            ? (pick4(lang, 'Tu pedido fue recibido. Te enviaremos una confirmación por email.', 'Your order has been received. A confirmation email is on its way.', 'Votre commande a bien été reçue. Un e-mail de confirmation vous sera envoyé.', 'Il tuo ordine è stato ricevuto. Ti invieremo un\'email di conferma.'))
             : isFailure
-            ? (lang === 'es' ? 'No pudimos procesar tu pago. Por favor, intentá con otro método.' : 'We could not process your payment. Please try a different payment method.')
-            : (lang === 'es' ? 'Tu pago está siendo procesado. Te notificaremos cuando sea confirmado.' : 'Your payment is being processed. We will notify you once confirmed.')}
+            ? (pick4(lang, 'No pudimos procesar tu pago. Por favor, intentá con otro método.', 'We could not process your payment. Please try a different payment method.', 'Nous n\'avons pas pu traiter votre paiement. Veuillez essayer un autre mode de paiement.', 'Non siamo riusciti a elaborare il tuo pagamento. Prova con un altro metodo di pagamento.'))
+            : (pick4(lang, 'Tu pago está siendo procesado. Te notificaremos cuando sea confirmado.', 'Your payment is being processed. We will notify you once confirmed.', 'Votre paiement est en cours de traitement. Nous vous préviendrons dès sa confirmation.', 'Il tuo pagamento è in elaborazione. Ti avviseremo non appena sarà confermato.'))}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           {isSuccess && _sp.external_reference && (
             <Link href={l(`/account/orders/${_sp.external_reference}`)} className="btn-dior px-10 py-4 text-[11px]">
-              {lang === 'es' ? 'Ver Pedido' : 'View Order'}
+              {pick4(lang, 'Ver Pedido', 'View Order', 'Voir la commande', 'Vedi l\'ordine')}
             </Link>
           )}
           {!isSuccess && (
             <Link href={l('/checkout')} className="btn-dior px-10 py-4 text-[11px]">
-              {lang === 'es' ? 'Reintentar' : 'Try Again'}
+              {pick4(lang, 'Reintentar', 'Try Again', 'Réessayer', 'Riprova')}
             </Link>
           )}
           <Link href={l('/')} className="btn-dior-outline px-10 py-4 text-[11px]">
-            {lang === 'es' ? 'Volver al inicio' : 'Return Home'}
+            {pick4(lang, 'Volver al inicio', 'Return Home', 'Retour à l\'accueil', 'Torna alla home')}
           </Link>
         </div>
       </div>

@@ -25,7 +25,11 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
     slug: category.slug,
     description: category.description ?? '',
     nameEs: category.nameEs ?? '',
+    nameFr: (category as any).nameFr ?? '',
+    nameIt: (category as any).nameIt ?? '',
     descriptionEs: category.descriptionEs ?? '',
+    descriptionFr: (category as any).descriptionFr ?? '',
+    descriptionIt: (category as any).descriptionIt ?? '',
     sortOrder: category.sortOrder,
     parentId: category.parentId ?? '',
 
@@ -39,6 +43,8 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
     menuCard1Poster: category.menuCard1Poster ?? '',
     menuCard1Label:  category.menuCard1Label ?? '',
     menuCard1LabelEs:category.menuCard1LabelEs ?? '',
+    menuCard1LabelFr:(category as any).menuCard1LabelFr ?? '',
+    menuCard1LabelIt:(category as any).menuCard1LabelIt ?? '',
     menuCard1Href:   category.menuCard1Href ?? '',
 
     menuCard2Type:   (category.menuCard2Type ?? '') as 'image' | 'video' | '',
@@ -46,6 +52,8 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
     menuCard2Poster: category.menuCard2Poster ?? '',
     menuCard2Label:  category.menuCard2Label ?? '',
     menuCard2LabelEs:category.menuCard2LabelEs ?? '',
+    menuCard2LabelFr:(category as any).menuCard2LabelFr ?? '',
+    menuCard2LabelIt:(category as any).menuCard2LabelIt ?? '',
     menuCard2Href:   category.menuCard2Href ?? '',
 
     menuCard3Type:   (category.menuCard3Type ?? '') as 'image' | 'video' | '',
@@ -53,6 +61,8 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
     menuCard3Poster: category.menuCard3Poster ?? '',
     menuCard3Label:  category.menuCard3Label ?? '',
     menuCard3LabelEs:category.menuCard3LabelEs ?? '',
+    menuCard3LabelFr:(category as any).menuCard3LabelFr ?? '',
+    menuCard3LabelIt:(category as any).menuCard3LabelIt ?? '',
     menuCard3Href:   category.menuCard3Href ?? '',
 
     menuCard4Type:   (category.menuCard4Type ?? '') as 'image' | 'video' | '',
@@ -60,6 +70,8 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
     menuCard4Poster: category.menuCard4Poster ?? '',
     menuCard4Label:  category.menuCard4Label ?? '',
     menuCard4LabelEs:category.menuCard4LabelEs ?? '',
+    menuCard4LabelFr:(category as any).menuCard4LabelFr ?? '',
+    menuCard4LabelIt:(category as any).menuCard4LabelIt ?? '',
     menuCard4Href:   category.menuCard4Href ?? '',
   }
 

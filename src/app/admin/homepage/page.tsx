@@ -16,11 +16,11 @@ export default async function AdminHomepagePage() {
       key: r.key,
       mediaUrl: r.mediaUrl ?? '',
       posterUrl: r.posterUrl ?? '',
-      eyebrowEn: r.eyebrowEn ?? '', eyebrowEs: r.eyebrowEs ?? '',
-      titleEn: r.titleEn ?? '',     titleEs: r.titleEs ?? '',
-      bodyEn: r.bodyEn ?? '',       bodyEs: r.bodyEs ?? '',
+      eyebrowEn: r.eyebrowEn ?? '', eyebrowEs: r.eyebrowEs ?? '', eyebrowFr: (r as any).eyebrowFr ?? '', eyebrowIt: (r as any).eyebrowIt ?? '',
+      titleEn: r.titleEn ?? '',     titleEs: r.titleEs ?? '', titleFr: (r as any).titleFr ?? '', titleIt: (r as any).titleIt ?? '',
+      bodyEn: r.bodyEn ?? '',       bodyEs: r.bodyEs ?? '', bodyFr: (r as any).bodyFr ?? '', bodyIt: (r as any).bodyIt ?? '',
       linkHref: r.linkHref ?? '',
-      linkLabelEn: r.linkLabelEn ?? '', linkLabelEs: r.linkLabelEs ?? '',
+      linkLabelEn: r.linkLabelEn ?? '', linkLabelEs: r.linkLabelEs ?? '', linkLabelFr: (r as any).linkLabelFr ?? '', linkLabelIt: (r as any).linkLabelIt ?? '',
     }
   }
 

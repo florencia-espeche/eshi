@@ -18,7 +18,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
 
   return (
     <StaticPageLayout
-      eyebrow={lang === 'es' ? 'Legal' : 'Legal'}
+      eyebrow={'Legal'}
       title={page.title}
       content={page.content}
     />

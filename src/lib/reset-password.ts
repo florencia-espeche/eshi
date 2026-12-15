@@ -1,3 +1,4 @@
+import { parseLocale } from '@/i18n/config'
 import { Resend } from 'resend'
 import { prisma } from '@/lib/prisma'
 import { getSiteName } from '@/lib/site-name'
@@ -30,10 +31,11 @@ export async function sendPasswordResetEmail({ email, token, lang = 'en', source
   }
 
   const resend    = new Resend(apiKey)
-  const isEs      = lang === 'es'
+  const loc       = parseLocale(lang, 'en')
+  const t = (es: string, en: string, fr: string, it: string) => ({ es, en, fr, it })[loc]
   const sourceParam = source ? `&source=${encodeURIComponent(source)}` : ''
   const resetUrl  = `${APP_URL}/${lang}/auth/reset-password?token=${token}&email=${encodeURIComponent(email)}${sourceParam}`
-  const subject   = isEs ? `Restablecer contrasena - ${siteName}` : `Reset your password - ${siteName}`
+  const subject   = t(`Restablecer contrasena - ${siteName}`, `Reset your password - ${siteName}`, `Réinitialiser votre mot de passe - ${siteName}`, `Reimposta la tua password - ${siteName}`)
 
   const recipient = recipientFor(email, TO, FROM)
   console.log('[reset-email] Sending to:', recipient)
@@ -49,30 +51,36 @@ export async function sendPasswordResetEmail({ email, token, lang = 'en', source
           <p style="font-size:10px;letter-spacing:3px;color:#999;margin:8px 0 0;">${siteName.toUpperCase()}</p>
         </div>
         <h2 style="font-size:18px;font-weight:300;letter-spacing:2px;color:#000;margin:0 0 16px;">
-          ${isEs ? 'Restablecer contrasena' : 'Reset your password'}
+          ${t('Restablecer contrasena', 'Reset your password', 'Réinitialiser votre mot de passe', 'Reimposta la tua password')}
         </h2>
         <p style="font-size:13px;color:#555;line-height:1.7;margin:0 0 24px;">
-          ${isEs
-            ? 'Recibimos una solicitud para restablecer tu contrasena. El link es valido por 1 hora.'
-            : 'We received a request to reset your password. The link is valid for 1 hour.'}
+          ${t(
+            'Recibimos una solicitud para restablecer tu contrasena. El link es valido por 1 hora.',
+            'We received a request to reset your password. The link is valid for 1 hour.',
+            'Nous avons reçu une demande de réinitialisation de votre mot de passe. Le lien est valable 1 heure.',
+            'Abbiamo ricevuto una richiesta di reimpostazione della password. Il link è valido per 1 ora.',
+          )}
         </p>
         <p style="font-size:12px;color:#666;margin:0 0 8px;">
-          ${isEs ? 'Email solicitante:' : 'Requesting email:'} <strong>${email}</strong>
+          ${t('Email solicitante:', 'Requesting email:', 'E-mail du demandeur :', 'E-mail richiedente:')} <strong>${email}</strong>
         </p>
         <div style="text-align:center;margin:32px 0;">
           <a href="${resetUrl}"
              style="display:inline-block;background:#000;color:#fff;font-size:10px;letter-spacing:3px;padding:16px 40px;text-decoration:none;">
-            ${isEs ? 'RESTABLECER CONTRASENA' : 'RESET PASSWORD'}
+            ${t('RESTABLECER CONTRASENA', 'RESET PASSWORD', 'RÉINITIALISER LE MOT DE PASSE', 'REIMPOSTA PASSWORD')}
           </a>
         </div>
         <p style="font-size:11px;color:#999;margin:0 0 8px;">
-          ${isEs ? 'O copia este link:' : 'Or copy this link:'}
+          ${t('O copia este link:', 'Or copy this link:', 'Ou copiez ce lien :', 'Oppure copia questo link:')}
         </p>
         <p style="font-size:11px;color:#3b82f6;word-break:break-all;margin:0 0 32px;">${resetUrl}</p>
         <p style="font-size:11px;color:#bbb;text-align:center;">
-          ${isEs
-            ? 'Si no solicitaste este cambio, ignora este email.'
-            : "If you didn't request this, you can safely ignore this email."}
+          ${t(
+            'Si no solicitaste este cambio, ignora este email.',
+            "If you didn't request this, you can safely ignore this email.",
+            "Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail.",
+            'Se non hai richiesto questa modifica, ignora questa e-mail.',
+          )}
         </p>
         <div style="border-top:1px solid #eee;padding-top:24px;text-align:center;margin-top:24px;">
           <p style="font-size:10px;color:#ccc;letter-spacing:2px;margin:0;">${siteName.toUpperCase()}</p>

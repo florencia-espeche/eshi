@@ -1,3 +1,4 @@
+import { parseLocale } from '@/i18n/config'
 import { Resend } from 'resend'
 import { prisma } from '@/lib/prisma'
 import { getSiteName } from '@/lib/site-name'
@@ -32,14 +33,15 @@ export async function sendVerificationEmail({ email, name, token, lang = 'en', s
 
   const siteName = await getSiteName()
   const resend   = new Resend(apiKey)
-  const isEs     = lang === 'es'
+  const loc      = parseLocale(lang, 'en')
+  const t = (es: string, en: string, fr: string, it: string) => ({ es, en, fr, it })[loc]
   // El source viaja en el link para que, del otro lado (la página de
   // verificación), sepamos si volver al sitio o abrir la app — el registro
   // pudo iniciarse desde cualquiera de los dos.
   const sourceParam = source ? `&source=${encodeURIComponent(source)}` : ''
   const verifyUrl = `${APP_URL}/api/auth/verify-email?token=${token}&email=${encodeURIComponent(email)}&lang=${lang}${sourceParam}`
 
-  const subject = isEs ? `Verifica tu direccion de email - ${siteName}` : `Verify your email address - ${siteName}`
+  const subject = t(`Verifica tu direccion de email - ${siteName}`, `Verify your email address - ${siteName}`, `Vérifiez votre adresse e-mail - ${siteName}`, `Verifica il tuo indirizzo e-mail - ${siteName}`)
 
   const html = `
     <!DOCTYPE html>
@@ -53,42 +55,46 @@ export async function sendVerificationEmail({ email, name, token, lang = 'en', s
         </div>
 
         <h2 style="font-size:18px;font-weight:300;letter-spacing:2px;color:#000;margin:0 0 16px;">
-          ${isEs ? 'Verifica tu email' : 'Verify your email'}
+          ${t('Verifica tu email', 'Verify your email', 'Vérifiez votre e-mail', 'Verifica la tua e-mail')}
         </h2>
         <p style="font-size:13px;color:#555;line-height:1.7;margin:0 0 8px;">
-          ${isEs ? `Hola${name ? ` ${name}` : ''},` : `Hello${name ? ` ${name}` : ''},`}
+          ${t('Hola', 'Hello', 'Bonjour', 'Ciao')}${name ? ` ${name}` : ''},
         </p>
         <p style="font-size:13px;color:#555;line-height:1.7;margin:0 0 32px;">
-          ${isEs
-            ? 'Por favor verifica tu direccion de email haciendo click en el boton de abajo. El link es valido por 24 horas.'
-            : 'Please verify your email address by clicking the button below. The link is valid for 24 hours.'}
+          ${t(
+            'Por favor verifica tu direccion de email haciendo click en el boton de abajo. El link es valido por 24 horas.',
+            'Please verify your email address by clicking the button below. The link is valid for 24 hours.',
+            'Veuillez vérifier votre adresse e-mail en cliquant sur le bouton ci-dessous. Le lien est valable 24 heures.',
+            'Verifica il tuo indirizzo e-mail cliccando sul pulsante qui sotto. Il link è valido per 24 ore.',
+          )}
         </p>
 
         <!-- Free plan notice -->
         <div style="background:#fff8e7;border:1px solid #f0e0a0;padding:10px 14px;margin-bottom:24px;font-size:11px;color:#806000;">
-          ${isEs
-            ? `Email para verificar: <strong>${email}</strong>`
-            : `Email to verify: <strong>${email}</strong>`}
+          ${t('Email para verificar:', 'Email to verify:', 'E-mail à vérifier :', 'E-mail da verificare:')} <strong>${email}</strong>
         </div>
 
         <div style="text-align:center;margin-bottom:32px;">
           <a href="${verifyUrl}"
              style="display:inline-block;background:#000;color:#fff;font-size:10px;letter-spacing:3px;padding:16px 40px;text-decoration:none;">
-            ${isEs ? 'VERIFICAR EMAIL' : 'VERIFY EMAIL'}
+            ${t('VERIFICAR EMAIL', 'VERIFY EMAIL', 'VÉRIFIER VOTRE E-MAIL', 'VERIFICA E-MAIL')}
           </a>
         </div>
 
         <p style="font-size:11px;color:#999;text-align:center;margin:0 0 8px;">
-          ${isEs ? 'O copia este link en tu navegador:' : 'Or copy this link into your browser:'}
+          ${t('O copia este link en tu navegador:', 'Or copy this link into your browser:', 'Ou copiez ce lien dans votre navigateur :', 'Oppure copia questo link nel tuo browser:')}
         </p>
         <p style="font-size:11px;color:#666;text-align:center;word-break:break-all;margin:0 0 32px;">
           ${verifyUrl}
         </p>
 
         <p style="font-size:11px;color:#bbb;text-align:center;">
-          ${isEs
-            ? 'Si no creaste una cuenta en ${siteName}, podes ignorar este email.'
-            : "If you didn't create a ${siteName} account, you can ignore this email."}
+          ${t(
+            `Si no creaste una cuenta en ${siteName}, podes ignorar este email.`,
+            `If you didn't create a ${siteName} account, you can ignore this email.`,
+            `Si vous n'avez pas créé de compte ${siteName}, vous pouvez ignorer cet e-mail.`,
+            `Se non hai creato un account ${siteName}, puoi ignorare questa e-mail.`,
+          )}
         </p>
 
         <div style="border-top:1px solid #eee;padding-top:24px;text-align:center;margin-top:24px;">

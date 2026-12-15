@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { parseLocale } from '@/i18n/config'
 import { prisma } from '@/lib/prisma'
 import { getMobileUser } from '@/lib/mobile-auth'
 import { listStages } from '@/lib/delivery-stages-db'
@@ -15,7 +16,7 @@ export async function GET(req: NextRequest) {
   const auth = getMobileUser(req)
   if (!auth) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
 
-  const lang = new URL(req.url).searchParams.get('lang') === 'en' ? 'en' : 'es'
+  const lang = parseLocale(new URL(req.url).searchParams.get('lang'))
 
   const orders = await prisma.order.findMany({
     where:   { userId: auth.userId },

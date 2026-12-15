@@ -20,6 +20,11 @@ export interface StageLike {
   nameEn: string
   descriptionEs: string
   descriptionEn: string
+  // Francés e italiano (opcionales): si faltan, se usa la traducción estándar o el inglés.
+  nameFr?: string
+  nameIt?: string
+  descriptionFr?: string
+  descriptionIt?: string
   kind: StageKind
 }
 
@@ -59,12 +64,66 @@ export function initialStage<T extends StageLike>(stages: T[]): T | null {
   return sortStages(stages).find(s => s.kind === 'NORMAL') ?? null
 }
 
-export function stageName(s: Pick<StageLike, 'nameEs' | 'nameEn'>, lang: string): string {
-  return lang === 'es' ? s.nameEs : (s.nameEn.trim() || s.nameEs)
+// Textos estándar (clave: inglés) en francés e italiano. Se usan para las etapas sugeridas y para los
+// mensajes del seguimiento; también cuando una etapa tiene el nombre en inglés estándar pero no se cargó el francés o el italiano.
+export const STANDARD_FR_IT: Record<string, [string, string]> = {
+  'Tracking is available once the payment is confirmed.': ['Le suivi est disponible après confirmation du paiement.', 'Il tracciamento è disponibile dopo la conferma del pagamento.'],
+  'As soon as your purchase is confirmed you will be able to follow your delivery here.': ['Dès que votre achat sera confirmé, vous pourrez suivre votre livraison ici.', 'Non appena il tuo acquisto sarà confermato, potrai seguire qui la tua spedizione.'],
+  'This order was cancelled before it was shipped.': ['Cette commande a été annulée avant son expédition.', 'Questo ordine è stato annullato prima della spedizione.'],
+  'Delivery cancelled': ['Livraison annulée', 'Consegna annullata'],
+  'Delivered': ['Livrée', 'Consegnato'],
+  'The delivery was cancelled.': ['La livraison a été annulée.', 'La consegna è stata annullata.'],
+  'Delivered and confirmed.': ['Livrée et confirmée.', 'Consegnato e confermato.'],
+  'Delivery of the order to the buyer.': ["Remise de la commande à l'acheteur.", "Consegna dell'ordine all'acquirente."],
+  'In the store': ['En boutique', 'In negozio'],
+  'Your purchase is confirmed and your order is being prepared.': ['Votre achat est confirmé et votre commande est en cours de préparation.', 'Il tuo acquisto è confermato e il tuo ordine è in preparazione.'],
+  'Shipped': ['Expédiée', 'Spedito'],
+  'Your order has left our store.': ['Votre commande a quitté notre boutique.', 'Il tuo ordine è partito dal nostro negozio.'],
+  'Out for delivery': ['En cours de livraison', 'In consegna'],
+  'Your order is on its way to you.': ['Votre commande est en route vers vous.', 'Il tuo ordine è in viaggio verso di te.'],
+  'Return': ['Retour', 'Reso'],
+  'The order was returned.': ['La commande a été retournée.', "L'ordine è stato restituito."],
+  'Only if a return is requested.': ['Uniquement si un retour est demandé.', 'Solo se viene richiesto un reso.'],
+  'Your purchase is confirmed. We are preparing your order.': ['Votre achat est confirmé. Nous préparons votre commande.', 'Il tuo acquisto è confermato. Stiamo preparando il tuo ordine.'],
+  'Your order has been shipped.': ['Votre commande a été expédiée.', 'Il tuo ordine è stato spedito.'],
+  'Your order is out for delivery.': ['Votre commande est en cours de livraison.', 'Il tuo ordine è in consegna.'],
+  'Your order was delivered.': ['Votre commande a été livrée.', 'Il tuo ordine è stato consegnato.'],
+  'If you have questions, contact us and we will look into it.': ['Si vous avez des questions, contactez-nous et nous verrons cela ensemble.', 'Se hai domande, contattaci e lo verificheremo insieme.'],
+  'Your order was returned.': ['Votre commande a été retournée.', "Il tuo ordine è stato restituito."],
+  'Order status updated.': ['Statut de la commande mis à jour.', "Stato dell'ordine aggiornato."],
 }
 
-export function stageDescription(s: Pick<StageLike, 'descriptionEs' | 'descriptionEn'>, lang: string): string {
-  return lang === 'es' ? s.descriptionEs : (s.descriptionEn.trim() || s.descriptionEs)
+/** Texto estándar en el idioma pedido (francés o italiano); si no hay, el inglés tal cual. */
+export function trFrIt(en: string, lang: string): string {
+  const pair = STANDARD_FR_IT[en.trim()]
+  if (!pair) return en
+  return lang === 'fr' ? pair[0] : lang === 'it' ? pair[1] : en
+}
+
+export function stageName(
+  s: Pick<StageLike, 'nameEs' | 'nameEn'> & Partial<Pick<StageLike, 'nameFr' | 'nameIt'>>, lang: string,
+): string {
+  if (lang === 'es') return s.nameEs
+  if (lang === 'fr' || lang === 'it') {
+    const own = (lang === 'fr' ? s.nameFr : s.nameIt)?.trim()
+    if (own) return own
+    const en = s.nameEn.trim()
+    return en ? trFrIt(en, lang) : s.nameEs
+  }
+  return s.nameEn.trim() || s.nameEs
+}
+
+export function stageDescription(
+  s: Pick<StageLike, 'descriptionEs' | 'descriptionEn'> & Partial<Pick<StageLike, 'descriptionFr' | 'descriptionIt'>>, lang: string,
+): string {
+  if (lang === 'es') return s.descriptionEs
+  if (lang === 'fr' || lang === 'it') {
+    const own = (lang === 'fr' ? s.descriptionFr : s.descriptionIt)?.trim()
+    if (own) return own
+    const en = s.descriptionEn.trim()
+    return en ? trFrIt(en, lang) : s.descriptionEs
+  }
+  return s.descriptionEn.trim() || s.descriptionEs
 }
 
 /**
@@ -98,10 +157,12 @@ export function stageLabelForOrder(
 // ─── Validaciones (las usa la API del admin) ─────────────────────────────────
 
 export interface StageInput {
-  nameEs?: unknown; nameEn?: unknown; descriptionEs?: unknown; descriptionEn?: unknown; kind?: unknown
+  nameEs?: unknown; nameEn?: unknown; descriptionEs?: unknown; descriptionEn?: unknown
+  nameFr?: unknown; nameIt?: unknown; descriptionFr?: unknown; descriptionIt?: unknown; kind?: unknown
 }
 export interface StageClean {
-  nameEs: string; nameEn: string; descriptionEs: string; descriptionEn: string; kind: StageKind
+  nameEs: string; nameEn: string; descriptionEs: string; descriptionEn: string
+  nameFr: string; nameIt: string; descriptionFr: string; descriptionIt: string; kind: StageKind
 }
 export type Validation<T> = { ok: true; value: T } | { ok: false; error: string }
 
@@ -116,11 +177,15 @@ export function validateStageInput(
     nameEn: str(input.nameEn),
     descriptionEs: str(input.descriptionEs),
     descriptionEn: str(input.descriptionEn),
+    nameFr: str(input.nameFr),
+    nameIt: str(input.nameIt),
+    descriptionFr: str(input.descriptionFr),
+    descriptionIt: str(input.descriptionIt),
     kind: (input.kind ?? 'NORMAL') as StageKind,
   }
   if (!value.nameEs) return { ok: false, error: 'El nombre en español es obligatorio.' }
-  if (value.nameEs.length > 60 || value.nameEn.length > 60) return { ok: false, error: 'Los nombres pueden tener hasta 60 caracteres.' }
-  if (value.descriptionEs.length > 160 || value.descriptionEn.length > 160) return { ok: false, error: 'Las descripciones pueden tener hasta 160 caracteres.' }
+  if ([value.nameEs, value.nameEn, value.nameFr, value.nameIt].some(n => n.length > 60)) return { ok: false, error: 'Los nombres pueden tener hasta 60 caracteres.' }
+  if ([value.descriptionEs, value.descriptionEn, value.descriptionFr, value.descriptionIt].some(d => d.length > 160)) return { ok: false, error: 'Las descripciones pueden tener hasta 160 caracteres.' }
   if (!STAGE_KINDS.includes(value.kind)) return { ok: false, error: 'El tipo de etapa no es válido.' }
 
   if (!opts.editingId) {
@@ -163,17 +228,32 @@ export function deletionTarget<T extends StageLike>(stageId: string, existing: T
 }
 
 /** Etapas que propone el admin cuando todavía no hay ninguna (botón "Crear etapas sugeridas"). */
-export const SUGGESTED_STAGES: { nameEs: string; nameEn: string; descriptionEs: string; descriptionEn: string; kind: StageKind }[] = [
+export const SUGGESTED_STAGES: {
+  nameEs: string; nameEn: string; descriptionEs: string; descriptionEn: string
+  nameFr: string; nameIt: string; descriptionFr: string; descriptionIt: string; kind: StageKind
+}[] = [
   { nameEs: 'En la tienda',      nameEn: 'In the store',       kind: 'NORMAL',
-    descriptionEs: 'Tu compra está confirmada y tu pedido se está preparando.', descriptionEn: 'Your purchase is confirmed and your order is being prepared.' },
+    nameFr: 'En boutique', nameIt: 'In negozio',
+    descriptionEs: 'Tu compra está confirmada y tu pedido se está preparando.', descriptionEn: 'Your purchase is confirmed and your order is being prepared.',
+    descriptionFr: 'Votre achat est confirmé et votre commande est en cours de préparation.', descriptionIt: 'Il tuo acquisto è confermato e il tuo ordine è in preparazione.' },
   { nameEs: 'Enviado',           nameEn: 'Shipped',            kind: 'NORMAL',
-    descriptionEs: 'Tu pedido salió de nuestra tienda.',                         descriptionEn: 'Your order has left our store.' },
+    nameFr: 'Expédiée', nameIt: 'Spedito',
+    descriptionEs: 'Tu pedido salió de nuestra tienda.',                         descriptionEn: 'Your order has left our store.',
+    descriptionFr: 'Votre commande a quitté notre boutique.', descriptionIt: 'Il tuo ordine è partito dal nostro negozio.' },
   { nameEs: 'En distribución',   nameEn: 'Out for delivery',   kind: 'NORMAL',
-    descriptionEs: 'Tu pedido está en camino a tu domicilio.',                   descriptionEn: 'Your order is on its way to you.' },
+    nameFr: 'En cours de livraison', nameIt: 'In consegna',
+    descriptionEs: 'Tu pedido está en camino a tu domicilio.',                   descriptionEn: 'Your order is on its way to you.',
+    descriptionFr: 'Votre commande est en route vers vous.', descriptionIt: 'Il tuo ordine è in viaggio verso di te.' },
   { nameEs: 'Entregado',         nameEn: 'Delivered',          kind: 'DELIVERED',
-    descriptionEs: 'Entregado y confirmado.',                                    descriptionEn: 'Delivered and confirmed.' },
+    nameFr: 'Livrée', nameIt: 'Consegnato',
+    descriptionEs: 'Entregado y confirmado.',                                    descriptionEn: 'Delivered and confirmed.',
+    descriptionFr: 'Livrée et confirmée.', descriptionIt: 'Consegnato e confermato.' },
   { nameEs: 'Entrega cancelada', nameEn: 'Delivery cancelled', kind: 'CANCELLED',
-    descriptionEs: 'La entrega fue cancelada.',                                  descriptionEn: 'The delivery was cancelled.' },
+    nameFr: 'Livraison annulée', nameIt: 'Consegna annullata',
+    descriptionEs: 'La entrega fue cancelada.',                                  descriptionEn: 'The delivery was cancelled.',
+    descriptionFr: 'La livraison a été annulée.', descriptionIt: 'La consegna è stata annullata.' },
   { nameEs: 'Devolución',        nameEn: 'Return',             kind: 'RETURNED',
-    descriptionEs: 'El pedido fue devuelto.',                                    descriptionEn: 'The order was returned.' },
+    nameFr: 'Retour', nameIt: 'Reso',
+    descriptionEs: 'El pedido fue devuelto.',                                    descriptionEn: 'The order was returned.',
+    descriptionFr: 'La commande a été retournée.', descriptionIt: "L'ordine è stato restituito." },
 ]

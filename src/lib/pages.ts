@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { safeQuery } from '@/lib/db'
 import type { Locale } from '@/i18n/config'
+import { trField } from '@/i18n/fields'
 import { getSiteName } from '@/lib/site-name'
 import { resolveBrand } from '@/lib/resolve-brand'
 import { DEFAULT_PAGES } from '@/lib/default-pages'
@@ -23,8 +24,8 @@ export async function getPage(slug: string, lang: Locale): Promise<PageContent |
   const source = page ?? DEFAULT_PAGES[slug]
   if (!source) return null
 
-  const title   = (lang === 'es' && source.titleEs)   ? source.titleEs   : source.title
-  const content = (lang === 'es' && source.contentEs) ? source.contentEs : source.content
+  const title   = trField<string>(source, 'title', lang)
+  const content = trField<string>(source, 'content', lang)
 
   return {
     title:   resolveBrand(title, siteName),

@@ -7,7 +7,7 @@ interface Settings {
   siteName:     string
   instagramUrl: string; facebookUrl: string; pinterestUrl: string
   youtubeUrl: string;   tiktokUrl: string
-  footerCountryEn: string; footerCountryEs: string
+  footerCountryEn: string; footerCountryEs: string; footerCountryFr: string; footerCountryIt: string
   supportEmail: string; supportPhone: string
   whatsappNumber: string
   announcementEnabled: boolean
@@ -96,6 +96,12 @@ export function SettingsEditor({ initial }: { initial: Settings }) {
           </Field>
           <Field label="Texto ES" hint="Ej: Argentina - Espanol">
             <input value={data.footerCountryEs} onChange={e => set('footerCountryEs', e.target.value)} className={inp}/>
+          </Field>
+          <Field label="Texto FR" hint="Ex : France - Français">
+            <input value={data.footerCountryFr} onChange={e => set('footerCountryFr', e.target.value)} className={inp}/>
+          </Field>
+          <Field label="Texto IT" hint="Es: Italia - Italiano">
+            <input value={data.footerCountryIt} onChange={e => set('footerCountryIt', e.target.value)} className={inp}/>
           </Field>
         </div>
       </section>

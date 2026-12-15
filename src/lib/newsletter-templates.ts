@@ -1,3 +1,4 @@
+import { pick4 } from '@/i18n/pick'
 export interface NewsletterTemplate {
   id:          string
   name:        string
@@ -29,11 +30,11 @@ const FOOTER = (appUrl: string, lang: string, isEs: boolean, siteName: string) =
     <p style="color:#fff;font-size:22px;font-weight:300;letter-spacing:8px;margin:0 0 6px;">${siteName.toUpperCase()}</p>
     <p style="color:#666;font-size:9px;letter-spacing:3px;margin:0 0 20px;">${siteName.toUpperCase()} COUTURE</p>
     <a href="${appUrl}" style="color:#888;font-size:10px;letter-spacing:2px;text-decoration:none;display:inline-block;margin:0 12px;">
-      ${isEs ? 'VISITAR TIENDA' : 'VISIT STORE'}
+      ${pick4(lang, 'VISITAR TIENDA', 'VISIT STORE', 'VISITER LA BOUTIQUE', 'VISITA IL NEGOZIO')}
     </a>
     <span style="color:#444;">|</span>
     <a href="${appUrl}/api/newsletter/unsubscribe?email={{EMAIL}}&lang=${lang}" style="color:#888;font-size:10px;letter-spacing:2px;text-decoration:none;display:inline-block;margin:0 12px;">
-      ${isEs ? 'CANCELAR SUSCRIPCION' : 'UNSUBSCRIBE'}
+      ${pick4(lang, 'CANCELAR SUSCRIPCION', 'UNSUBSCRIBE', 'SE DÉSABONNER', 'ANNULLA ISCRIZIONE')}
     </a>
   </div>`
 
@@ -44,7 +45,7 @@ const editorial: NewsletterTemplate = {
   description: 'Hero imagen grande + texto centrado + CTA. Clasico de moda.',
   build: ({ siteName, subject, body, imageUrl1, imageUrl2, ctaLabel, ctaUrl, lang, appUrl }) => {
     const isEs    = lang === 'es'
-    const cta     = ctaLabel || (isEs ? 'Descubrir' : 'Discover')
+    const cta     = ctaLabel || pick4(lang, 'Descubrir', 'Discover', 'Découvrir', 'Scopri')
     const href    = ctaUrl || appUrl
     const bodyHtml = body.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>')
 
@@ -90,7 +91,7 @@ const lookbook: NewsletterTemplate = {
   description: 'Grid 2 columnas con imagenes + texto al costado. Ideal para colecciones.',
   build: ({ siteName, subject, body, imageUrl1, imageUrl2, imageUrl3, ctaLabel, ctaUrl, lang, appUrl }) => {
     const isEs    = lang === 'es'
-    const cta     = ctaLabel || (isEs ? 'Ver Coleccion' : 'View Collection')
+    const cta     = ctaLabel || pick4(lang, 'Ver Coleccion', 'View Collection', 'Voir la collection', 'Vedi la collezione')
     const href    = ctaUrl || appUrl
     const bodyHtml = body.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>')
 
@@ -146,7 +147,7 @@ const minimal: NewsletterTemplate = {
   description: 'Solo tipografia, sin imagenes. Para anuncios, eventos o mensajes exclusivos.',
   build: ({ siteName, subject, body, ctaLabel, ctaUrl, lang, appUrl }) => {
     const isEs    = lang === 'es'
-    const cta     = ctaLabel || (isEs ? 'Descubrir' : 'Discover')
+    const cta     = ctaLabel || pick4(lang, 'Descubrir', 'Discover', 'Découvrir', 'Scopri')
     const href    = ctaUrl || appUrl
     const bodyHtml = body.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>')
 
@@ -166,7 +167,7 @@ const minimal: NewsletterTemplate = {
         <div style="padding:32px 56px;border-top:1px solid #222;text-align:center;">
           <p style="color:#444;font-size:9px;letter-spacing:3px;margin:0 0 12px;">${siteName.toUpperCase()} COUTURE</p>
           <a href="${appUrl}/api/newsletter/unsubscribe?email={{EMAIL}}&lang=${lang}" style="color:#444;font-size:9px;letter-spacing:2px;text-decoration:none;">
-            ${isEs ? 'CANCELAR SUSCRIPCION' : 'UNSUBSCRIBE'}
+            ${pick4(lang, 'CANCELAR SUSCRIPCION', 'UNSUBSCRIBE', 'SE DÉSABONNER', 'ANNULLA ISCRIZIONE')}
           </a>
         </div>
       </div>

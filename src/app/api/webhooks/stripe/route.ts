@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
 
   if (!key) return NextResponse.json({ error: 'Stripe not configured' }, { status: 500 })
 
-  const stripe = new Stripe(key, { apiVersion: '2026-05-27.dahlia' })
+  const stripe = new Stripe(key, { apiVersion: '2026-05-27.dahlia' as never })
   const body   = await req.text()
 
   // Verify signature when webhook secret is configured (production)

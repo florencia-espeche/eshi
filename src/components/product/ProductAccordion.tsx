@@ -57,14 +57,10 @@ function AccordionItem({ title, body, items }: Section) {
 
 interface Props {
   lang:           string
-  description:    string | null
-  descriptionEs:  string | null
-  details:        string | null  // JSON array
-  detailsEs:      string | null
+  description:    string | null  // ya en el idioma de la página
+  details:        string | null  // JSON array, ya en el idioma de la página
   shipping:       string | null
-  shippingEs:     string | null
   payment:        string | null
-  paymentEs:      string | null
 }
 
 function parse(json: string | null | undefined): string[] {
@@ -73,41 +69,42 @@ function parse(json: string | null | undefined): string[] {
   catch { return [] }
 }
 
-const LABELS = {
+const LABELS: Record<string, { description: string; details: string; shipping: string; payment: string }> = {
   en: { description: 'Description', details: 'Product details', shipping: 'Shipping & returns', payment: 'Payment methods' },
   es: { description: 'Descripcion', details: 'Detalles del producto', shipping: 'Envios y devoluciones', payment: 'Metodos de pago' },
+  fr: { description: 'Description', details: 'Détails du produit', shipping: 'Livraison et retours', payment: 'Moyens de paiement' },
+  it: { description: 'Descrizione', details: 'Dettagli del prodotto', shipping: 'Spedizione e resi', payment: 'Metodi di pagamento' },
 }
 
 export function ProductAccordion({
   lang,
-  description, descriptionEs,
-  details, detailsEs,
-  shipping, shippingEs,
-  payment, paymentEs,
+  description,
+  details,
+  shipping,
+  payment,
 }: Props) {
-  const isEs = lang === 'es'
-  const L    = isEs ? LABELS.es : LABELS.en
+  const L = LABELS[lang] ?? LABELS.en
 
   const sections: Section[] = [
     {
       title: L.description,
-      body:  (isEs ? descriptionEs : description) ?? null,
+      body:  description ?? null,
       items: [],
     },
     {
       title: L.details,
       body:  null,
-      items: parse(isEs ? detailsEs : details),
+      items: parse(details),
     },
     {
       title: L.shipping,
       body:  null,
-      items: parse(isEs ? shippingEs : shipping),
+      items: parse(shipping),
     },
     {
       title: L.payment,
       body:  null,
-      items: parse(isEs ? paymentEs : payment),
+      items: parse(payment),
     },
   ]
 

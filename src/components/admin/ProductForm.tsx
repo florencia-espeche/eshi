@@ -11,7 +11,7 @@ import { CategorySelect } from './CategorySelect'
 
 interface ProductFormData {
   id?: string
-  name: string; slug: string; nameEs: string
+  name: string; slug: string; nameEs: string; nameFr: string; nameIt: string
   price: string; compareAt: string
   categoryId: string
   gender: 'WOMEN' | 'MEN' | 'KIDS' | 'UNISEX'
@@ -19,16 +19,16 @@ interface ProductFormData {
 }
 
 const EMPTY: ProductFormData = {
-  name: '', slug: '', nameEs: '',
+  name: '', slug: '', nameEs: '', nameFr: '', nameIt: '',
   price: '', compareAt: '', categoryId: '',
   gender: 'WOMEN', featured: false, isNew: true,
 }
 
 const EMPTY_ACCORDION: AccordionData = {
-  description: '', descriptionEs: '',
-  details: [], detailsEs: [],
-  shipping: [], shippingEs: [],
-  payment: [], paymentEs: [],
+  description: '', descriptionEs: '', descriptionFr: '', descriptionIt: '',
+  details: [], detailsEs: [], detailsFr: [], detailsIt: [],
+  shipping: [], shippingEs: [], shippingFr: [], shippingIt: [],
+  payment: [], paymentEs: [], paymentFr: [], paymentIt: [],
 }
 
 function slugify(s: string) {
@@ -100,12 +100,20 @@ export function ProductForm({
       // Accordion fields
       description:        accordion.description,
       descriptionEs:      accordion.descriptionEs,
+      descriptionFr:      accordion.descriptionFr,
+      descriptionIt:      accordion.descriptionIt,
       accordionDetails:   serializeItems(accordion.details),
       accordionDetailsEs: serializeItems(accordion.detailsEs),
+      accordionDetailsFr: serializeItems(accordion.detailsFr),
+      accordionDetailsIt: serializeItems(accordion.detailsIt),
       accordionShipping:  serializeItems(accordion.shipping),
       accordionShippingEs:serializeItems(accordion.shippingEs),
+      accordionShippingFr:serializeItems(accordion.shippingFr),
+      accordionShippingIt:serializeItems(accordion.shippingIt),
       accordionPayment:   serializeItems(accordion.payment),
       accordionPaymentEs: serializeItems(accordion.paymentEs),
+      accordionPaymentFr: serializeItems(accordion.paymentFr),
+      accordionPaymentIt: serializeItems(accordion.paymentIt),
       variants: variants.map(v => ({
         size: v.size || null, color: v.color || null, sku: v.sku,
         stock: Number(v.stock) || 0,
@@ -152,6 +160,12 @@ export function ProductForm({
           </Field>
           <Field label="Nombre (ES)">
             <input value={data.nameEs} onChange={e => set('nameEs', e.target.value)} className={inputCls}/>
+          </Field>
+          <Field label="Nombre (FR)">
+            <input value={data.nameFr} onChange={e => set('nameFr', e.target.value)} className={inputCls}/>
+          </Field>
+          <Field label="Nombre (IT)">
+            <input value={data.nameIt} onChange={e => set('nameIt', e.target.value)} className={inputCls}/>
           </Field>
           <Field label="Slug *" hint="/product/{slug}">
             <input required value={data.slug}

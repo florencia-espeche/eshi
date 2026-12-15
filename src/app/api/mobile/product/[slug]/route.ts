@@ -6,7 +6,8 @@ import { translateColor } from '@/lib/color-translations'
 import { getSiteName } from '@/lib/site-name'
 import { usdToArs } from '@/lib/exchange-rate'
 import { mobileVideoUrl } from '@/lib/mobile-video-url'
-import type { Locale } from '@/i18n/config'
+import { parseLocale, type Locale } from '@/i18n/config'
+import { trField } from '@/i18n/fields'
 
 function parseJsonArray(json: string | null | undefined): string[] {
   if (!json) return []
@@ -25,7 +26,7 @@ function parseJsonArray(json: string | null | undefined): string[] {
 export async function GET(req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const { searchParams } = new URL(req.url)
-  const lang = (searchParams.get('lang') === 'en' ? 'en' : 'es') as Locale
+  const lang = parseLocale(searchParams.get('lang'))
 
   const [arsRate, siteName, product] = await Promise.all([
     lang === 'es' ? usdToArs(1).catch(() => 1000) : Promise.resolve(1),
@@ -46,12 +47,17 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
 
   const p = localizeProduct(product as any, lang) as any
 
-  const isEs = lang === 'es'
   const accordion = {
-    description: (isEs ? p.descriptionEs : p.description) ?? p.description ?? null,
-    details: parseJsonArray(isEs ? p.accordionDetailsEs : p.accordionDetails),
-    shipping: parseJsonArray(isEs ? p.accordionShippingEs : p.accordionShipping),
-    payment: parseJsonArray(isEs ? p.accordionPaymentEs : p.accordionPayment),
+    description: p.description ?? null,
+    details: parseJsonArray(trField<string | null>(p, 'accordionDetails', lang)),
+    shipping: parseJsonArray(trField<string | null>(p, 'accordionShipping', lang)),
+    payment: parseJsonArray(trField<string | null>(p, 'accordionPayment', lang)),
+  }
+  const RELATED_TITLE: Record<Locale, string> = {
+    es: 'Te Puede Interesar', en: 'You May Also Like', fr: 'Vous aimerez aussi', it: 'Potrebbe interessarti',
+  }
+  const RELATED_SUBTITLE: Record<Locale, string> = {
+    es: 'De la misma colección', en: 'From the same collection', fr: 'De la même collection', it: 'Della stessa collezione',
   }
 
   // Relacionados: curados primero (ProductRelation), si no hay, misma categoría.
@@ -84,7 +90,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
       compareAt: p.compareAt,
       gender: p.gender,
       categoryId: p.categoryId,
-      categoryName: p.category?.name ?? null,
+      categoryName: p.category ? trField<string>(p.category, 'name', lang) : null,
       isNew: p.isNew,
       images: p.images.map((img: any) => ({ ...img, videoUrl: mobileVideoUrl(img.videoUrl) })),
       variants: p.variants.map((v: any) => ({
@@ -94,10 +100,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
       accordion,
     },
     related: {
-      title: isEs ? 'Te Puede Interesar' : 'You May Also Like',
-      subtitle: !isCurated ? (isEs ? 'De la misma colección' : 'From the same collection') : null,
+      title: RELATED_TITLE[lang],
+      subtitle: !isCurated ? RELATED_SUBTITLE[lang] : null,
       products: related.map(r => ({
-        id: r.id, name: r.name, slug: r.slug, price: r.price, images: r.images,
+        id: r.id, name: trField<string>(r, 'name', lang), slug: r.slug, price: r.price, images: r.images,
       })),
     },
   })

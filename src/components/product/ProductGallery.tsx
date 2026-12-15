@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import Image from 'next/image'
 import { ImageLightbox } from './ImageLightbox'
+import { pick4 } from '@/i18n/pick'
 
 interface ProductImage {
   id: string; url: string; alt: string | null; color: string | null; position: number; videoUrl?: string | null
@@ -113,7 +114,7 @@ export function ProductGallery({ images, selectedColor, lang = 'en' }: {
               Se arma con las imágenes del color elegido, así que sirve para cualquier cantidad. No estorba a los toques. */}
           {colorImages.length > 1 && (
             <div role="status"
-              aria-label={`${lang === 'es' ? 'Imagen' : 'Image'} ${shownIdx + 1} ${lang === 'es' ? 'de' : 'of'} ${colorImages.length}`}
+              aria-label={`${pick4(lang, 'Imagen', 'Image', 'Image', 'Immagine')} ${shownIdx + 1} ${pick4(lang, 'de', 'of', 'sur', 'di')} ${colorImages.length}`}
               className="md:hidden pointer-events-none absolute bottom-3 right-3 z-10 rounded-full bg-black/60 px-2.5 py-1 font-body text-[12px] font-semibold tracking-wide text-white tabular-nums">
               {shownIdx + 1}/{colorImages.length}
             </div>

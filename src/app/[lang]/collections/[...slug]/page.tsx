@@ -3,16 +3,17 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import { safeQuery } from '@/lib/db'
-import { getCategoryBySlug, getCategoryBreadcrumb, getMenuCards } from '@/lib/categories'
+import { getAllCategories, getCategoryBySlug, getMenuCards, type CategoryWithChildren } from '@/lib/categories'
 import { localizeProduct } from '@/lib/i18n-db'
-import { formatPrice } from '@/lib/utils'
 import { getSiteName } from '@/lib/site-name'
 import { resolveBrand } from '@/lib/resolve-brand'
 import { usdToArs } from '@/lib/exchange-rate'
-import { StarRating } from '@/components/product/StarRating'
 import { SortLinks } from '@/components/collections/SortLinks'
 import { getDbDictionary } from '@/lib/site-content'
 import { isValidLocale, defaultLocale } from '@/i18n/config'
+import { ProductCard, type CardProduct } from '@/components/home/ProductCard'
+import { HeroSlider, type HeroSlide } from '@/components/home/HeroSlider'
+import { pick4 } from '@/i18n/pick'
 
 interface Props {
   params: Promise<{ lang: string; slug: string[] }>
@@ -23,233 +24,233 @@ export async function generateMetadata({ params }: Props) {
   const { lang: _rawLang, slug: _rawSlug } = await params
   const lang = isValidLocale(_rawLang) ? _rawLang : defaultLocale
   const slug = _rawSlug[_rawSlug.length - 1]
-  const [cat, siteName] = await Promise.all([
-    getCategoryBySlug(slug, lang),
-    getSiteName(),
-  ])
-  return { title: cat ? `${cat.name} - ${siteName}` : 'Collection' }
+  const [cat, siteName] = await Promise.all([getCategoryBySlug(slug, lang), getSiteName()])
+  return { title: cat ? `${cat.name} - ${siteName}` : pick4(lang, 'Colección', 'Collection', 'Collection', 'Collezione') }
+}
+
+const isVideoUrl = (u: string) => /\.(mp4|webm|mov)(\?|$)/i.test(u)
+
+function findPath(nodes: CategoryWithChildren[], slug: string, trail: CategoryWithChildren[] = []): CategoryWithChildren[] | null {
+  for (const n of nodes) {
+    if (n.slug === slug) return [...trail, n]
+    const sub = findPath(n.children, slug, [...trail, n])
+    if (sub) return sub
+  }
+  return null
+}
+const collectIds = (c: CategoryWithChildren): string[] => [c.id, ...c.children.flatMap(collectIds)]
+
+interface Tile { key: string; type: 'image' | 'video'; src: string; poster?: string | null; label: string; href: string }
+
+function TileCard({ t }: { t: Tile }) {
+  return (
+    <Link href={t.href} className="group relative block h-full w-full overflow-hidden rounded-[3px] bg-dior-gray-200">
+      {t.type === 'video'
+        ? <video autoPlay muted loop playsInline poster={t.poster ?? undefined} className="absolute inset-0 h-full w-full object-cover"><source src={t.src} type="video/mp4" /></video>
+        : <Image src={t.src} alt={t.label} fill className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" sizes="(max-width: 768px) 50vw, 25vw" />}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+      <span className="absolute bottom-3 left-3 right-3 line-clamp-2 text-[14px] font-bold leading-tight text-white md:text-[16px]">{t.label}</span>
+    </Link>
+  )
 }
 
 export default async function CollectionPage({ params, searchParams }: Props) {
   const { lang: _rawLang, slug: _rawSlug } = await params
   const _sp = await searchParams
-  const lang  = isValidLocale(_rawLang) ? _rawLang : defaultLocale
-  const slug  = _rawSlug[_rawSlug.length - 1]
+  const lang = isValidLocale(_rawLang) ? _rawLang : defaultLocale
+  const es = lang === 'es'
+  const slug = _rawSlug[_rawSlug.length - 1]
   const fullSlug = _rawSlug.join('/')
 
-  // All of these are independent — fetch them concurrently rather than
-  // serially awaiting each one.
-  const [arsRate, siteName, dict, cat, breadcrumb] = await Promise.all([
-    lang === 'es' ? usdToArs(1).catch(() => 1000) : Promise.resolve(1),
+  const [arsRate, siteName, dict, tree] = await Promise.all([
+    es ? usdToArs(1).catch(() => 1000) : Promise.resolve(1),
     getSiteName(),
     getDbDictionary(lang as any),
-    getCategoryBySlug(slug, lang),
-    getCategoryBreadcrumb(slug, lang),
+    getAllCategories(lang as any),
   ])
+  const path = findPath(tree, slug)
+  if (!path) notFound()
+  const cat = path[path.length - 1]
+  const d = dict.collection
+  const rd = (t: string) => resolveBrand(t, siteName)
+  const l = (p: string) => `/${lang}${p}`
 
-  const rd = (text: string) => resolveBrand(text, siteName)
-  const d  = dict.collection
-
-  if (!cat) notFound()
-
-  const allSlugs = [cat.slug, ...cat.children.map((c: any) => c.slug)]
+  // Productos de la categoria y de todas sus subcategorias (cualquier nivel)
+  const ids = collectIds(cat)
   const orderBy =
-    _sp.sort === 'price-asc'  ? { price: 'asc'  as const } :
+    _sp.sort === 'price-asc' ? { price: 'asc' as const } :
     _sp.sort === 'price-desc' ? { price: 'desc' as const } :
-                                          { createdAt: 'desc' as const }
+    { createdAt: 'desc' as const }
 
-  const products = await safeQuery(() => prisma.product.findMany({
-    where: { category: { slug: { in: allSlugs } } },
+  const rows: any[] = await safeQuery(() => prisma.product.findMany({
+    where: { category: { id: { in: ids } } },
     orderBy,
     include: {
       images: { orderBy: { position: 'asc' } },
       _count: { select: { reviews: { where: { approved: true } } } },
     },
-  }), [])
+  }), [] as any[])
 
-  // Get avg ratings for all products
-  const productIds    = products.map((p: any) => p.id)
-  // Get avg ratings — safe if Review table doesn't exist yet
-  const avgRatings = await prisma.review.groupBy({
-    by: ['productId'], where: { productId: { in: productIds }, approved: true },
-    _avg: { rating: true },
+  const avg = await prisma.review.groupBy({
+    by: ['productId'], where: { productId: { in: rows.map((p: any) => p.id) }, approved: true }, _avg: { rating: true },
   }).catch(() => [] as any[])
-  const avgMap = Object.fromEntries(avgRatings.map((r: any) => [r.productId, r._avg.rating]))
-  const productsWithRating = products.map((p: any) => ({ ...p, _avg: { rating: avgMap[p.id] ?? null } }))
+  const avgMap = Object.fromEntries((avg as any[]).map(r => [r.productId, r._avg.rating]))
 
-  const localizedProducts = productsWithRating.map((p: any) => ({ ...localizeProduct(p, lang as any), _avg: p._avg, _count: p._count }))
+  const products: (CardProduct & { categoryId: string })[] = rows.map((raw: any) => {
+    const p: any = localizeProduct(raw, lang as any)
+    const imgs: any[] = (raw.images as any[])
+    const firstColor = imgs.find(i => i.color)?.color
+    const pool = imgs.filter(i => !i.videoUrl && (firstColor ? i.color === firstColor : true))
+    const list = pool.length > 0 ? pool : imgs.filter(i => !i.videoUrl)
+    return {
+      id: raw.id, slug: raw.slug, name: p.name, price: raw.price, compareAt: raw.compareAt ?? null, isNew: !!raw.isNew,
+      categoryId: raw.categoryId,
+      image: list[0]?.url ?? imgs[0]?.url ?? null, imageAlt: list[1]?.url ?? null,
+      rating: avgMap[raw.id] ?? null, reviews: raw._count?.reviews ?? 0,
+    }
+  })
 
-  const menuCards = getMenuCards(cat, lang)
-  const l = (path: string) => `/${lang}${path}`
-
-  const heroMedia1 = cat.heroVideo1 || cat.heroImage1
-  const heroMedia2 = cat.heroVideo2 || cat.heroImage2
-  const hasDual    = !!(heroMedia1 && heroMedia2)
-
-  function HeroSlot({ src, poster, alt }: { src: string; poster?: string | null; alt: string }) {
-    const isVideo = !!(cat.heroVideo1 === src || cat.heroVideo2 === src || src.match(/\.(mp4|webm|mov)(\?|$)/i))
-    return isVideo ? (
-      <video autoPlay muted loop playsInline poster={poster ?? undefined}
-        className="absolute inset-0 w-full h-full object-cover">
-        <source src={src} type="video/mp4"/>
-      </video>
-    ) : (
-      <Image src={src} alt={alt} fill priority className="object-cover object-center" sizes="(max-width:768px) 100vw, 50vw"/>
-    )
+  const byCat = new Map<string, string>()
+  for (const p of products) if (p.image && !byCat.has(p.categoryId)) byCat.set(p.categoryId, p.image)
+  const catImage = (c: CategoryWithChildren): string | null => {
+    if (c.heroImage1 && !isVideoUrl(c.heroImage1)) return c.heroImage1
+    if (c.menuCard1Type !== 'video' && c.menuCard1Src) return c.menuCard1Src
+    if (byCat.has(c.id)) return byCat.get(c.id)!
+    for (const ch of c.children) { const u = catImage(ch); if (u) return u }
+    return null
   }
 
+  // Slider central: video + imagen de la categoria
+  const video = cat.heroVideo1 || cat.heroVideo2 || null
+  const imgMain = (cat.heroImage1 && !isVideoUrl(cat.heroImage1) ? cat.heroImage1 : null) ?? (cat.heroImage2 && !isVideoUrl(cat.heroImage2) ? cat.heroImage2 : null) ?? catImage(cat)
+  const parentName = path.length > 1 ? path[path.length - 2].name : null
+  const slides: HeroSlide[] = []
+  if (video) slides.push({ key: 'video', image: imgMain ?? '', video, eyebrow: parentName ? rd(parentName) : null, title: rd(cat.name) })
+  if (imgMain) slides.push({ key: 'image', image: imgMain, eyebrow: parentName ? rd(parentName) : null, title: rd(cat.name) })
+  if (slides.length === 1 && cat.heroImage2 && !isVideoUrl(cat.heroImage2) && cat.heroImage2 !== imgMain) {
+    slides.push({ key: 'image2', image: cat.heroImage2, eyebrow: null, title: rd(cat.name) })
+  }
+
+  // Tarjetas laterales: Card1..Card4 de la categoria; si faltan, se completan con subcategorias y productos
+  const tiles: Tile[] = getMenuCards(cat, lang).map((c: any, i: number) => ({
+    key: `card${i}`, type: c.type === 'video' ? 'video' : 'image', src: c.src, poster: c.poster, label: rd(c.label),
+    href: c.href.startsWith('/') ? l(c.href) : c.href === '#' ? '#' : l(`/${c.href}`),
+  }))
+  for (const ch of cat.children) {
+    const img = catImage(ch)
+    if (tiles.length < 4 && img) tiles.push({ key: `ch-${ch.id}`, type: 'image', src: img, label: rd(ch.name), href: l(`/collections/${ch.slug}`) })
+  }
+  for (const p of products) {
+    if (tiles.length < 4 && p.image) tiles.push({ key: `p-${p.id}`, type: 'image', src: p.image, label: p.name, href: l(`/product/${p.slug}`) })
+  }
+  const left = tiles.slice(0, 2)
+  const right = tiles.slice(2, 4)
+
+  const t = {
+    sub: pick4(lang, 'Categorías', 'Shop by category', 'Catégories', 'Categorie'),
+    products: pick4(lang, 'Productos', 'Products', 'Produits', 'Prodotti'),
+  }
+  const Circle = ({ c }: { c: CategoryWithChildren }) => {
+    const img = catImage(c)
+    return (
+      <Link href={l(`/collections/${c.slug}`)} className="group flex flex-col items-center text-center">
+        <span className="relative block h-[68px] w-[68px] overflow-hidden rounded-full bg-dior-gray-100 sm:h-[90px] sm:w-[90px] md:h-[104px] md:w-[104px]">
+          {img && <Image src={img} alt={c.name} fill className="object-cover transition-transform duration-500 group-hover:scale-110" sizes="104px" />}
+        </span>
+        <span className="mt-2 line-clamp-2 text-[12px] leading-tight text-dior-gray-800 group-hover:underline md:text-[13px]">{rd(c.name)}</span>
+      </Link>
+    )
+  }
+  const groups = cat.children.filter(ch => ch.children.length > 0)
+
   return (
-    <div className="bg-white overflow-x-hidden w-full">
-
-      {/* HERO */}
-      <section className="relative w-full overflow-hidden bg-dior-black" style={{ height: '70vh', minHeight: '400px' }}>
-
-        {hasDual ? (
-          <>
-            {/* Mobile: first media full width */}
-            <div className="md:hidden absolute inset-0">
-              <HeroSlot src={heroMedia1!} poster={cat.heroImage1} alt={cat.name}/>
-            </div>
-            {/* Desktop: 50/50 split */}
-            <div className="hidden md:block absolute inset-y-0 left-0 w-1/2 overflow-hidden">
-              <HeroSlot src={heroMedia1!} poster={cat.heroImage1} alt={cat.name}/>
-            </div>
-            <div className="hidden md:block absolute inset-y-0 left-1/2 right-0 overflow-hidden" style={{ borderLeft: '2px solid rgba(255,255,255,0.4)' }}>
-              <HeroSlot src={heroMedia2!} poster={cat.heroImage2} alt={`${cat.name} 2`}/>
-            </div>
-          </>
-        ) : heroMedia1 ? (
-          <HeroSlot src={heroMedia1} poster={cat.heroImage1} alt={cat.name}/>
-        ) : (
-          <div className="absolute inset-0 bg-dior-gray-100"/>
-        )}
-
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"/>
-        <div className="absolute inset-0 flex flex-col items-center justify-end pb-12 md:pb-16 text-center text-white px-6">
-          <p className="label-dior text-[9px] text-white/50 tracking-[0.45em] mb-3">
-            {breadcrumb.length > 1 ? breadcrumb[breadcrumb.length - 2].name : 'Collection'}
-          </p>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-light tracking-[0.05em] leading-none mb-6">{cat.name}</h1>
-          {cat.description && <p className="font-body text-[13px] text-white/65 max-w-md leading-relaxed">{cat.description}</p>}
-        </div>
-      </section>
-
-      {/* BREADCRUMB */}
-      <div className="border-b border-dior-gray-200">
-        <div className="max-w-screen-2xl mx-auto px-6 md:px-10 lg:px-16 py-4 flex items-center gap-2 flex-wrap">
-          <Link href={l('/')} className="label-dior text-[9px] text-dior-gray-400 hover:text-dior-black transition-colors">Home</Link>
-          {breadcrumb.map((crumb, i) => (
-            <span key={crumb.slug} className="flex items-center gap-2">
-              <span className="label-dior text-[9px] text-dior-gray-300">›</span>
-              {i === breadcrumb.length - 1
-                ? <span className="label-dior text-[9px] text-dior-black">{rd(crumb.name)}</span>
-                : <Link href={l(`/collections/${crumb.slug}`)} className="label-dior text-[9px] text-dior-gray-400 hover:text-dior-black transition-colors">{rd(crumb.name)}</Link>
-              }
+    <div className="w-full overflow-x-hidden bg-white">
+      <div className="mx-auto max-w-[1600px] px-3 md:px-6">
+        {/* Migas de pan */}
+        <div className="flex flex-wrap items-center gap-1.5 py-3 text-[12px] text-dior-gray-500">
+          <Link href={l('/')} className="hover:text-dior-black hover:underline">{pick4(lang, 'Inicio', 'Home', 'Accueil', 'Home')}</Link>
+          {path.map((c, i) => (
+            <span key={c.slug} className="flex items-center gap-1.5">
+              <span>/</span>
+              {i === path.length - 1
+                ? <span className="font-semibold text-dior-black">{rd(c.name)}</span>
+                : <Link href={l(`/collections/${c.slug}`)} className="hover:text-dior-black hover:underline">{rd(c.name)}</Link>}
             </span>
           ))}
         </div>
-      </div>
 
-      {/* SUB-CATEGORIES */}
-      {cat.children.length > 0 && (
-        <section className="py-12 md:py-16 px-6 md:px-10 lg:px-16 max-w-screen-2xl mx-auto">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-            {cat.children.map((child: any) => {
-              const cards = getMenuCards(child, lang)
-              const img   = cards[0]?.type === 'image' ? cards[0].src : child.heroImage1
-              return (
-                <Link key={child.slug} href={l(`/collections/${child.slug}`)}
-                  className="group relative overflow-hidden bg-dior-cream block" style={{ aspectRatio: '3/4' }}>
-                  {img
-                    ? <Image src={img} alt={child.name} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" sizes="20vw"/>
-                    : <div className="absolute inset-0 bg-dior-gray-100"/>
-                  }
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"/>
-                  <div className="absolute bottom-0 left-0 right-0 px-3 pb-3 text-white">
-                    <p className="font-display text-sm font-light leading-tight">{child.name}</p>
-                  </div>
-                </Link>
-              )
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* MENU CARDS EDITORIAL */}
-      {menuCards.length > 0 && (
-        <section className="py-12 md:py-16 px-6 md:px-10 lg:px-16 max-w-screen-2xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {menuCards.map((card, i) => (
-              <Link key={i} href={l(card.href.startsWith('/') ? card.href : `/${card.href}`)}
-                className="relative overflow-hidden group block bg-dior-black" style={{ aspectRatio: '3/4' }}>
-                {card.type === 'video'
-                  ? <video autoPlay muted loop playsInline poster={card.poster ?? undefined} className="absolute inset-0 w-full h-full object-cover"><source src={card.src} type="video/mp4"/></video>
-                  : <Image src={card.src} alt={card.label} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" sizes="25vw"/>
-                }
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"/>
-                <span className="absolute bottom-4 right-4 font-body text-white text-[12px] underline underline-offset-2 decoration-white/60 group-hover:decoration-white transition-all">{card.label}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* PRODUCTS */}
-      <section className="py-10 md:py-14 px-6 md:px-10 lg:px-16 max-w-screen-2xl mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 border-b border-dior-gray-200 pb-5 gap-3">
-          <p className="label-dior text-[9px] text-dior-gray-400">
-            {products.length} {products.length === 1 ? d.product : d.products}
-          </p>
-          <SortLinks
-            options={[
-              { label: d.sortNew,       value: '' },
-              { label: d.sortPriceAsc,  value: 'price-asc' },
-              { label: d.sortPriceDesc, value: 'price-desc' },
-            ]}
-            current={_sp.sort ?? ''}
-            basePath={l(`/collections/${fullSlug}`)}
-          />
-        </div>
-
-        {products.length === 0 ? (
-          <div className="text-center py-24">
-            <p className="font-display text-2xl font-light text-dior-gray-400 mb-4">{d.noProducts}</p>
-            <p className="font-body text-sm text-dior-gray-400 mb-8">{d.noProductsDesc}</p>
-            <Link href={l('/')} className="btn-dior-outline px-10 py-3 text-[11px]">{d.returnHome}</Link>
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-14">
-            {localizedProducts.map((product: any, i: number) => {
-              const firstColor  = (product.images as any[]).find(img => img.color)?.color
-              const colorImages = (product.images as any[]).filter(img => img.color === firstColor)
-              const img1 = colorImages[0] ?? (product.images as any[])[0]
-              const img2 = colorImages[1] ?? (product.images as any[])[1]
-              return (
-                <article key={product.id} className="group" style={{ animation: `fadeSlideUp 0.5s ${Math.min(i * 0.05, 0.4)}s both` }}>
-                  <Link href={l(`/product/${product.slug}`)}>
-                    <div className="relative overflow-hidden bg-dior-cream mb-4 product-image-swap" style={{ aspectRatio: '3/4' }}>
-                      <Image src={img1?.url ?? 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80'}
-                        alt={product.name} fill className="object-cover img-main" sizes="(max-width: 640px) 50vw, 25vw"/>
-                      {img2 && <Image src={img2.url} alt={product.name} fill className="object-cover img-alt" sizes="(max-width: 640px) 50vw, 25vw"/>}
-                      {(product as any).isNew && (
-                        <span className="absolute top-3 left-3 label-dior text-[8px] bg-dior-black text-white px-2.5 py-1 tracking-[0.2em]">New</span>
-                      )}
-                    </div>
-                    <p className="font-display text-base font-light text-dior-black leading-snug mb-1 group-hover:text-dior-gray-600 transition-colors">{product.name}</p>
-                    <p className="font-body text-sm text-dior-gray-600 mb-1">{formatPrice(product.price, lang, arsRate)}</p>
-                    <StarRating
-                      rating={(product as any)._avg?.rating ?? 0}
-                      size="sm"
-                      showNum={(product as any)._count?.reviews > 0}
-                      count={(product as any)._count?.reviews ?? 0}
-                    />
-                  </Link>
-                </article>
-              )
-            })}
-          </div>
+        {/* Fila superior: 2 tarjetas | slider | 2 tarjetas */}
+        {(slides.length > 0 || tiles.length > 0) && (
+          <section>
+            <div className="grid gap-2.5 md:h-[345px] md:grid-cols-[minmax(0,1fr)_minmax(0,2.45fr)_minmax(0,1fr)]">
+              <div className="hidden grid-rows-2 gap-2.5 md:grid">{left.map(c => <TileCard key={c.key} t={c} />)}</div>
+              <div className="aspect-[16/9] md:aspect-auto md:h-full">
+                {slides.length > 0
+                  ? <HeroSlider slides={slides} />
+                  : <div className="flex h-full items-center justify-center bg-dior-black text-[32px] font-extrabold text-white">{rd(cat.name)}</div>}
+              </div>
+              <div className="hidden grid-rows-2 gap-2.5 md:grid">{right.map(c => <TileCard key={c.key} t={c} />)}</div>
+            </div>
+            {/* Celular: las tarjetas debajo del slider */}
+            <div className="mt-2.5 grid grid-cols-2 gap-2.5 md:hidden">
+              {tiles.slice(0, 4).map(c => <div key={c.key} style={{ aspectRatio: '4/3' }}><TileCard t={c} /></div>)}
+            </div>
+          </section>
         )}
-      </section>
+
+        {/* Subcategorias */}
+        {cat.children.length > 0 && (
+          <section className="pt-8 md:pt-10">
+            <h2 className="mb-4 text-[20px] font-bold md:text-[24px]">{t.sub}</h2>
+            <div className="grid grid-cols-4 gap-x-2 gap-y-5 sm:grid-cols-6 lg:grid-cols-8">
+              {cat.children.map(ch => <Circle key={ch.id} c={ch} />)}
+            </div>
+          </section>
+        )}
+
+        {/* Sub-subcategorias, agrupadas por subcategoria */}
+        {groups.map(g => (
+          <section key={g.id} className="pt-8">
+            <div className="mb-3 flex items-end justify-between">
+              <h3 className="text-[16px] font-bold md:text-[18px]">{rd(g.name)}</h3>
+              <Link href={l(`/collections/${g.slug}`)} className="text-[13px] font-semibold underline underline-offset-4 hover:text-dior-gray-500">{pick4(lang, 'Ver todo', 'View all', 'Tout voir', 'Vedi tutto')}</Link>
+            </div>
+            <div className="grid grid-cols-4 gap-x-2 gap-y-5 sm:grid-cols-6 lg:grid-cols-8">
+              {g.children.map(sc => <Circle key={sc.id} c={sc} />)}
+            </div>
+          </section>
+        ))}
+
+        {/* Productos */}
+        <section className="pb-12 pt-10 md:pt-12">
+          <div className="mb-6 flex flex-col gap-3 border-b border-dior-gray-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="text-[20px] font-bold md:text-[24px]">
+              {t.products} <span className="text-[14px] font-normal text-dior-gray-500">({products.length} {products.length === 1 ? d.product : d.products})</span>
+            </h2>
+            <SortLinks
+              options={[
+                { label: d.sortNew, value: '' },
+                { label: d.sortPriceAsc, value: 'price-asc' },
+                { label: d.sortPriceDesc, value: 'price-desc' },
+              ]}
+              current={_sp.sort ?? ''}
+              basePath={l(`/collections/${fullSlug}`)}
+            />
+          </div>
+
+          {products.length === 0 ? (
+            <div className="py-24 text-center">
+              <p className="mb-3 text-[20px] font-bold text-dior-gray-500">{d.noProducts}</p>
+              <p className="mb-8 text-[14px] text-dior-gray-500">{d.noProductsDesc}</p>
+              <Link href={l('/')} className="btn-dior-outline px-10 py-3 text-[12px]">{d.returnHome}</Link>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {products.map(p => <ProductCard key={p.id} p={p} lang={lang} arsRate={arsRate} />)}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   )
 }

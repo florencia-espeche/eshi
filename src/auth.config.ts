@@ -27,23 +27,34 @@ import Google from 'next-auth/providers/google'
  * detection alone, which is the safe default.
  */
 const secureCookiesSetting = process.env.AUTH_SECURE_COOKIES
-const pinCookies = secureCookiesSetting === 'true' || secureCookiesSetting === 'false'
 const useSecureCookies = secureCookiesSetting === 'true'
+
+/**
+ * Nombre propio de las cookies de cada proyecto (AUTH_COOKIE_PREFIX en el .env: "eshi" en ESHI, "osri" en OSRI).
+ * ESHI y OSRI corren en la misma PC y se sirven por el mismo dominio: con el mismo nombre de cookie,
+ * cada uno recibía la sesión del otro (cifrada con otra clave) y aparecía
+ * "JWTSessionError: no matching decryption secret". Con nombres distintos, cada proyecto lee solo su sesión.
+ */
+const cookiePrefix = (process.env.AUTH_COOKIE_PREFIX ?? '').trim().replace(/[^a-z0-9_-]/gi, '')
+const baseName = cookiePrefix ? `${cookiePrefix}.authjs` : 'authjs'
+
+// Se fijan los nombres si se eligió el modo seguro o si el proyecto tiene prefijo propio
+const pinCookies = secureCookiesSetting === 'true' || secureCookiesSetting === 'false' || !!cookiePrefix
 
 const securePrefix = useSecureCookies ? '__Secure-' : ''
 const hostPrefix   = useSecureCookies ? '__Host-'   : ''
 
 const pinnedCookies = {
   sessionToken: {
-    name: `${securePrefix}authjs.session-token`,
+    name: `${securePrefix}${baseName}.session-token`,
     options: { httpOnly: true, sameSite: 'lax' as const, path: '/', secure: useSecureCookies },
   },
   callbackUrl: {
-    name: `${securePrefix}authjs.callback-url`,
+    name: `${securePrefix}${baseName}.callback-url`,
     options: { httpOnly: true, sameSite: 'lax' as const, path: '/', secure: useSecureCookies },
   },
   csrfToken: {
-    name: `${hostPrefix}authjs.csrf-token`,
+    name: `${hostPrefix}${baseName}.csrf-token`,
     options: { httpOnly: true, sameSite: 'lax' as const, path: '/', secure: useSecureCookies },
   },
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { pick4 } from '@/i18n/pick'
 
 export interface LightboxImage { id: string; url: string; alt: string | null; videoUrl?: string | null }
 
@@ -238,18 +239,18 @@ export function ImageLightbox({ images, startId, onClose, lang = 'en' }: {
   const es = lang === 'es'
   return (
     <div className="fixed inset-0 z-[100] flex flex-col bg-white select-none"
-      role="dialog" aria-modal="true" aria-label={es ? 'Fotos del producto' : 'Product photos'}>
+      role="dialog" aria-modal="true" aria-label={pick4(lang, 'Fotos del producto', 'Product photos', 'Photos du produit', 'Foto del prodotto')}>
       <div className="flex items-center justify-between px-4 pb-2"
         style={{ paddingTop: 'max(10px, env(safe-area-inset-top))' }}>
         {n > 1 ? (
           <div role="status"
-            aria-label={`${es ? 'Imagen' : 'Image'} ${index + 1} ${es ? 'de' : 'of'} ${n}`}
+            aria-label={`${pick4(lang, 'Imagen', 'Image', 'Image', 'Immagine')} ${index + 1} ${pick4(lang, 'de', 'of', 'sur', 'di')} ${n}`}
             className="rounded-full bg-black/10 px-2.5 py-1 text-[12px] font-semibold tracking-wide text-black tabular-nums">
             {index + 1}/{n}
           </div>
         ) : <div />}
         <button type="button" onClick={() => onClose(images[indexRef.current]?.id)}
-          aria-label={es ? 'Cerrar' : 'Close'}
+          aria-label={pick4(lang, 'Cerrar', 'Close', 'Fermer', 'Chiudi')}
           className="flex h-10 w-10 items-center justify-center rounded-full bg-black/10 text-[18px] text-black">
           ✕
         </button>

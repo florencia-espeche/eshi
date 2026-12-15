@@ -16,6 +16,8 @@ export default async function AdminSettingsPage() {
     tiktokUrl:           (s as any)?.tiktokUrl     ?? '',
     footerCountryEn:     (s as any)?.footerCountryEn ?? '',
     footerCountryEs:     (s as any)?.footerCountryEs ?? '',
+    footerCountryFr:     (s as any)?.footerCountryFr ?? '',
+    footerCountryIt:     (s as any)?.footerCountryIt ?? '',
     supportEmail:        (s as any)?.supportEmail  ?? '',
     supportPhone:        (s as any)?.supportPhone  ?? '',
     siteName:            (s as any)?.siteName ?? DEFAULT_SITE_NAME,

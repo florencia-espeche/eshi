@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { safeQuery } from '@/lib/db'
 import { RelatedProductsCarousel } from './RelatedProductsCarousel'
+import { pick4 } from '@/i18n/pick'
 
 interface Props {
   productId:  string
@@ -29,9 +30,9 @@ export async function RelatedProducts({ productId, categoryId, lang }: Props) {
   if (products.length === 0) return null
 
   const isCurated = curated.length > 0
-  const title     = lang === 'es' ? 'Te Puede Interesar' : 'You May Also Like'
+  const title     = pick4(lang, 'Te Puede Interesar', 'You May Also Like', 'Vous aimerez aussi', 'Potrebbe interessarti')
   const subtitle  = !isCurated
-    ? (lang === 'es' ? 'De la misma coleccion' : 'From the same collection')
+    ? (pick4(lang, 'De la misma coleccion', 'From the same collection', 'De la même collection', 'Della stessa collezione'))
     : undefined
 
   return (

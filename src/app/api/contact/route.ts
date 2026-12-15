@@ -3,6 +3,7 @@ import { Resend } from 'resend'
 import { prisma } from '@/lib/prisma'
 import { getSiteName } from '@/lib/site-name'
 import { getAppUrl } from '@/lib/app-url'
+import { pick4 } from '@/i18n/pick'
 
 const FROM   = process.env.FROM_DOMAIN    ?? 'onboarding@resend.dev'
 const ADMIN  = process.env.ADMIN_EMAIL    ?? 'admin@example.com'
@@ -30,7 +31,7 @@ export async function POST(req: NextRequest) {
   }
 
   const siteName = await getSiteName()
-  const isEs     = lang === 'es'
+  const L        = typeof lang === 'string' ? lang : 'en'
   const resend   = new Resend(apiKey)
 
   // El mensaje pudo mandarse desde el sitio o desde la app — el botón del
@@ -39,8 +40,8 @@ export async function POST(req: NextRequest) {
   const fromMobile = source === 'mobile'
   const ctaHref  = fromMobile ? 'nexttoreactnative://' : `${APP}/${lang}`
   const ctaLabel = fromMobile
-    ? (isEs ? 'ABRIR LA APP' : 'OPEN THE APP')
-    : (isEs ? 'VISITAR TIENDA' : 'VISIT STORE')
+    ? pick4(L, 'ABRIR LA APP', 'OPEN THE APP', 'OUVRIR L\'APPLI', 'APRI L\'APP')
+    : pick4(L, 'VISITAR TIENDA', 'VISIT STORE', 'VISITER LA BOUTIQUE', 'VISITA IL NEGOZIO')
 
   // Save to DB first (don't fail if DB error)
   await prisma.contactMessage.create({
@@ -53,7 +54,7 @@ export async function POST(req: NextRequest) {
       from:    `${siteName} <${FROM}>`,
       to:      ADMIN,
       replyTo: email,
-      subject: `[${siteName}] ${subject || (isEs ? 'Nuevo mensaje de contacto' : 'New contact message')} — ${name}`,
+      subject: `[${siteName}] ${subject || pick4(L, 'Nuevo mensaje de contacto', 'New contact message', 'Nouveau message de contact', 'Nuovo messaggio di contatto')} — ${name}`,
       html: `
         <!DOCTYPE html>
         <html>
@@ -63,22 +64,22 @@ export async function POST(req: NextRequest) {
               <table width="560" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid #e8e4de">
                 <tr><td style="padding:40px 48px 32px;border-bottom:1px solid #e8e4de;text-align:center">
                   <p style="font-size:11px;letter-spacing:4px;color:#999;margin:0 0 8px;text-transform:uppercase">${siteName}</p>
-                  <h1 style="font-size:22px;font-weight:300;letter-spacing:2px;margin:0;color:#111">${isEs ? 'Nuevo Mensaje' : 'New Message'}</h1>
+                  <h1 style="font-size:22px;font-weight:300;letter-spacing:2px;margin:0;color:#111">${pick4(L, 'Nuevo Mensaje', 'New Message', 'Nouveau message', 'Nuovo messaggio')}</h1>
                 </td></tr>
                 <tr><td style="padding:32px 48px">
                   <table width="100%" cellpadding="0" cellspacing="0">
                     <tr>
                       <td style="padding:8px 0;border-bottom:1px solid #f0ece6">
-                        <p style="font-size:10px;letter-spacing:2px;color:#999;margin:0 0 4px;text-transform:uppercase">${isEs ? 'De' : 'From'}</p>
+                        <p style="font-size:10px;letter-spacing:2px;color:#999;margin:0 0 4px;text-transform:uppercase">${pick4(L, 'De', 'From', 'De', 'Da')}</p>
                         <p style="font-size:14px;color:#111;margin:0">${name} &lt;${email}&gt;</p>
                       </td>
                     </tr>
                     ${subject ? `<tr><td style="padding:8px 0;border-bottom:1px solid #f0ece6">
-                      <p style="font-size:10px;letter-spacing:2px;color:#999;margin:0 0 4px;text-transform:uppercase">${isEs ? 'Asunto' : 'Subject'}</p>
+                      <p style="font-size:10px;letter-spacing:2px;color:#999;margin:0 0 4px;text-transform:uppercase">${pick4(L, 'Asunto', 'Subject', 'Objet', 'Oggetto')}</p>
                       <p style="font-size:14px;color:#111;margin:0">${subject}</p>
                     </td></tr>` : ''}
                     <tr><td style="padding:16px 0">
-                      <p style="font-size:10px;letter-spacing:2px;color:#999;margin:0 0 12px;text-transform:uppercase">${isEs ? 'Mensaje' : 'Message'}</p>
+                      <p style="font-size:10px;letter-spacing:2px;color:#999;margin:0 0 12px;text-transform:uppercase">${pick4(L, 'Mensaje', 'Message', 'Message', 'Messaggio')}</p>
                       <p style="font-size:14px;color:#333;line-height:1.7;margin:0;white-space:pre-wrap">${message.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>
                     </td></tr>
                   </table>
@@ -98,7 +99,7 @@ export async function POST(req: NextRequest) {
     await resend.emails.send({
       from:    `${siteName} <${FROM}>`,
       to:      email,
-      subject: isEs ? `Recibimos tu mensaje — ${siteName}` : `We received your message — ${siteName}`,
+      subject: pick4(L, `Recibimos tu mensaje — ${siteName}`, `We received your message — ${siteName}`, `Nous avons bien reçu votre message — ${siteName}`, `Abbiamo ricevuto il tuo messaggio — ${siteName}`),
       html: `
         <!DOCTYPE html>
         <html>
@@ -109,26 +110,28 @@ export async function POST(req: NextRequest) {
                 <tr><td style="padding:40px 48px 32px;border-bottom:1px solid #e8e4de;text-align:center">
                   <p style="font-size:11px;letter-spacing:4px;color:#999;margin:0 0 8px;text-transform:uppercase">${siteName}</p>
                   <h1 style="font-size:22px;font-weight:300;letter-spacing:2px;margin:0;color:#111">
-                    ${isEs ? 'Gracias por escribirnos' : 'Thank you for reaching out'}
+                    ${pick4(L, 'Gracias por escribirnos', 'Thank you for reaching out', 'Merci de nous avoir écrit', 'Grazie per averci scritto')}
                   </h1>
                 </td></tr>
                 <tr><td style="padding:32px 48px">
                   <p style="font-size:14px;color:#333;line-height:1.8;margin:0 0 16px">
-                    ${isEs ? `Hola ${name},` : `Dear ${name},`}
+                    ${pick4(L, `Hola ${name},`, `Dear ${name},`, `Bonjour ${name},`, `Ciao ${name},`)}
                   </p>
                   <p style="font-size:14px;color:#333;line-height:1.8;margin:0 0 16px">
-                    ${isEs
-                      ? 'Hemos recibido tu mensaje y nos pondremos en contacto contigo a la brevedad posible.'
-                      : 'We have received your message and will get back to you as soon as possible.'}
+                    ${pick4(L,
+                      'Hemos recibido tu mensaje y nos pondremos en contacto contigo a la brevedad posible.',
+                      'We have received your message and will get back to you as soon as possible.',
+                      'Nous avons bien reçu votre message et nous vous répondrons dans les plus brefs délais.',
+                      'Abbiamo ricevuto il tuo messaggio e ti risponderemo il prima possibile.')}
                   </p>
                   <p style="font-size:14px;color:#333;line-height:1.8;margin:0">
-                    ${isEs ? 'Gracias por tu interés en' : 'Thank you for your interest in'} ${siteName}.
+                    ${pick4(L, `Gracias por tu interés en ${siteName}.`, `Thank you for your interest in ${siteName}.`, `Merci de l'intérêt que vous portez à ${siteName}.`, `Grazie per l'interesse verso ${siteName}.`)}
                   </p>
                 </td></tr>
                 <tr><td style="padding:24px 48px;background:#faf9f7;border-top:1px solid #e8e4de;text-align:center">
                   ${fromMobile
                     ? `<p style="font-size:12px;color:#666;margin:0 0 16px">
-                        ${isEs ? 'Ya podés volver a la app.' : 'You can go back to the app.'}
+                        ${pick4(L, 'Ya podés volver a la app.', 'You can go back to the app.', 'Vous pouvez retourner dans l\'appli.', 'Puoi tornare all\'app.')}
                       </p>`
                     : `<a href="${ctaHref}" style="display:inline-block;padding:12px 40px;background:#111;color:#fff;font-size:10px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;margin-bottom:16px">
                         ${ctaLabel}

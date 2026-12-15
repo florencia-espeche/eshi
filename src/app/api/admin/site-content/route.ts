@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json(rows)
 }
 
-// Bulk upsert: body = { items: [{ key, valueEn, valueEs }, ...] }
+// Bulk upsert: body = { items: [{ key, valueEn, valueEs, valueFr, valueIt }, ...] }
 export async function PATCH(req: NextRequest) {
   const guard = await requireAdminApi()
   if (guard) return guard
@@ -42,8 +42,8 @@ export async function PATCH(req: NextRequest) {
     const group = item.key.split('.')[0]
     const row = await prisma.siteContent.upsert({
       where:  { key: item.key },
-      update: { valueEn: item.valueEn ?? '', valueEs: item.valueEs ?? '' },
-      create: { key: item.key, group, valueEn: item.valueEn ?? '', valueEs: item.valueEs ?? '' },
+      update: { valueEn: item.valueEn ?? '', valueEs: item.valueEs ?? '', valueFr: item.valueFr ?? '', valueIt: item.valueIt ?? '' },
+      create: { key: item.key, group, valueEn: item.valueEn ?? '', valueEs: item.valueEs ?? '', valueFr: item.valueFr ?? '', valueIt: item.valueIt ?? '' },
     })
     results.push(row)
   }

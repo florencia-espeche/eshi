@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useSiteName } from '@/components/SiteNameProvider'
+import { pick4 } from '@/i18n/pick'
 
 interface Props {
   lang:   string
@@ -83,6 +84,18 @@ const MEASURE_TIPS = {
     { label: 'Cadera',        text: 'Medir alrededor de la parte más ancha de las caderas, unos 20 cm debajo de la cintura.' },
     { label: 'Largo del pie', text: 'Pararse sobre un papel y trazar el pie. Medir la distancia más larga.' },
   ],
+  fr: [
+    { label: 'Poitrine / Torse', text: 'Mesurez le tour de la partie la plus large de la poitrine, en gardant le mètre à l\'horizontale.' },
+    { label: 'Taille',           text: 'Mesurez le tour de la partie la plus étroite de votre taille naturelle.' },
+    { label: 'Hanches',          text: 'Mesurez le tour de la partie la plus large des hanches, à environ 20 cm sous la taille.' },
+    { label: 'Longueur du pied', text: 'Placez-vous sur une feuille de papier et tracez le contour du pied. Mesurez la distance la plus longue.' },
+  ],
+  it: [
+    { label: 'Seno / Torace',     text: 'Misura intorno alla parte più ampia del torace, tenendo il metro in orizzontale.' },
+    { label: 'Vita',              text: 'Misura intorno alla parte più stretta della vita naturale.' },
+    { label: 'Fianchi',           text: 'Misura intorno alla parte più ampia dei fianchi, circa 20 cm sotto la vita.' },
+    { label: 'Lunghezza del piede', text: 'Appoggia il piede su un foglio di carta e traccia il contorno. Misura la distanza più lunga.' },
+  ],
 }
 
 // Detect if product has shoe sizes
@@ -95,10 +108,10 @@ export function SizeGuide({ lang, gender, sizes }: Props) {
   const isEs = lang === 'es'
   const resolveHeaders = (h: string[]) => h.map(s => {
     if (s === '__SITENAME__') return siteName
-    if (s === '__BUST__')     return isEs ? 'Busto (cm)'   : 'Bust (cm)'
-    if (s === '__WAIST__')    return isEs ? 'Cintura (cm)' : 'Waist (cm)'
-    if (s === '__HIP__')      return isEs ? 'Cadera (cm)'  : 'Hip (cm)'
-    if (s === '__CHEST__')    return isEs ? 'Pecho (cm)'   : 'Chest (cm)'
+    if (s === '__BUST__')     return pick4(lang, 'Busto (cm)', 'Bust (cm)', 'Poitrine (cm)', 'Seno (cm)')
+    if (s === '__WAIST__')    return pick4(lang, 'Cintura (cm)', 'Waist (cm)', 'Taille (cm)', 'Vita (cm)')
+    if (s === '__HIP__')      return pick4(lang, 'Cadera (cm)', 'Hip (cm)', 'Hanches (cm)', 'Fianchi (cm)')
+    if (s === '__CHEST__')    return pick4(lang, 'Pecho (cm)', 'Chest (cm)', 'Torse (cm)', 'Torace (cm)')
     return s
   })
   const [open, setOpen]     = useState(false)
@@ -119,7 +132,7 @@ export function SizeGuide({ lang, gender, sizes }: Props) {
 
   const clothing = isMen ? CLOTHING_MEN : CLOTHING_WOMEN
   const shoes    = isMen ? SHOES_MEN    : SHOES_WOMEN
-  const tips     = isEs  ? MEASURE_TIPS.es : MEASURE_TIPS.en
+  const tips     = (MEASURE_TIPS as Record<string, typeof MEASURE_TIPS.en>)[lang] ?? MEASURE_TIPS.en
 
   // Highlight rows matching product sizes
   const matchClothing = (row: string[]) => sizes.includes(row[0])
@@ -130,7 +143,7 @@ export function SizeGuide({ lang, gender, sizes }: Props) {
       {/* Trigger link */}
       <button onClick={() => setOpen(true)}
         className="font-body text-[11px] text-dior-gray-500 underline underline-offset-2 hover:text-dior-black transition-colors">
-        {isEs ? 'Guia de talles' : 'Size guide'}
+        {pick4(lang, 'Guia de talles', 'Size guide', 'Guide des tailles', 'Guida alle taglie')}
       </button>
 
       {/* Backdrop */}
@@ -149,7 +162,7 @@ export function SizeGuide({ lang, gender, sizes }: Props) {
               <div>
                 <p className="label-dior text-[9px] text-dior-gray-400 tracking-[0.3em] mb-1">{siteName.toUpperCase()} COUTURE</p>
                 <h2 className="font-display text-xl font-light">
-                  {isEs ? 'Guia de Talles' : 'Size Guide'}
+                  {pick4(lang, 'Guia de Talles', 'Size Guide', 'Guide des tailles', 'Guida alle taglie')}
                 </h2>
               </div>
               <button onClick={() => setOpen(false)}
@@ -166,7 +179,7 @@ export function SizeGuide({ lang, gender, sizes }: Props) {
                 {(['clothing','shoes'] as const).map(t => (
                   <button key={t} onClick={() => setTab(t)}
                     className={`label-dior text-[9px] py-3 mr-6 border-b-2 transition-colors tracking-[0.15em] ${tab===t?'border-dior-black text-dior-black':'border-transparent text-dior-gray-400 hover:text-dior-black'}`}>
-                    {t === 'clothing' ? (isEs ? 'ROPA' : 'CLOTHING') : (isEs ? 'CALZADO' : 'SHOES')}
+                    {t === 'clothing' ? (pick4(lang, 'ROPA', 'CLOTHING', 'VÊTEMENTS', 'ABBIGLIAMENTO')) : (pick4(lang, 'CALZADO', 'SHOES', 'CHAUSSURES', 'SCARPE'))}
                   </button>
                 ))}
               </div>
@@ -203,7 +216,7 @@ export function SizeGuide({ lang, gender, sizes }: Props) {
                 {sizes.length > 0 && (
                   <p className="font-body text-[11px] text-dior-gray-500 mt-3">
                     <span className="inline-block w-2 h-2 bg-dior-black mr-1.5 align-middle"/>
-                    {isEs ? 'Talles disponibles en este producto' : 'Sizes available in this product'}
+                    {pick4(lang, 'Talles disponibles en este producto', 'Sizes available in this product', 'Tailles disponibles pour ce produit', 'Taglie disponibili per questo prodotto')}
                   </p>
                 )}
               </div>
@@ -211,7 +224,7 @@ export function SizeGuide({ lang, gender, sizes }: Props) {
               {/* How to measure */}
               <div className="border-t border-dior-gray-200 pt-6">
                 <h3 className="font-display text-base font-light mb-4">
-                  {isEs ? 'Como medirse' : 'How to measure'}
+                  {pick4(lang, 'Como medirse', 'How to measure', 'Comment se mesurer', 'Come misurarsi')}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {tips.map(tip => (
@@ -232,9 +245,7 @@ export function SizeGuide({ lang, gender, sizes }: Props) {
 
               {/* Note */}
               <p className="font-body text-[11px] text-dior-gray-400 mt-6 pt-4 border-t border-dior-gray-100">
-                {isEs
-                  ? 'Las medidas son aproximadas. Si estas entre dos talles, te recomendamos elegir el talle superior. Para asesoramiento personalizado, contacta con nuestro equipo.'
-                  : 'Measurements are approximate. If you are between two sizes, we recommend choosing the larger size. For personalised advice, please contact our team.'}
+                {pick4(lang, 'Las medidas son aproximadas. Si estas entre dos talles, te recomendamos elegir el talle superior. Para asesoramiento personalizado, contacta con nuestro equipo.', 'Measurements are approximate. If you are between two sizes, we recommend choosing the larger size. For personalised advice, please contact our team.', 'Les mesures sont approximatives. Si vous hésitez entre deux tailles, nous vous recommandons de choisir la taille supérieure. Pour des conseils personnalisés, contactez notre équipe.', 'Le misure sono approssimative. Se sei tra due taglie, ti consigliamo di scegliere quella più grande. Per una consulenza personalizzata, contatta il nostro team.')}
               </p>
             </div>
           </div>

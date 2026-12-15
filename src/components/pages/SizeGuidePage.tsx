@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useSiteName } from '@/components/SiteNameProvider'
+import { pick4 } from '@/i18n/pick'
 
 const CLOTHING_WOMEN = {
   headers: ['__BRAND__', 'FR', 'IT', 'UK', 'US', '__BUST__', '__WAIST__', '__HIP__'],
@@ -77,6 +78,18 @@ const TIPS = {
     { icon: '📐', label: 'Cadera',        text: 'Pararse con los pies juntos y medir alrededor de la parte mas ancha de las caderas, unos 20 cm debajo de la cintura.' },
     { icon: '👣', label: 'Largo del pie', text: 'Pararse en una superficie plana, trazar el pie en papel y medir la distancia mas larga desde el talon hasta el dedo mas largo.' },
   ],
+  fr: [
+    { icon: '📐', label: 'Poitrine / Torse', text: 'Mesurez le tour de la partie la plus large de la poitrine, en gardant le mètre à l\'horizontale et parallèle au sol.' },
+    { icon: '📏', label: 'Taille',           text: 'Mesurez le tour de la partie la plus étroite de votre taille naturelle, juste au-dessus du nombril.' },
+    { icon: '📐', label: 'Hanches',          text: 'Tenez-vous pieds joints et mesurez le tour de la partie la plus large des hanches, environ 20 cm sous la taille.' },
+    { icon: '👣', label: 'Longueur du pied', text: 'Tenez-vous sur une surface plane, tracez votre pied sur une feuille et mesurez la plus grande distance entre le talon et le plus long orteil.' },
+  ],
+  it: [
+    { icon: '📐', label: 'Busto / Torace',   text: 'Misura intorno alla parte più ampia del torace, tenendo il metro orizzontale e parallelo al pavimento.' },
+    { icon: '📏', label: 'Vita',             text: 'Misura intorno alla parte più stretta della vita naturale, appena sopra l\'ombelico.' },
+    { icon: '📐', label: 'Fianchi',          text: 'Stai in piedi con i piedi uniti e misura intorno alla parte più larga dei fianchi, circa 20 cm sotto la vita.' },
+    { icon: '👣', label: 'Lunghezza del piede', text: 'Stai su una superficie piana, traccia il piede su un foglio e misura la distanza maggiore tra il tallone e il dito più lungo.' },
+  ],
 }
 
 type Gender = 'women' | 'men'
@@ -85,7 +98,6 @@ type Category = 'clothing' | 'shoes'
 export function SizeGuidePage({ lang }: { lang: string }) {
   const [gender,   setGender]   = useState<Gender>('women')
   const [category, setCategory] = useState<Category>('clothing')
-  const isEs = lang === 'es'
   const l    = (p: string) => `/${lang}${p}`
   const siteName = useSiteName()
 
@@ -93,17 +105,17 @@ export function SizeGuidePage({ lang }: { lang: string }) {
   const resolveHeaders = (headers: string[]) =>
     headers.map(h => {
       if (h === '__BRAND__') return siteName
-      if (h === '__BUST__')  return isEs ? 'Busto (cm)'  : 'Bust (cm)'
-      if (h === '__WAIST__') return isEs ? 'Cintura (cm)': 'Waist (cm)'
-      if (h === '__HIP__')   return isEs ? 'Cadera (cm)' : 'Hip (cm)'
-      if (h === '__CHEST__') return isEs ? 'Pecho (cm)'  : 'Chest (cm)'
+      if (h === '__BUST__')  return pick4(lang, 'Busto (cm)', 'Bust (cm)', 'Poitrine (cm)', 'Busto (cm)')
+      if (h === '__WAIST__') return pick4(lang, 'Cintura (cm)', 'Waist (cm)', 'Taille (cm)', 'Vita (cm)')
+      if (h === '__HIP__')   return pick4(lang, 'Cadera (cm)', 'Hip (cm)', 'Hanches (cm)', 'Fianchi (cm)')
+      if (h === '__CHEST__') return pick4(lang, 'Pecho (cm)', 'Chest (cm)', 'Torse (cm)', 'Torace (cm)')
       return h
     })
 
   const clothing = gender === 'women' ? CLOTHING_WOMEN : CLOTHING_MEN
   const shoes    = gender === 'women' ? SHOES_WOMEN    : SHOES_MEN
   const table    = category === 'clothing' ? clothing : shoes
-  const tips     = isEs ? TIPS.es : TIPS.en
+  const tips     = (TIPS as Record<string, typeof TIPS.en>)[lang] ?? TIPS.en
 
   return (
     <div className="min-h-screen bg-white">
@@ -111,12 +123,10 @@ export function SizeGuidePage({ lang }: { lang: string }) {
       <div className="bg-dior-cream border-b border-dior-gray-200 py-16 text-center">
         <p className="label-dior text-[9px] text-dior-gray-400 tracking-[0.4em] mb-4">{siteName.toUpperCase()} COUTURE</p>
         <h1 className="font-display text-4xl md:text-5xl font-light mb-3">
-          {isEs ? 'Guia de Talles' : 'Size Guide'}
+          {pick4(lang, 'Guia de Talles', 'Size Guide', 'Guide des tailles', 'Guida alle taglie')}
         </h1>
         <p className="font-body text-sm text-dior-gray-500 max-w-xl mx-auto px-6">
-          {isEs
-            ? 'Encontra tu talle perfecto con nuestra guia de medidas. Las medidas son en centimetros salvo que se indique lo contrario.'
-            : 'Find your perfect fit with our measurement guide. Measurements are in centimetres unless otherwise noted.'}
+          {pick4(lang, 'Encontra tu talle perfecto con nuestra guia de medidas. Las medidas son en centimetros salvo que se indique lo contrario.', 'Find your perfect fit with our measurement guide. Measurements are in centimetres unless otherwise noted.', 'Trouvez votre taille idéale grâce à notre guide des mesures. Les mesures sont en centimètres sauf indication contraire.', 'Trova la taglia perfetta con la nostra guida alle misure. Le misure sono in centimetri salvo diversa indicazione.')}
         </p>
       </div>
 
@@ -126,24 +136,24 @@ export function SizeGuidePage({ lang }: { lang: string }) {
         <div className="flex flex-wrap gap-6 mb-10">
           {/* Gender */}
           <div>
-            <p className="label-dior text-[9px] text-dior-gray-400 tracking-[0.2em] mb-2">{isEs ? 'GENERO' : 'GENDER'}</p>
+            <p className="label-dior text-[9px] text-dior-gray-400 tracking-[0.2em] mb-2">{pick4(lang, 'GENERO', 'GENDER', 'GENRE', 'GENERE')}</p>
             <div className="flex gap-2">
               {(['women','men'] as Gender[]).map(g => (
                 <button key={g} onClick={() => setGender(g)}
                   className={`label-dior text-[9px] px-5 py-2.5 border transition-colors ${gender===g?'bg-dior-black text-white border-dior-black':'border-dior-gray-300 text-dior-gray-600 hover:border-dior-black'}`}>
-                  {g === 'women' ? (isEs ? 'MUJER' : 'WOMEN') : (isEs ? 'HOMBRE' : 'MEN')}
+                  {g === 'women' ? (pick4(lang, 'MUJER', 'WOMEN', 'FEMME', 'DONNA')) : (pick4(lang, 'HOMBRE', 'MEN', 'HOMME', 'UOMO'))}
                 </button>
               ))}
             </div>
           </div>
           {/* Category */}
           <div>
-            <p className="label-dior text-[9px] text-dior-gray-400 tracking-[0.2em] mb-2">{isEs ? 'CATEGORIA' : 'CATEGORY'}</p>
+            <p className="label-dior text-[9px] text-dior-gray-400 tracking-[0.2em] mb-2">{pick4(lang, 'CATEGORIA', 'CATEGORY', 'CATÉGORIE', 'CATEGORIA')}</p>
             <div className="flex gap-2">
               {(['clothing','shoes'] as Category[]).map(c => (
                 <button key={c} onClick={() => setCategory(c)}
                   className={`label-dior text-[9px] px-5 py-2.5 border transition-colors ${category===c?'bg-dior-black text-white border-dior-black':'border-dior-gray-300 text-dior-gray-600 hover:border-dior-black'}`}>
-                  {c === 'clothing' ? (isEs ? 'ROPA' : 'CLOTHING') : (isEs ? 'CALZADO' : 'SHOES')}
+                  {c === 'clothing' ? (pick4(lang, 'ROPA', 'CLOTHING', 'VÊTEMENTS', 'ABBIGLIAMENTO')) : (pick4(lang, 'CALZADO', 'SHOES', 'CHAUSSURES', 'SCARPE'))}
                 </button>
               ))}
             </div>
@@ -177,7 +187,7 @@ export function SizeGuidePage({ lang }: { lang: string }) {
         {/* How to measure */}
         <div className="border-t border-dior-gray-200 pt-10 mb-12">
           <h2 className="font-display text-2xl font-light mb-8">
-            {isEs ? 'Como medirse correctamente' : 'How to measure correctly'}
+            {pick4(lang, 'Como medirse correctamente', 'How to measure correctly', 'Comment prendre ses mesures', 'Come misurarsi correttamente')}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
             {tips.map(tip => (
@@ -197,12 +207,10 @@ export function SizeGuidePage({ lang }: { lang: string }) {
         {/* Note + CTA */}
         <div className="bg-dior-cream border border-dior-gray-200 px-8 py-6 text-center">
           <p className="font-body text-[13px] text-dior-gray-600 leading-relaxed mb-4">
-            {isEs
-              ? 'Las medidas son aproximadas. Si estas entre dos talles, te recomendamos elegir el talle superior. Para asesoramiento personalizado, nuestro equipo esta disponible para ayudarte.'
-              : 'Measurements are approximate. If you are between two sizes, we recommend choosing the larger size. For personalised advice, our team is available to assist you.'}
+            {pick4(lang, 'Las medidas son aproximadas. Si estas entre dos talles, te recomendamos elegir el talle superior. Para asesoramiento personalizado, nuestro equipo esta disponible para ayudarte.', 'Measurements are approximate. If you are between two sizes, we recommend choosing the larger size. For personalised advice, our team is available to assist you.', 'Les mesures sont approximatives. Si vous hésitez entre deux tailles, nous vous conseillons de choisir la plus grande. Pour des conseils personnalisés, notre équipe est à votre disposition.', 'Le misure sono approssimative. Se sei tra due taglie, ti consigliamo di scegliere quella più grande. Per una consulenza personalizzata, il nostro team è a tua disposizione.')}
           </p>
           <Link href={l('/contact')} className="btn-dior px-10 py-3 text-[11px] inline-block">
-            {isEs ? 'Contactar Servicio al Cliente' : 'Contact Client Service'}
+            {pick4(lang, 'Contactar Servicio al Cliente', 'Contact Client Service', 'Contacter le service client', 'Contatta il servizio clienti')}
           </Link>
         </div>
       </div>

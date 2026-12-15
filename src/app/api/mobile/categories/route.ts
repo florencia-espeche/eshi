@@ -3,7 +3,7 @@ import { getAllCategories, getMenuCards } from '@/lib/categories'
 import { getSiteName } from '@/lib/site-name'
 import { getSiteSettings } from '@/lib/footer-data'
 import { resolveBrand } from '@/lib/resolve-brand'
-import type { Locale } from '@/i18n/config'
+import { parseLocale, type Locale } from '@/i18n/config'
 
 // GET /api/mobile/categories?lang=es
 // Árbol completo de categorías (ya localizado) + menu cards de cada nivel,
@@ -29,7 +29,7 @@ function withCards(cat: Awaited<ReturnType<typeof getAllCategories>>[number], la
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url)
-    const lang = (searchParams.get('lang') === 'en' ? 'en' : 'es') as Locale
+    const lang = parseLocale(searchParams.get('lang'))
 
     const [categories, siteName, siteSettings] = await Promise.all([
       getAllCategories(lang),

@@ -24,8 +24,10 @@ const SECTION_META: { key: string; label: string; mediaType: 'video' | 'image' |
 function emptySection(key: string): SectionData {
   return {
     key, mediaUrl: '', posterUrl: '',
-    eyebrowEn: '', eyebrowEs: '', titleEn: '', titleEs: '', bodyEn: '', bodyEs: '',
-    linkHref: '', linkLabelEn: '', linkLabelEs: '',
+    eyebrowEn: '', eyebrowEs: '', eyebrowFr: '', eyebrowIt: '',
+    titleEn: '', titleEs: '', titleFr: '', titleIt: '',
+    bodyEn: '', bodyEs: '', bodyFr: '', bodyIt: '',
+    linkHref: '', linkLabelEn: '', linkLabelEs: '', linkLabelFr: '', linkLabelIt: '',
   }
 }
 

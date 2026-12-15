@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getFooterColumns, getSiteSettings } from '@/lib/footer-data'
 import { getSiteName } from '@/lib/site-name'
 import { resolveBrand } from '@/lib/resolve-brand'
-import type { Locale } from '@/i18n/config'
+import { parseLocale, type Locale } from '@/i18n/config'
+import { trField } from '@/i18n/fields'
 
 // GET /api/mobile/footer?lang=es
 // Espejo de la data que arma src/components/layout/Footer.tsx, como JSON.
@@ -16,7 +17,7 @@ const SOCIAL_FIELDS = [
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
-  const lang = (searchParams.get('lang') === 'en' ? 'en' : 'es') as Locale
+  const lang = parseLocale(searchParams.get('lang'))
 
   const [columns, settings, siteName] = await Promise.all([
     getFooterColumns(lang),
@@ -29,8 +30,11 @@ export async function GET(req: NextRequest) {
     .filter(s => !!s.url)
     .map(s => ({ key: s.key, label: s.label, icon: s.icon, url: s.url! }))
 
-  const country = (lang === 'es' ? (settings as any)?.footerCountryEs : (settings as any)?.footerCountryEn)
-    ?? (lang === 'es' ? 'Argentina - Español' : 'United Kingdom - English')
+  const DEFAULT_COUNTRY: Record<Locale, string> = {
+    es: 'Argentina - Español', en: 'United Kingdom - English', fr: 'France - Français', it: 'Italia - Italiano',
+  }
+  const country = trField<string | null>(settings, 'footerCountry', lang, 'footerCountryEn')
+    || DEFAULT_COUNTRY[lang]
 
   return NextResponse.json({
     siteName,

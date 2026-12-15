@@ -6,13 +6,14 @@ import { sendOrderConfirmation } from '@/lib/order-email'
 import { getPayment } from '@/lib/mercadopago'
 import { applyApprovedPayment } from '@/lib/order-payment'
 import { PaymentStatusWatcher } from '@/components/checkout/PaymentStatusWatcher'
+import { pick4 } from '@/i18n/pick'
 
 async function confirmStripeOrder(sessionId: string, orderId: string) {
   try {
     const key = process.env.STRIPE_SECRET_KEY
     if (!key) return false
     const Stripe = (await import('stripe')).default
-    const stripe  = new Stripe(key, { apiVersion: '2026-05-27.dahlia' })
+    const stripe  = new Stripe(key, { apiVersion: '2026-05-27.dahlia' as never })
     const session = await stripe.checkout.sessions.retrieve(sessionId)
     // La sesión pagada tiene que ser de este pedido: sin esto, el pago de un pedido podría usarse
     // para confirmar otro.
@@ -197,17 +198,15 @@ params, searchParams,
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-light leading-[1.15] mb-5 break-words">
-              {es ? 'Pedido Confirmado' : 'Order Confirmed'}
+              {pick4(lang, 'Pedido Confirmado', 'Order Confirmed', 'Commande confirmée', 'Ordine confermato')}
             </h1>
 
             <p className="font-body text-sm text-dior-gray-500 leading-relaxed mb-3">
-              {es
-                ? 'Tu pago fue procesado exitosamente. Recibirás un email de confirmación en breve.'
-                : 'Your payment was processed successfully. A confirmation email is on its way.'}
+              {pick4(lang, 'Tu pago fue procesado exitosamente. Recibirás un email de confirmación en breve.', 'Your payment was processed successfully. A confirmation email is on its way.', 'Votre paiement a bien été traité. Vous recevrez bientôt un e-mail de confirmation.', 'Il tuo pagamento è stato elaborato con successo. Riceverai presto un\'email di conferma.')}
             </p>
 
             <p className="font-body text-xs text-green-700 mb-8">
-              {es ? 'Estado: Confirmado' : 'Status: Confirmed'}
+              {pick4(lang, 'Estado: Confirmado', 'Status: Confirmed', 'Statut : Confirmée', 'Stato: Confermato')}
             </p>
           </>
         )}
@@ -217,12 +216,10 @@ params, searchParams,
         {view === 'failed' && (
           <>
             <h1 className="font-display text-3xl sm:text-4xl font-light leading-[1.15] mb-5 break-words">
-              {es ? 'No se completó el pago' : 'The payment was not completed'}
+              {pick4(lang, 'No se completó el pago', 'The payment was not completed', 'Le paiement n\'a pas abouti', 'Il pagamento non è stato completato')}
             </h1>
             <p className="font-body text-sm text-dior-gray-500 leading-relaxed mb-8">
-              {es
-                ? 'No se realizó ningún cargo por este pedido. Podés volver al carrito e intentarlo de nuevo.'
-                : 'No charge was made for this order. You can go back to your cart and try again.'}
+              {pick4(lang, 'No se realizó ningún cargo por este pedido. Podés volver al carrito e intentarlo de nuevo.', 'No charge was made for this order. You can go back to your cart and try again.', 'Aucun débit n\'a été effectué pour cette commande. Vous pouvez retourner au panier et réessayer.', 'Non è stato effettuato alcun addebito per questo ordine. Puoi tornare al carrello e riprovare.')}
             </p>
           </>
         )}
@@ -230,12 +227,10 @@ params, searchParams,
         {view === 'refund' && (
           <>
             <h1 className="font-display text-3xl sm:text-4xl font-light leading-[1.15] mb-5 break-words">
-              {es ? 'Recibimos tu pago, pero no pudimos completar el pedido' : 'We received your payment, but could not complete the order'}
+              {pick4(lang, 'Recibimos tu pago, pero no pudimos completar el pedido', 'We received your payment, but could not complete the order', 'Nous avons reçu votre paiement, mais nous n\'avons pas pu finaliser la commande', 'Abbiamo ricevuto il tuo pagamento, ma non abbiamo potuto completare l\'ordine')}
             </h1>
             <p className="font-body text-sm text-dior-gray-500 leading-relaxed mb-8">
-              {es
-                ? 'Uno de los productos se agotó mientras tanto. Vamos a contactarte para reembolsarte el importe completo.'
-                : 'One of the items sold out in the meantime. We will contact you to refund the full amount.'}
+              {pick4(lang, 'Uno de los productos se agotó mientras tanto. Vamos a contactarte para reembolsarte el importe completo.', 'One of the items sold out in the meantime. We will contact you to refund the full amount.', 'L\'un des articles est épuisé entre-temps. Nous vous contacterons pour vous rembourser l\'intégralité du montant.', 'Uno degli articoli è nel frattempo esaurito. Ti contatteremo per rimborsarti l\'importo completo.')}
             </p>
           </>
         )}
@@ -243,12 +238,10 @@ params, searchParams,
         {view === 'unknown' && (
           <>
             <h1 className="font-display text-3xl sm:text-4xl font-light leading-[1.15] mb-5 break-words">
-              {es ? 'Gracias por tu compra' : 'Thank you for your purchase'}
+              {pick4(lang, 'Gracias por tu compra', 'Thank you for your purchase', 'Merci pour votre achat', 'Grazie per il tuo acquisto')}
             </h1>
             <p className="font-body text-sm text-dior-gray-500 leading-relaxed mb-8">
-              {es
-                ? 'Podés ver el estado de tu pedido en Mis pedidos.'
-                : 'You can check the status of your order in My orders.'}
+              {pick4(lang, 'Podés ver el estado de tu pedido en Mis pedidos.', 'You can check the status of your order in My orders.', 'Vous pouvez consulter l\'état de votre commande dans Mes commandes.', 'Puoi controllare lo stato del tuo ordine in I miei ordini.')}
             </p>
           </>
         )}
@@ -256,23 +249,23 @@ params, searchParams,
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
           {view === 'refund' ? (
             <Link href={l('/account/orders')} className="btn-dior px-10 py-4 text-[11px]">
-              {es ? 'Mis pedidos' : 'My orders'}
+              {pick4(lang, 'Mis pedidos', 'My orders', 'Mes commandes', 'I miei ordini')}
             </Link>
           ) : view === 'failed' ? (
             <Link href={l('/cart')} className="btn-dior px-10 py-4 text-[11px]">
-              {es ? 'Volver al carrito' : 'Back to cart'}
+              {pick4(lang, 'Volver al carrito', 'Back to cart', 'Retour au panier', 'Torna al carrello')}
             </Link>
           ) : orderId && view !== 'unknown' ? (
             <Link href={l(`/account/orders/${orderId}`)} className="btn-dior px-10 py-4 text-[11px]">
-              {es ? 'Ver Pedido' : 'View Order'}
+              {pick4(lang, 'Ver Pedido', 'View Order', 'Voir la commande', 'Vedi l\'ordine')}
             </Link>
           ) : (
             <Link href={l('/account/orders')} className="btn-dior px-10 py-4 text-[11px]">
-              {es ? 'Mis pedidos' : 'My orders'}
+              {pick4(lang, 'Mis pedidos', 'My orders', 'Mes commandes', 'I miei ordini')}
             </Link>
           )}
           <Link href={l('/')} className="btn-dior-outline px-10 py-4 text-[11px]">
-            {es ? 'Volver al inicio' : 'Return Home'}
+            {pick4(lang, 'Volver al inicio', 'Return Home', 'Retour à l\'accueil', 'Torna alla home')}
           </Link>
         </div>
       </div>

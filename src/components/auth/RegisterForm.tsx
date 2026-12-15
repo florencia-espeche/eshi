@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import type { Dictionary } from '@/i18n/dictionaries'
 import { PasswordInput } from '@/components/auth/PasswordInput'
+import { pick4 } from '@/i18n/pick'
 
 export function RegisterForm({ lang, dict }: { lang: string; dict: Dictionary['auth'] }) {
   const [form, setForm]       = useState({ firstName:'', lastName:'', email:'', password:'' })
@@ -26,11 +27,13 @@ export function RegisterForm({ lang, dict }: { lang: string; dict: Dictionary['a
         }),
       })
       const data = await res.json()
-      if (!res.ok) { setError(data.error ?? (isEs ? 'Error al registrarse' : 'Registration failed')); return }
+      if (!res.ok) { setError(res.status === 409
+          ? pick4(lang, 'Ya existe una cuenta con este email.', 'An account with this email already exists.', 'Un compte existe déjà avec cet e-mail.', 'Esiste già un account con questa email.')
+          : pick4(lang, 'Error al registrarse', 'Registration failed', 'Échec de l\'inscription', 'Registrazione non riuscita')); return }
       // Show "check your email" screen instead of auto-login
       setSent(true)
     } catch {
-      setError(isEs ? 'Error de red. Intentalo de nuevo.' : 'Network error. Please try again.')
+      setError(pick4(lang, 'Error de red. Intentalo de nuevo.', 'Network error. Please try again.', 'Erreur réseau. Veuillez réessayer.', 'Errore di rete. Riprova.'))
     } finally {
       setLoading(false)
     }
@@ -45,24 +48,24 @@ export function RegisterForm({ lang, dict }: { lang: string; dict: Dictionary['a
         </svg>
       </div>
       <h2 className="font-display text-2xl font-light">
-        {isEs ? 'Revisa tu email' : 'Check your email'}
+        {pick4(lang, 'Revisa tu email', 'Check your email', 'Vérifiez votre e-mail', 'Controlla la tua email')}
       </h2>
       <p className="font-body text-sm text-dior-gray-500 leading-relaxed max-w-sm mx-auto">
-        {isEs
-          ? `Enviamos un link de verificacion a ${form.email}. Hace click en el link para activar tu cuenta.`
-          : `We sent a verification link to ${form.email}. Click the link to activate your account.`
+        {pick4(lang,
+          `Enviamos un link de verificacion a ${form.email}. Hace click en el link para activar tu cuenta.`,
+          `We sent a verification link to ${form.email}. Click the link to activate your account.`,
+          `Nous avons envoyé un lien de vérification à ${form.email}. Cliquez sur le lien pour activer votre compte.`,
+          `Abbiamo inviato un link di verifica a ${form.email}. Clicca sul link per attivare il tuo account.`)
         }
       </p>
       <p className="font-body text-[11px] text-dior-gray-400">
-        {isEs
-          ? 'El link expira en 24 horas. Si no lo ves, revisa tu carpeta de spam.'
-          : "The link expires in 24 hours. If you don't see it, check your spam folder."
+        {pick4(lang, 'El link expira en 24 horas. Si no lo ves, revisa tu carpeta de spam.', "The link expires in 24 hours. If you don't see it, check your spam folder.", 'Le lien expire dans 24 heures. Si vous ne le voyez pas, vérifiez votre dossier spam.', 'Il link scade tra 24 ore. Se non lo vedi, controlla la cartella spam.')
         }
       </p>
       <button
         onClick={() => router.push(`/${lang}/auth/login`)}
         className="btn-dior px-10 py-3 text-[11px] mt-4">
-        {isEs ? 'Ir a Iniciar Sesion' : 'Go to Sign In'}
+        {pick4(lang, 'Ir a Iniciar Sesion', 'Go to Sign In', 'Aller à la connexion', 'Vai all\'accesso')}
       </button>
     </div>
   )

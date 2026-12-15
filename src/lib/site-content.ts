@@ -3,6 +3,7 @@ import { safeQuery } from '@/lib/db'
 import { getDictionary, type Dictionary } from '@/i18n/dictionaries'
 import type { Locale } from '@/i18n/config'
 import { getSiteName } from '@/lib/site-name'
+import { trField } from '@/i18n/fields'
 
 // Recursively replace {{SITENAME}} in all string values of an object
 function resolveSiteName(obj: any, siteName: string): any {
@@ -42,7 +43,7 @@ async function buildDbDictionary(lang: Locale): Promise<Dictionary> {
     getSiteName(),
   ])
 
-  const rows = await safeQuery(() => prisma.siteContent.findMany(), [] as { key: string; valueEn: string; valueEs: string }[])
+  const rows = await safeQuery(() => prisma.siteContent.findMany(), [] as { key: string; valueEn: string; valueEs: string; valueFr?: string; valueIt?: string }[])
 
   let merged: any = JSON.parse(JSON.stringify(base))
 
@@ -55,7 +56,7 @@ async function buildDbDictionary(lang: Locale): Promise<Dictionary> {
         node = node[parts[i]]
       }
       const leaf  = parts[parts.length - 1]
-      const value = lang === 'es' ? row.valueEs : row.valueEn
+      const value = trField<string>(row, 'value', lang, 'valueEn')
       if (value) node[leaf] = value
     }
   }

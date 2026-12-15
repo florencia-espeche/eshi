@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { StarRating, StarPicker } from '@/components/product/StarRating'
+import { pick4 } from '@/i18n/pick'
 
 interface Product {
   id: string; name: string; slug: string; image: string | null
@@ -29,8 +30,8 @@ export function AccountReviews({ products, lang }: { products: Product[]; lang: 
 
   const submit = async (productId: string) => {
     const form = getForm(productId)
-    if (!form.rating) { setErrors(e => ({ ...e, [productId]: isEs ? 'Selecciona una puntuación' : 'Please select a rating' })); return }
-    if (!form.body.trim()) { setErrors(e => ({ ...e, [productId]: isEs ? 'Escribe tu reseña' : 'Please write your review' })); return }
+    if (!form.rating) { setErrors(e => ({ ...e, [productId]: pick4(lang, 'Selecciona una puntuación', 'Please select a rating', 'Veuillez sélectionner une note', 'Seleziona una valutazione') })); return }
+    if (!form.body.trim()) { setErrors(e => ({ ...e, [productId]: pick4(lang, 'Escribe tu reseña', 'Please write your review', 'Veuillez écrire votre avis', 'Scrivi la tua recensione') })); return }
 
     setSending(productId); setErrors(e => ({ ...e, [productId]: '' }))
     try {
@@ -39,10 +40,13 @@ export function AccountReviews({ products, lang }: { products: Product[]; lang: 
         body: JSON.stringify({ productId, ...form }),
       })
       const data = await res.json()
-      if (!res.ok) { setErrors(e => ({ ...e, [productId]: data.error })); return }
+      if (!res.ok) { setErrors(e => ({ ...e, [productId]: res.status === 401 ? pick4(lang, 'Iniciá sesión para escribir una reseña.', 'Please sign in to write a review.', 'Connectez-vous pour écrire un avis.', 'Accedi per scrivere una recensione.')
+        : res.status === 403 ? pick4(lang, 'Solo los compradores verificados pueden reseñar este producto.', 'Only verified buyers can review this product.', 'Seuls les acheteurs vérifiés peuvent évaluer ce produit.', 'Solo gli acquirenti verificati possono recensire questo prodotto.')
+        : res.status === 409 ? pick4(lang, 'Ya reseñaste este producto.', 'You have already reviewed this product.', 'Vous avez déjà évalué ce produit.', 'Hai già recensito questo prodotto.')
+        : pick4(lang, 'No se pudo enviar la reseña.', 'Could not submit your review.', 'Impossible d\'envoyer votre avis.', 'Impossibile inviare la recensione.') })); return }
       setSent(prev => new Set([...prev, productId]))
       setActiveId(null)
-    } catch { setErrors(e => ({ ...e, [productId]: isEs ? 'Error de red' : 'Network error' })) }
+    } catch { setErrors(e => ({ ...e, [productId]: pick4(lang, 'Error de red', 'Network error', 'Erreur réseau', 'Errore di rete') })) }
     finally { setSending(null) }
   }
 
@@ -56,7 +60,7 @@ export function AccountReviews({ products, lang }: { products: Product[]; lang: 
       {pendingProducts.length > 0 && (
         <section>
           <h2 className="font-display text-xl font-light mb-6 pb-3 border-b border-dior-gray-200">
-            {isEs ? 'Productos para reseñar' : 'Products to Review'}
+            {pick4(lang, 'Productos para reseñar', 'Products to Review', 'Produits à évaluer', 'Prodotti da recensire')}
             <span className="font-body text-[13px] text-dior-gray-400 ml-3">({pendingProducts.length})</span>
           </h2>
           <div className="space-y-4">
@@ -76,7 +80,7 @@ export function AccountReviews({ products, lang }: { products: Product[]; lang: 
                     </Link>
                     <p className="font-body text-[11px] text-green-700 flex items-center gap-1 mb-3">
                       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6 9 17l-5-5"/></svg>
-                      {isEs ? 'Compra verificada' : 'Verified purchase'}
+                      {pick4(lang, 'Compra verificada', 'Verified purchase', 'Achat vérifié', 'Acquisto verificato')}
                     </p>
                     <button
                       onClick={() => setActiveId(activeId === p.id ? null : p.id)}
@@ -86,8 +90,8 @@ export function AccountReviews({ products, lang }: { products: Product[]; lang: 
                           : 'border-dior-gray-300 hover:border-dior-black'
                       }`}>
                       {activeId === p.id
-                        ? (isEs ? 'Cancelar' : 'Cancel')
-                        : (isEs ? 'Escribir Reseña' : 'Write Review')}
+                        ? (pick4(lang, 'Cancelar', 'Cancel', 'Annuler', 'Annulla'))
+                        : (pick4(lang, 'Escribir Reseña', 'Write Review', 'Écrire un avis', 'Scrivi una recensione'))}
                     </button>
                   </div>
                 </div>
@@ -100,36 +104,36 @@ export function AccountReviews({ products, lang }: { products: Product[]; lang: 
 
                       <div>
                         <label className="label-dior text-[9px] text-dior-gray-400 tracking-[0.15em] block mb-2">
-                          {isEs ? 'PUNTUACIÓN *' : 'RATING *'}
+                          {pick4(lang, 'PUNTUACIÓN *', 'RATING *', 'NOTE *', 'VALUTAZIONE *')}
                         </label>
                         <StarPicker value={getForm(p.id).rating} onChange={v => setForm(p.id, 'rating', v)}/>
                       </div>
 
                       <div>
                         <label className="label-dior text-[9px] text-dior-gray-400 tracking-[0.15em] block mb-2">
-                          {isEs ? 'TÍTULO' : 'TITLE'}
+                          {pick4(lang, 'TÍTULO', 'TITLE', 'TITRE', 'TITOLO')}
                         </label>
                         <input value={getForm(p.id).title} onChange={e => setForm(p.id, 'title', e.target.value)}
-                          placeholder={isEs ? 'Resume tu experiencia' : 'Summarize your experience'}
+                          placeholder={pick4(lang, 'Resume tu experiencia', 'Summarize your experience', 'Résumez votre expérience', 'Riassumi la tua esperienza')}
                           className={inp}/>
                       </div>
 
                       <div>
                         <label className="label-dior text-[9px] text-dior-gray-400 tracking-[0.15em] block mb-2">
-                          {isEs ? 'RESEÑA *' : 'REVIEW *'}
+                          {pick4(lang, 'RESEÑA *', 'REVIEW *', 'AVIS *', 'RECENSIONE *')}
                         </label>
                         <textarea rows={4} value={getForm(p.id).body} onChange={e => setForm(p.id, 'body', e.target.value)}
-                          placeholder={isEs ? 'Comparte tu experiencia con este producto...' : 'Share your experience with this product...'}
+                          placeholder={pick4(lang, 'Comparte tu experiencia con este producto...', 'Share your experience with this product...', 'Partagez votre expérience avec ce produit...', 'Condividi la tua esperienza con questo prodotto...')}
                           className={inp + ' resize-none'}/>
                       </div>
 
                       <div className="flex items-center gap-4">
                         <button onClick={() => submit(p.id)} disabled={sending === p.id}
                           className="btn-dior px-8 py-2.5 text-[11px] disabled:opacity-50">
-                          {sending === p.id ? '...' : (isEs ? 'Enviar Reseña' : 'Submit Review')}
+                          {sending === p.id ? '...' : (pick4(lang, 'Enviar Reseña', 'Submit Review', 'Envoyer l\'avis', 'Invia la recensione'))}
                         </button>
                         <p className="font-body text-[11px] text-dior-gray-400">
-                          {isEs ? 'Visible tras aprobación.' : 'Visible after approval.'}
+                          {pick4(lang, 'Visible tras aprobación.', 'Visible after approval.', 'Visible après validation.', 'Visibile dopo l\'approvazione.')}
                         </p>
                       </div>
                     </div>
@@ -149,7 +153,7 @@ export function AccountReviews({ products, lang }: { products: Product[]; lang: 
           <div key={`sent-${id}`} className="border border-green-200 bg-green-50 p-4 flex items-center gap-3">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M20 6 9 17l-5-5"/></svg>
             <p className="font-body text-sm text-green-700">
-              {isEs ? `Reseña de "${p.name}" enviada — pendiente de aprobación.` : `Review for "${p.name}" submitted — pending approval.`}
+              {pick4(lang, `Reseña de "${p.name}" enviada — pendiente de aprobación.`, `Review for "${p.name}" submitted — pending approval.`, `Avis sur « ${p.name} » envoyé — en attente de validation.`, `Recensione di "${p.name}" inviata — in attesa di approvazione.`)}
             </p>
           </div>
         )
@@ -159,7 +163,7 @@ export function AccountReviews({ products, lang }: { products: Product[]; lang: 
       {reviewedProducts.filter(p => !sent.has(p.id)).length > 0 && (
         <section>
           <h2 className="font-display text-xl font-light mb-6 pb-3 border-b border-dior-gray-200">
-            {isEs ? 'Reseñas publicadas' : 'Published Reviews'}
+            {pick4(lang, 'Reseñas publicadas', 'Published Reviews', 'Avis publiés', 'Recensioni pubblicate')}
           </h2>
           <div className="space-y-4">
             {reviewedProducts.filter(p => !sent.has(p.id)).map(p => (
@@ -182,8 +186,8 @@ export function AccountReviews({ products, lang }: { products: Product[]; lang: 
                         <p className="font-body text-[12px] text-dior-gray-600 leading-relaxed line-clamp-3">{p.review.body}</p>
                         <span className={`label-dior text-[8px] px-2 py-0.5 inline-block mt-1 ${p.review.approved ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>
                           {p.review.approved
-                            ? (isEs ? 'Publicada' : 'Published')
-                            : (isEs ? 'Pendiente de aprobación' : 'Pending approval')}
+                            ? (pick4(lang, 'Publicada', 'Published', 'Publié', 'Pubblicata'))
+                            : (pick4(lang, 'Pendiente de aprobación', 'Pending approval', 'En attente de validation', 'In attesa di approvazione'))}
                         </span>
                       </div>
                     )}
@@ -199,7 +203,7 @@ export function AccountReviews({ products, lang }: { products: Product[]; lang: 
       {pendingProducts.length === 0 && reviewedProducts.filter(p => !sent.has(p.id)).length === 0 && sent.size === 0 && (
         <div className="text-center py-12">
           <p className="font-body text-sm text-dior-gray-400">
-            {isEs ? 'Ya reseñaste todos tus productos.' : 'You have reviewed all your products.'}
+            {pick4(lang, 'Ya reseñaste todos tus productos.', 'You have reviewed all your products.', 'Vous avez déjà évalué tous vos produits.', 'Hai già recensito tutti i tuoi prodotti.')}
           </p>
         </div>
       )}

@@ -19,6 +19,8 @@ export async function POST(req: NextRequest, { params }: P) {
       columnId: _p.id,
       labelEn: body.labelEn,
       labelEs: body.labelEs ?? null,
+      labelFr: body.labelFr || null,
+      labelIt: body.labelIt || null,
       href: body.href,
       sortOrder: body.sortOrder ?? count,
     },

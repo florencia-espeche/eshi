@@ -7,7 +7,7 @@ import { getSiteName } from '@/lib/site-name'
 import { getSiteSettings } from '@/lib/footer-data'
 import { resolveBrandOpt } from '@/lib/resolve-brand'
 import { mobileVideoUrl } from '@/lib/mobile-video-url'
-import type { Locale } from '@/i18n/config'
+import { parseLocale, type Locale } from '@/i18n/config'
 
 // GET /api/mobile/home?lang=es
 // Espejo de la data que arma la home del sitio (src/app/[lang]/page.tsx),
@@ -15,7 +15,7 @@ import type { Locale } from '@/i18n/config'
 // sitio — solo las mismas fuentes de datos (lib/home-sections, lib/prisma).
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
-  const lang = (searchParams.get('lang') === 'en' ? 'en' : 'es') as Locale
+  const lang = parseLocale(searchParams.get('lang'))
 
   const [arsRate, siteName, siteSettings, sections, featured] = await Promise.all([
     lang === 'es' ? usdToArs(1).catch(() => 1000) : Promise.resolve(1),

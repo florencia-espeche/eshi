@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { safeQuery } from '@/lib/db'
 import type { Locale } from '@/i18n/config'
+import { trField } from '@/i18n/fields'
 
 // Full category type with media + translation fields
 export type CategoryWithChildren = {
@@ -26,11 +27,11 @@ export type CategoryWithChildren = {
 // Replace name/description with Spanish versions when lang === 'es' and ES field is present.
 // Recurses into children so the whole subtree is localized.
 export function localizedCat(cat: CategoryWithChildren, lang?: Locale): CategoryWithChildren {
-  if (lang !== 'es') return cat
+  if (!lang || lang === 'en') return cat
   return {
     ...cat,
-    name:        cat.nameEs        ?? cat.name,
-    description: cat.descriptionEs ?? cat.description,
+    name:        trField<string>(cat, 'name', lang),
+    description: trField<string | null>(cat, 'description', lang),
     children:    cat.children.map(c => localizedCat(c, lang)),
   }
 }
@@ -59,16 +60,16 @@ export async function getCategoryBySlug(slug: string, lang?: Locale) {
     },
   }), null)
   if (!cat) return cat
-  if (lang !== 'es') return cat
+  if (!lang || lang === 'en') return cat
 
   return {
     ...cat,
-    name:        (cat as any).nameEs        ?? cat.name,
-    description: (cat as any).descriptionEs ?? cat.description,
+    name:        trField<string>(cat, 'name', lang),
+    description: trField<string | null>(cat, 'description', lang),
     children: cat.children.map((c: any) => ({
       ...c,
-      name:        c.nameEs        ?? c.name,
-      description: c.descriptionEs ?? c.description,
+      name:        trField<string>(c, 'name', lang),
+      description: trField<string | null>(c, 'description', lang),
     })),
   }
 }
@@ -84,10 +85,10 @@ export async function getCategoryBreadcrumb(slug: string, lang?: Locale) {
     while (parentId) {
       const parent: any = await safeQuery(() => prisma.category.findUnique({
         where: { id: parentId! },
-        select: { id: true, name: true, nameEs: true, slug: true, parentId: true },
+        select: { id: true, name: true, nameEs: true, nameFr: true, nameIt: true, slug: true, parentId: true },
       }), null)
       if (!parent) break
-      const name = lang === 'es' ? (parent.nameEs ?? parent.name) : parent.name
+      const name = trField<string>(parent, 'name', lang)
       crumbs.unshift({ name, slug: parent.slug })
       parentId = parent.parentId
     }
@@ -109,11 +110,10 @@ export function getMenuCards(cat: any, lang?: Locale) {
     const type    = cat[`menuCard${i}Type`]
     const src     = cat[`menuCard${i}Src`]
     const label   = cat[`menuCard${i}Label`]
-    const labelEs = cat[`menuCard${i}LabelEs`]
     const href    = cat[`menuCard${i}Href`]
     const poster  = cat[`menuCard${i}Poster`]
     if (src && label) {
-      const finalLabel = (lang === 'es' && labelEs) ? labelEs : label
+      const finalLabel = trField<string>(cat, `menuCard${i}Label`, lang)
       cards.push({ type: type ?? 'image', src, poster, label: finalLabel, href: href ?? '#' })
     }
   }

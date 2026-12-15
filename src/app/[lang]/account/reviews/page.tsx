@@ -6,6 +6,8 @@ import { getSiteName } from '@/lib/site-name'
 import { AccountReviews } from '@/components/account/AccountReviews'
 import Image from 'next/image'
 import Link from 'next/link'
+import { pick4 } from '@/i18n/pick'
+import { trField } from '@/i18n/fields'
 
 export default async function AccountReviewsPage({ params }: { params: Promise<{ lang: string }> }) {
   const session = await auth()
@@ -50,7 +52,7 @@ export default async function AccountReviewsPage({ params }: { params: Promise<{
 
   const productsForReview = purchasedProducts.map(p => ({
     id:       p.id,
-    name:     isEs && p.nameEs ? p.nameEs : p.name,
+    name:     trField<string>(p, 'name', lang) || p.name,
     slug:     p.slug,
     image:    p.images[0]?.url ?? null,
     reviewed: reviewedProductIds.has(p.id),
@@ -74,7 +76,7 @@ export default async function AccountReviewsPage({ params }: { params: Promise<{
               {siteName.toUpperCase()}
             </p>
             <h1 className="font-display text-3xl font-light">
-              {isEs ? 'Mis Reseñas' : 'My Reviews'}
+              {pick4(lang, 'Mis Reseñas', 'My Reviews', 'Mes avis', 'Le mie recensioni')}
             </h1>
           </div>
         </div>
@@ -82,15 +84,13 @@ export default async function AccountReviewsPage({ params }: { params: Promise<{
         {purchasedProducts.length === 0 ? (
           <div className="text-center py-20">
             <p className="font-display text-2xl font-light text-dior-gray-300 mb-4">
-              {isEs ? 'Sin compras todavía' : 'No purchases yet'}
+              {pick4(lang, 'Sin compras todavía', 'No purchases yet', 'Aucun achat pour le moment', 'Ancora nessun acquisto')}
             </p>
             <p className="font-body text-sm text-dior-gray-400 mb-8">
-              {isEs
-                ? 'Las reseñas solo pueden ser escritas por compradores verificados.'
-                : 'Reviews can only be written by verified purchasers.'}
+              {pick4(lang, 'Las reseñas solo pueden ser escritas por compradores verificados.', 'Reviews can only be written by verified purchasers.', 'Seuls les acheteurs vérifiés peuvent écrire des avis.', 'Solo gli acquirenti verificati possono scrivere recensioni.')}
             </p>
             <Link href={`/${lang}/collections`} className="btn-dior px-8 py-3 text-[11px]">
-              {isEs ? 'Explorar Colecciones' : 'Explore Collections'}
+              {pick4(lang, 'Explorar Colecciones', 'Explore Collections', 'Explorer les collections', 'Esplora le collezioni')}
             </Link>
           </div>
         ) : (

@@ -22,8 +22,12 @@ export default async function EditPageAdmin({ params }: { params: Promise<{ id: 
     slug: page.slug,
     title: page.title,
     titleEs: page.titleEs ?? '',
+    titleFr: (page as any).titleFr ?? '',
+    titleIt: (page as any).titleIt ?? '',
     content: page.content,
     contentEs: page.contentEs ?? '',
+    contentFr: (page as any).contentFr ?? '',
+    contentIt: (page as any).contentIt ?? '',
   }
 
   return (

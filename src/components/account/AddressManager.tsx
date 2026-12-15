@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { CountrySelect } from '@/components/ui/CountrySelect'
 import { countryName } from '@/lib/countries'
+import { pick4 } from '@/i18n/pick'
 
 interface Address {
   id: string
@@ -21,7 +22,7 @@ interface Address {
 const EMPTY = { firstName: '', lastName: '', line1: '', line2: '', city: '', state: '', postalCode: '', country: 'GB', isDefault: false }
 
 // País por defecto de una dirección nueva: Argentina en español, Estados Unidos en inglés (se puede cambiar)
-const emptyFor = (lang: string) => ({ ...EMPTY, country: lang === 'es' ? 'AR' : 'US' })
+const emptyFor = (lang: string) => ({ ...EMPTY, country: pick4(lang, 'AR', 'US', 'FR', 'IT') })
 
 export function AddressManager({ addresses, lang = 'en' }: { addresses: Address[]; lang?: string }) {
   const isEs = lang === 'es'
@@ -68,8 +69,8 @@ export function AddressManager({ addresses, lang = 'en' }: { addresses: Address[
     <div className="space-y-4">
       {addresses.length === 0 && !adding && (
         <div className="bg-white p-10 text-center">
-          <p className="font-display text-xl font-light text-dior-gray-400 mb-3">{isEs ? 'Sin direcciones guardadas' : 'No saved addresses'}</p>
-          <p className="font-body text-sm text-dior-gray-400 mb-8">{isEs ? 'Agregá una dirección para un checkout más rápido.' : 'Add a delivery address for faster checkout.'}</p>
+          <p className="font-display text-xl font-light text-dior-gray-400 mb-3">{pick4(lang, 'Sin direcciones guardadas', 'No saved addresses', 'Aucune adresse enregistrée', 'Nessun indirizzo salvato')}</p>
+          <p className="font-body text-sm text-dior-gray-400 mb-8">{pick4(lang, 'Agregá una dirección para un checkout más rápido.', 'Add a delivery address for faster checkout.', 'Ajoutez une adresse pour un paiement plus rapide.', 'Aggiungi un indirizzo per un checkout più veloce.')}</p>
         </div>
       )}
 
@@ -78,7 +79,7 @@ export function AddressManager({ addresses, lang = 'en' }: { addresses: Address[
           <div>
             {addr.isDefault && (
               <span className="label-dior text-[8px] bg-dior-black text-white px-2 py-0.5 mb-3 inline-block tracking-[0.2em]">
-                {isEs ? "Predeterminada" : "Default"}
+                {pick4(lang, "Predeterminada", "Default", 'Par défaut', 'Predefinito')}
               </span>
             )}
             <p className="font-body text-sm text-dior-black font-medium mb-1">
@@ -87,19 +88,19 @@ export function AddressManager({ addresses, lang = 'en' }: { addresses: Address[
             <address className="not-italic font-body text-sm text-dior-gray-500 leading-relaxed">
               {addr.line1}{addr.line2 ? `, ${addr.line2}` : ''}<br />
               {addr.city}, {addr.postalCode}<br />
-              {countryName(addr.country, isEs ? 'es' : 'en')}
+              {countryName(addr.country, lang)}
             </address>
           </div>
           <div className="flex flex-col gap-2 shrink-0 items-end">
             {!addr.isDefault && (
               <button onClick={() => handleDefault(addr.id)}
                 className="label-dior text-[9px] text-dior-gray-500 hover:text-dior-black underline transition-colors">
-                {isEs ? 'Predeterminar' : 'Set as default'}
+                {pick4(lang, 'Predeterminar', 'Set as default', 'Définir par défaut', 'Imposta come predefinito')}
               </button>
             )}
             <button onClick={() => handleDelete(addr.id)}
               className="label-dior text-[9px] text-dior-gray-400 hover:text-red-600 underline transition-colors">
-              {isEs ? 'Eliminar' : 'Remove'}
+              {pick4(lang, 'Eliminar', 'Remove', 'Supprimer', 'Rimuovi')}
             </button>
           </div>
         </div>
@@ -107,13 +108,13 @@ export function AddressManager({ addresses, lang = 'en' }: { addresses: Address[
 
       {adding ? (
         <div className="bg-white p-8">
-          <p className="section-label mb-6">{isEs ? "Nueva Dirección" : "New Address"}</p>
+          <p className="section-label mb-6">{pick4(lang, "Nueva Dirección", "New Address", 'Nouvelle adresse', 'Nuovo indirizzo')}</p>
           <form onSubmit={handleSave} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               {['firstName', 'lastName'].map(k => (
                 <div key={k}>
                   <label className="label-dior text-[9px] text-dior-gray-500 mb-2 block tracking-[0.2em]">
-                    {k === 'firstName' ? isEs ? 'Nombre' : 'First Name' : isEs ? 'Apellido' : 'Last Name'}
+                    {k === 'firstName' ? pick4(lang, 'Nombre', 'First Name', 'Prénom', 'Nome') : pick4(lang, 'Apellido', 'Last Name', 'Nom', 'Cognome')}
                   </label>
                   <input required value={form[k as keyof typeof form] as string} onChange={set(k)}
                     className="w-full border border-dior-gray-200 px-4 py-3 font-body text-sm outline-none focus:border-dior-black transition-colors" />
@@ -121,8 +122,8 @@ export function AddressManager({ addresses, lang = 'en' }: { addresses: Address[
               ))}
             </div>
             {[
-              { k: 'line1', label: isEs ? 'Dirección' : 'Address Line 1' },
-              { k: 'line2', label: isEs ? 'Depto/Piso (opcional)' : 'Address Line 2 (optional)' },
+              { k: 'line1', label: pick4(lang, 'Dirección', 'Address Line 1', 'Adresse', 'Indirizzo') },
+              { k: 'line2', label: pick4(lang, 'Depto/Piso (opcional)', 'Address Line 2 (optional)', 'Appartement/Étage (facultatif)', 'Interno/Piano (facoltativo)') },
             ].map(({ k, label }) => (
               <div key={k}>
                 <label className="label-dior text-[9px] text-dior-gray-500 mb-2 block tracking-[0.2em]">{label}</label>
@@ -132,7 +133,7 @@ export function AddressManager({ addresses, lang = 'en' }: { addresses: Address[
               </div>
             ))}
             <div className="grid grid-cols-2 gap-4">
-              {[{ k: 'city', label: isEs ? 'Ciudad' : 'City' }, { k: 'postalCode', label: isEs ? 'Código Postal' : 'Postal Code' }].map(({ k, label }) => (
+              {[{ k: 'city', label: pick4(lang, 'Ciudad', 'City', 'Ville', 'Città') }, { k: 'postalCode', label: pick4(lang, 'Código Postal', 'Postal Code', 'Code postal', 'CAP') }].map(({ k, label }) => (
                 <div key={k}>
                   <label className="label-dior text-[9px] text-dior-gray-500 mb-2 block tracking-[0.2em]">{label}</label>
                   <input required value={form[k as keyof typeof form] as string} onChange={set(k)}
@@ -141,24 +142,24 @@ export function AddressManager({ addresses, lang = 'en' }: { addresses: Address[
               ))}
             </div>
             <div>
-              <label className="label-dior text-[9px] text-dior-gray-500 mb-2 block tracking-[0.2em]">{isEs ? 'País' : 'Country'}</label>
-              <CountrySelect value={form.country} onChange={set('country')} lang={isEs ? 'es' : 'en'}
+              <label className="label-dior text-[9px] text-dior-gray-500 mb-2 block tracking-[0.2em]">{pick4(lang, 'País', 'Country', 'Pays', 'Paese')}</label>
+              <CountrySelect value={form.country} onChange={set('country')} lang={lang}
                 className="w-full border border-dior-gray-200 px-4 py-3 font-body text-sm outline-none focus:border-dior-black transition-colors bg-white" />
             </div>
             <div className="flex gap-3 pt-2">
               <button type="submit" disabled={loading} className="btn-dior px-10 py-3.5 text-[11px] disabled:opacity-60">
-                {loading ? isEs ? 'Guardando...' : 'Saving...' : isEs ? 'Guardar Dirección' : 'Save Address'}
+                {loading ? pick4(lang, 'Guardando...', 'Saving...', 'Enregistrement...', 'Salvataggio...') : pick4(lang, 'Guardar Dirección', 'Save Address', 'Enregistrer l\'adresse', 'Salva indirizzo')}
               </button>
               <button type="button" onClick={() => { setAdding(false); setForm(emptyFor(lang)) }}
                 className="btn-dior-outline px-10 py-3.5 text-[11px]">
-                {isEs ? "Cancelar" : "Cancel"}
+                {pick4(lang, "Cancelar", "Cancel", 'Annuler', 'Annulla')}
               </button>
             </div>
           </form>
         </div>
       ) : (
         <button onClick={() => setAdding(true)} className="btn-dior-outline w-full py-4 text-[11px]">
-          {isEs ? "+ Agregar Dirección" : "+ Add New Address"}
+          {pick4(lang, "+ Agregar Dirección", "+ Add New Address", '+ Ajouter une adresse', '+ Aggiungi un indirizzo')}
         </button>
       )}
     </div>

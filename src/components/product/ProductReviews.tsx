@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import Link from 'next/link'
 import { StarRating, StarPicker } from './StarRating'
+import { pick4 } from '@/i18n/pick'
 
 interface Review {
   id: string; rating: number; title: string | null; body: string
@@ -42,8 +43,8 @@ export function ProductReviews({ productId, lang }: { productId: string; lang: s
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!rating) { setError(isEs ? 'Selecciona una puntuacion' : 'Please select a rating'); return }
-    if (!body.trim()) { setError(isEs ? 'Escribe tu resena' : 'Please write your review'); return }
+    if (!rating) { setError(pick4(lang, 'Selecciona una puntuacion', 'Please select a rating', 'Veuillez sélectionner une note', 'Seleziona una valutazione')); return }
+    if (!body.trim()) { setError(pick4(lang, 'Escribe tu resena', 'Please write your review', 'Veuillez écrire votre avis', 'Scrivi la tua recensione')); return }
     setSending(true); setError('')
     try {
       const res  = await fetch('/api/reviews', {
@@ -51,9 +52,12 @@ export function ProductReviews({ productId, lang }: { productId: string; lang: s
         body: JSON.stringify({ productId, rating, title, body }),
       })
       const data = await res.json()
-      if (!res.ok) { setError(data.error); return }
+      if (!res.ok) { setError(res.status === 401 ? pick4(lang, 'Iniciá sesión para escribir una reseña.', 'Please sign in to write a review.', 'Connectez-vous pour écrire un avis.', 'Accedi per scrivere una recensione.')
+        : res.status === 403 ? pick4(lang, 'Solo los compradores verificados pueden reseñar este producto.', 'Only verified buyers can review this product.', 'Seuls les acheteurs vérifiés peuvent évaluer ce produit.', 'Solo gli acquirenti verificati possono recensire questo prodotto.')
+        : res.status === 409 ? pick4(lang, 'Ya reseñaste este producto.', 'You have already reviewed this product.', 'Vous avez déjà évalué ce produit.', 'Hai già recensito questo prodotto.')
+        : pick4(lang, 'No se pudo enviar la reseña.', 'Could not submit your review.', 'Impossible d\'envoyer votre avis.', 'Impossibile inviare la recensione.')); return }
       setSent(true); setShowForm(false)
-    } catch { setError(isEs ? 'Error de red' : 'Network error') }
+    } catch { setError(pick4(lang, 'Error de red', 'Network error', 'Erreur réseau', 'Errore di rete')) }
     finally { setSending(false) }
   }
 
@@ -66,22 +70,22 @@ export function ProductReviews({ productId, lang }: { productId: string; lang: s
       <div className="flex items-start justify-between mb-12 flex-wrap gap-4">
         <div>
           <p className="label-dior text-[9px] text-dior-gray-400 tracking-[0.3em] mb-2">
-            {isEs ? 'OPINIONES DE CLIENTES' : 'CLIENT REVIEWS'}
+            {pick4(lang, 'OPINIONES DE CLIENTES', 'CLIENT REVIEWS', 'AVIS DES CLIENTS', 'RECENSIONI DEI CLIENTI')}
           </p>
           <h2 className="font-display text-3xl font-light">
-            {isEs ? 'Reseñas' : 'Reviews'}
+            {pick4(lang, 'Reseñas', 'Reviews', 'Avis', 'Recensioni')}
           </h2>
         </div>
         {session && (
           <Link href={`/${lang}/account/reviews`}
             className="btn-dior px-8 py-3 text-[11px] shrink-0">
-            {isEs ? 'Escribir Reseña' : 'Write a Review'}
+            {pick4(lang, 'Escribir Reseña', 'Write a Review', 'Écrire un avis', 'Scrivi una recensione')}
           </Link>
         )}
         {!session && (
           <Link href={`/${lang}/auth/login`}
             className="border border-dior-gray-300 px-8 py-3 label-dior text-[11px] hover:border-dior-black transition-colors shrink-0">
-            {isEs ? 'Iniciar sesión para opinar' : 'Sign in to review'}
+            {pick4(lang, 'Iniciar sesión para opinar', 'Sign in to review', 'Connectez-vous pour donner votre avis', 'Accedi per recensire')}
           </Link>
         )}
       </div>
@@ -94,7 +98,7 @@ export function ProductReviews({ productId, lang }: { productId: string; lang: s
             <p className="font-display text-7xl font-light leading-none mb-2">{avg.toFixed(1)}</p>
             <StarRating rating={avg} size="lg" />
             <p className="font-body text-sm text-dior-gray-500 mt-2">
-              {total} {isEs ? 'reseñas' : 'reviews'}
+              {total} {pick4(lang, 'reseñas', 'reviews', 'avis', 'recensioni')}
             </p>
           </div>
           {/* Distribution */}
@@ -120,42 +124,42 @@ export function ProductReviews({ productId, lang }: { productId: string; lang: s
       {showForm && (
         <div className="border border-dior-gray-200 bg-white p-8 mb-12 max-w-2xl">
           <h3 className="font-display text-xl font-light mb-6">
-            {isEs ? 'Tu Opinión' : 'Your Review'}
+            {pick4(lang, 'Tu Opinión', 'Your Review', 'Votre avis', 'La tua recensione')}
           </h3>
           <form onSubmit={handleSubmit} className="space-y-5">
             {error && <p className="font-body text-sm text-red-500">{error}</p>}
             <div>
               <label className="label-dior text-[9px] text-dior-gray-400 tracking-[0.15em] block mb-2">
-                {isEs ? 'PUNTUACION *' : 'RATING *'}
+                {pick4(lang, 'PUNTUACION *', 'RATING *', 'NOTE *', 'VALUTAZIONE *')}
               </label>
               <StarPicker value={rating} onChange={setRating}/>
             </div>
             <div>
               <label className="label-dior text-[9px] text-dior-gray-400 tracking-[0.15em] block mb-2">
-                {isEs ? 'TITULO' : 'TITLE'}
+                {pick4(lang, 'TITULO', 'TITLE', 'TITRE', 'TITOLO')}
               </label>
               <input value={title} onChange={e => setTitle(e.target.value)}
-                placeholder={isEs ? 'Resume tu experiencia' : 'Summarize your experience'} className={inp}/>
+                placeholder={pick4(lang, 'Resume tu experiencia', 'Summarize your experience', 'Résumez votre expérience', 'Riassumi la tua esperienza')} className={inp}/>
             </div>
             <div>
               <label className="label-dior text-[9px] text-dior-gray-400 tracking-[0.15em] block mb-2">
-                {isEs ? 'COMENTARIO *' : 'COMMENT *'}
+                {pick4(lang, 'COMENTARIO *', 'COMMENT *', 'COMMENTAIRE *', 'COMMENTO *')}
               </label>
               <textarea rows={5} value={body} onChange={e => setBody(e.target.value)}
-                placeholder={isEs ? 'Comparte tu experiencia con este producto...' : 'Share your experience with this product...'}
+                placeholder={pick4(lang, 'Comparte tu experiencia con este producto...', 'Share your experience with this product...', 'Partagez votre expérience avec ce produit...', 'Condividi la tua esperienza con questo prodotto...')}
                 className={inp + ' resize-none'}/>
             </div>
             <div className="flex gap-4">
               <button type="submit" disabled={sending} className="btn-dior px-8 py-3 text-[11px] disabled:opacity-50">
-                {sending ? '...' : (isEs ? 'Enviar Reseña' : 'Submit Review')}
+                {sending ? '...' : (pick4(lang, 'Enviar Reseña', 'Submit Review', 'Envoyer l\'avis', 'Invia la recensione'))}
               </button>
               <button type="button" onClick={() => setShowForm(false)}
                 className="font-body text-sm text-dior-gray-400 hover:text-dior-black transition-colors">
-                {isEs ? 'Cancelar' : 'Cancel'}
+                {pick4(lang, 'Cancelar', 'Cancel', 'Annuler', 'Annulla')}
               </button>
             </div>
             <p className="font-body text-[11px] text-dior-gray-400">
-              {isEs ? 'Tu reseña será visible tras aprobación.' : 'Your review will appear after moderation.'}
+              {pick4(lang, 'Tu reseña será visible tras aprobación.', 'Your review will appear after moderation.', 'Votre avis sera visible après modération.', 'La tua recensione sarà visibile dopo la moderazione.')}
             </p>
           </form>
         </div>
@@ -165,7 +169,7 @@ export function ProductReviews({ productId, lang }: { productId: string; lang: s
       {sent && (
         <div className="border border-green-200 bg-green-50 px-6 py-4 mb-12 max-w-2xl">
           <p className="font-body text-sm text-green-700">
-            {isEs ? '¡Gracias! Tu reseña está pendiente de aprobación.' : 'Thank you! Your review is pending approval.'}
+            {pick4(lang, '¡Gracias! Tu reseña está pendiente de aprobación.', 'Thank you! Your review is pending approval.', 'Merci ! Votre avis est en attente de validation.', 'Grazie! La tua recensione è in attesa di approvazione.')}
           </p>
         </div>
       )}
@@ -178,10 +182,10 @@ export function ProductReviews({ productId, lang }: { productId: string; lang: s
       ) : total === 0 ? (
         <div className="text-center py-16">
           <p className="font-display text-2xl font-light text-dior-gray-300 mb-3">
-            {isEs ? 'Sin reseñas todavía' : 'No reviews yet'}
+            {pick4(lang, 'Sin reseñas todavía', 'No reviews yet', 'Aucun avis pour le moment', 'Ancora nessuna recensione')}
           </p>
           <p className="font-body text-sm text-dior-gray-400">
-            {isEs ? 'Sé el primero en compartir tu experiencia.' : 'Be the first to share your experience.'}
+            {pick4(lang, 'Sé el primero en compartir tu experiencia.', 'Be the first to share your experience.', 'Soyez le premier à partager votre expérience.', 'Sii il primo a condividere la tua esperienza.')}
           </p>
         </div>
       ) : (
@@ -197,14 +201,14 @@ export function ProductReviews({ productId, lang }: { productId: string; lang: s
                 </div>
                 <div className="text-right shrink-0">
                   <p className="font-body text-[12px] text-dior-gray-500">
-                    {r.user?.name ?? (isEs ? 'Cliente' : 'Client')}
+                    {r.user?.name ?? (pick4(lang, 'Cliente', 'Client', 'Client', 'Cliente'))}
                   </p>
                   <p className="font-body text-[11px] text-dior-gray-400">
-                    {new Date(r.createdAt).toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    {new Date(r.createdAt).toLocaleDateString(pick4(lang, 'es-AR', 'en-US', 'fr-FR', 'it-IT'), { year: 'numeric', month: 'long', day: 'numeric' })}
                   </p>
                   {r.verified && (
                     <span className="label-dior text-[8px] text-green-700 bg-green-50 px-2 py-0.5 mt-1 inline-block">
-                      {isEs ? 'Compra verificada' : 'Verified purchase'}
+                      {pick4(lang, 'Compra verificada', 'Verified purchase', 'Achat vérifié', 'Acquisto verificato')}
                     </span>
                   )}
                 </div>

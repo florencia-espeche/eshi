@@ -1,4 +1,5 @@
-import { catalogColorNameEs } from '@/lib/colors'
+import { catalogColorNameEs, catalogColorName } from '@/lib/colors'
+import { COLOR_NAMES_FR_IT } from '@/lib/color-names-fr-it'
 
 // Common color name translations EN → ES
 const COLOR_MAP: Record<string, string> = {
@@ -78,6 +79,7 @@ const COLOR_MAP: Record<string, string> = {
 
 export function translateColor(color: string | null | undefined, lang: string): string {
   if (!color) return ''
+  if (lang === 'fr' || lang === 'it') return translateColorFrIt(color, lang)
   if (lang !== 'es') return color
 
   const lower = color.toLowerCase().trim()
@@ -95,4 +97,19 @@ export function translateColor(color: string | null | undefined, lang: string): 
 
   // Return original if no translation found
   return color
+}
+
+// Francés / italiano: primero el catálogo de colores, luego reemplazo por palabras
+// (por ejemplo "Light Blue Metal" -> "Bleu clair Metal").
+function translateColorFrIt(color: string, lang: 'fr' | 'it'): string {
+  const exact = catalogColorName(color, lang)
+  if (exact) return exact
+  const idx = lang === 'fr' ? 0 : 1
+  const keys = Object.keys(COLOR_NAMES_FR_IT).sort((a, b) => b.length - a.length)
+  let out = color
+  for (const key of keys) {
+    const re = new RegExp(`\\b${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi')
+    if (re.test(out)) out = out.replace(re, COLOR_NAMES_FR_IT[key][idx])
+  }
+  return out
 }

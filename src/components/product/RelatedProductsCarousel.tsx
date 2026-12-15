@@ -4,6 +4,7 @@ import { useState, useRef, useCallback, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useFormatPrice } from '@/hooks/useFormatPrice'
+import { pick4 } from '@/i18n/pick'
 
 interface Product {
   id: string; name: string; slug: string; price: number
@@ -65,7 +66,7 @@ export function RelatedProductsCarousel({ products, lang, title, subtitle }: Pro
 
         {/* Left arrow */}
         {total > visible && (
-          <button onClick={prev} aria-label="Previous"
+          <button onClick={prev} aria-label={pick4(lang, 'Anterior', 'Previous', 'Précédent', 'Precedente')}
             className="absolute left-0 z-10 w-14 h-16 flex items-center justify-center group"
             style={{ top: arrowTop }}>
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
@@ -77,7 +78,7 @@ export function RelatedProductsCarousel({ products, lang, title, subtitle }: Pro
 
         {/* Right arrow */}
         {total > visible && (
-          <button onClick={next} aria-label="Next"
+          <button onClick={next} aria-label={pick4(lang, 'Siguiente', 'Next', 'Suivant', 'Successivo')}
             className="absolute right-0 z-10 w-14 h-16 flex items-center justify-center group"
             style={{ top: arrowTop }}>
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"

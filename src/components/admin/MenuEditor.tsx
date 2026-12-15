@@ -7,13 +7,13 @@ import { MediaInput } from './MediaInput'
 interface CatData {
   id: string; name: string; slug: string; parentId: string | null
   parent?: { name: string; slug: string } | null
-  menuCard1Type: string|null; menuCard1Src: string|null; menuCard1Poster: string|null; menuCard1Label: string|null; menuCard1LabelEs: string|null; menuCard1Href: string|null
-  menuCard2Type: string|null; menuCard2Src: string|null; menuCard2Poster: string|null; menuCard2Label: string|null; menuCard2LabelEs: string|null; menuCard2Href: string|null
-  menuCard3Type: string|null; menuCard3Src: string|null; menuCard3Poster: string|null; menuCard3Label: string|null; menuCard3LabelEs: string|null; menuCard3Href: string|null
-  menuCard4Type: string|null; menuCard4Src: string|null; menuCard4Poster: string|null; menuCard4Label: string|null; menuCard4LabelEs: string|null; menuCard4Href: string|null
+  menuCard1Type: string|null; menuCard1Src: string|null; menuCard1Poster: string|null; menuCard1Label: string|null; menuCard1LabelEs: string|null; menuCard1LabelFr?: string|null; menuCard1LabelIt?: string|null; menuCard1Href: string|null
+  menuCard2Type: string|null; menuCard2Src: string|null; menuCard2Poster: string|null; menuCard2Label: string|null; menuCard2LabelEs: string|null; menuCard2LabelFr?: string|null; menuCard2LabelIt?: string|null; menuCard2Href: string|null
+  menuCard3Type: string|null; menuCard3Src: string|null; menuCard3Poster: string|null; menuCard3Label: string|null; menuCard3LabelEs: string|null; menuCard3LabelFr?: string|null; menuCard3LabelIt?: string|null; menuCard3Href: string|null
+  menuCard4Type: string|null; menuCard4Src: string|null; menuCard4Poster: string|null; menuCard4Label: string|null; menuCard4LabelEs: string|null; menuCard4LabelFr?: string|null; menuCard4LabelIt?: string|null; menuCard4Href: string|null
 }
 
-interface CardData { type: string; src: string; poster: string; label: string; labelEs: string; href: string }
+interface CardData { type: string; src: string; poster: string; label: string; labelEs: string; labelFr: string; labelIt: string; href: string }
 
 const inp = "w-full border border-dior-gray-300 px-2.5 py-1.5 font-body text-[13px] outline-none focus:border-dior-black bg-white"
 
@@ -24,6 +24,8 @@ function getCards(cat: CatData): CardData[] {
     poster:  (cat as any)[`menuCard${i}Poster`]  ?? '',
     label:   (cat as any)[`menuCard${i}Label`]   ?? '',
     labelEs: (cat as any)[`menuCard${i}LabelEs`] ?? '',
+    labelFr: (cat as any)[`menuCard${i}LabelFr`] ?? '',
+    labelIt: (cat as any)[`menuCard${i}LabelIt`] ?? '',
     href:    (cat as any)[`menuCard${i}Href`]    ?? '',
   }))
 }
@@ -37,6 +39,8 @@ function cardsToPayload(id: string, cards: CardData[]) {
     p[`menuCard${n}Poster`]  = c.poster  || null
     p[`menuCard${n}Label`]   = c.label   || null
     p[`menuCard${n}LabelEs`] = c.labelEs || null
+    p[`menuCard${n}LabelFr`] = c.labelFr || null
+    p[`menuCard${n}LabelIt`] = c.labelIt || null
     p[`menuCard${n}Href`]    = c.href    || null
   })
   return p
@@ -96,6 +100,14 @@ function CardEditor({ index, card, onChange }: { index: number; card: CardData; 
             <div>
               <label className="label-dior text-[9px] text-dior-gray-400 block mb-1">Label (ES)</label>
               <input value={card.labelEs} onChange={e => s('labelEs', e.target.value)} className={inp}/>
+            </div>
+            <div>
+              <label className="label-dior text-[9px] text-dior-gray-400 block mb-1">Label (FR)</label>
+              <input value={card.labelFr} onChange={e => s('labelFr', e.target.value)} className={inp}/>
+            </div>
+            <div>
+              <label className="label-dior text-[9px] text-dior-gray-400 block mb-1">Label (IT)</label>
+              <input value={card.labelIt} onChange={e => s('labelIt', e.target.value)} className={inp}/>
             </div>
           </div>
         </>

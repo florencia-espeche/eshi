@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { isValidLocale, defaultLocale } from '@/i18n/config'
 import { getSiteName } from '@/lib/site-name'
+import { pick4 } from '@/i18n/pick'
 
 export default async function VerifyEmailPage({
 params, searchParams,
@@ -22,15 +23,11 @@ params, searchParams,
       icon:    '✓',
       color:   'text-green-700',
       bg:      'bg-green-50',
-      title:   es ? 'Email verificado' : 'Email verified',
+      title:   pick4(lang, 'Email verificado', 'Email verified', 'E-mail vérifié', 'Email verificata'),
       message: fromMobile
-        ? (es
-            ? 'Tu direccion de email ha sido verificada correctamente. Ya podes volver a la app e iniciar sesion.'
-            : 'Your email address has been successfully verified. You can go back to the app and sign in.')
-        : (es
-            ? 'Tu direccion de email ha sido verificada correctamente. Ya podes iniciar sesion.'
-            : 'Your email address has been successfully verified. You can now sign in.'),
-      cta:  es ? 'Iniciar Sesion' : 'Sign In',
+        ? (pick4(lang, 'Tu direccion de email ha sido verificada correctamente. Ya podes volver a la app e iniciar sesion.', 'Your email address has been successfully verified. You can go back to the app and sign in.', 'Votre adresse e-mail a bien été vérifiée. Vous pouvez retourner dans l\'application et vous connecter.', 'Il tuo indirizzo email è stato verificato correttamente. Puoi tornare all\'app e accedere.'))
+        : (pick4(lang, 'Tu direccion de email ha sido verificada correctamente. Ya podes iniciar sesion.', 'Your email address has been successfully verified. You can now sign in.', 'Votre adresse e-mail a bien été vérifiée. Vous pouvez maintenant vous connecter.', 'Il tuo indirizzo email è stato verificato correttamente. Ora puoi accedere.')),
+      cta:  pick4(lang, 'Iniciar Sesion', 'Sign In', 'Se connecter', 'Accedi'),
       href: l('/auth/login'),
       // Si vino de la app, no mostramos ningún botón/link de retorno — el
       // usuario ya tiene la app abierta en el teléfono, simplemente vuelve
@@ -42,11 +39,9 @@ params, searchParams,
       icon:    '⏱',
       color:   'text-amber-700',
       bg:      'bg-amber-50',
-      title:   es ? 'Link expirado' : 'Link expired',
-      message: es
-        ? 'El link de verificacion ha expirado (valido por 24 horas). Registrate de nuevo para recibir un nuevo link.'
-        : 'The verification link has expired (valid for 24 hours). Please register again to receive a new link.',
-      cta:     es ? 'Registrarse' : 'Register',
+      title:   pick4(lang, 'Link expirado', 'Link expired', 'Lien expiré', 'Link scaduto'),
+      message: pick4(lang, 'El link de verificacion ha expirado (valido por 24 horas). Registrate de nuevo para recibir un nuevo link.', 'The verification link has expired (valid for 24 hours). Please register again to receive a new link.', 'Le lien de vérification a expiré (valable 24 heures). Inscrivez-vous à nouveau pour recevoir un nouveau lien.', 'Il link di verifica è scaduto (valido per 24 ore). Registrati di nuovo per ricevere un nuovo link.'),
+      cta:     pick4(lang, 'Registrarse', 'Register', 'S\'inscrire', 'Registrati'),
       href:    l('/auth/register'),
       hideCta: false,
     },
@@ -54,11 +49,9 @@ params, searchParams,
       icon:    '✕',
       color:   'text-red-600',
       bg:      'bg-red-50',
-      title:   es ? 'Link invalido' : 'Invalid link',
-      message: es
-        ? 'El link de verificacion no es valido o ya fue utilizado.'
-        : 'The verification link is invalid or has already been used.',
-      cta:     es ? 'Volver al inicio' : 'Return Home',
+      title:   pick4(lang, 'Link invalido', 'Invalid link', 'Lien invalide', 'Link non valido'),
+      message: pick4(lang, 'El link de verificacion no es valido o ya fue utilizado.', 'The verification link is invalid or has already been used.', 'Le lien de vérification n\'est pas valide ou a déjà été utilisé.', 'Il link di verifica non è valido o è già stato utilizzato.'),
+      cta:     pick4(lang, 'Volver al inicio', 'Return Home', 'Retour à l\'accueil', 'Torna alla home'),
       href:    l('/'),
       hideCta: false,
     },

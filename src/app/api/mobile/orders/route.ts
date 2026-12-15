@@ -1,3 +1,4 @@
+import { parseLocale } from '@/i18n/config'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { createPreference } from '@/lib/mercadopago'
@@ -104,6 +105,8 @@ export async function POST(req: NextRequest) {
 
   const { lang, items, addressId, provider } = parsed.data
   const isES = lang === 'es'
+  const L = parseLocale(lang, 'en')
+  const m = (es: string, en: string, fr: string, it: string) => ({ es, en, fr, it })[L]
   const gateway = provider ?? (isES ? 'mercadopago' : 'stripe')
   const isMP = gateway === 'mercadopago'
 
@@ -141,25 +144,28 @@ export async function POST(req: NextRequest) {
   for (const item of items) {
     const product = productById.get(item.productId)
     if (!product) {
-      stockErrors.push(isES ? `Producto ya no disponible: ${item.name}` : `Product no longer available: ${item.name}`)
+      stockErrors.push(m(`Producto ya no disponible: ${item.name}`, `Product no longer available: ${item.name}`, `Produit plus disponible : ${item.name}`, `Prodotto non più disponibile: ${item.name}`))
       continue
     }
     if (item.variantId && !item.variantId.includes('-default')) {
       const variant = variantById.get(item.variantId)
       if (!variant) {
-        stockErrors.push(isES ? `Variante no encontrada: ${item.name}` : `Variant not found: ${item.name}`)
+        stockErrors.push(m(`Variante no encontrada: ${item.name}`, `Variant not found: ${item.name}`, `Variante introuvable : ${item.name}`, `Variante non trovata: ${item.name}`))
         continue
       }
       if (variant.productId !== item.productId) {
-        stockErrors.push(isES ? `La variante no corresponde a "${item.name}"` : `The variant does not belong to "${item.name}"`)
+        stockErrors.push(m(`La variante no corresponde a "${item.name}"`, `The variant does not belong to "${item.name}"`, `La variante ne correspond pas à « ${item.name} »`, `La variante non corrisponde a "${item.name}"`))
         continue
       }
       if (variant.stock < item.quantity) {
         const avail = Math.max(0, variant.stock)
         stockErrors.push(
-          isES
-            ? `Sin stock suficiente de "${item.name}" — disponible: ${avail}, solicitado: ${item.quantity}`
-            : `Not enough stock for "${item.name}" — available: ${avail}, requested: ${item.quantity}`
+          m(
+            `Sin stock suficiente de "${item.name}" — disponible: ${avail}, solicitado: ${item.quantity}`,
+            `Not enough stock for "${item.name}" — available: ${avail}, requested: ${item.quantity}`,
+            `Stock insuffisant pour « ${item.name} » — disponible : ${avail}, demandé : ${item.quantity}`,
+            `Scorte insufficienti per "${item.name}" — disponibile: ${avail}, richiesto: ${item.quantity}`,
+          )
         )
       }
     }
@@ -167,7 +173,7 @@ export async function POST(req: NextRequest) {
 
   if (stockErrors.length > 0) {
     return NextResponse.json({
-      error: (isES ? 'Stock insuficiente:\n' : 'Insufficient stock:\n') + stockErrors.join('\n'),
+      error: m('Stock insuficiente:\n', 'Insufficient stock:\n', 'Stock insuffisant :\n', 'Scorte insufficienti:\n') + stockErrors.join('\n'),
       code: 'OUT_OF_STOCK',
     }, { status: 409 })
   }
@@ -237,9 +243,12 @@ export async function POST(req: NextRequest) {
   } catch (e: any) {
     if (e?.code === 'OUT_OF_STOCK_RACE') {
       return NextResponse.json({
-        error: isES
-          ? 'Uno de los productos se agotó mientras confirmabas la compra. Revisá tu bolsa.'
-          : 'One of the items sold out while checking out. Please review your bag.',
+        error: m(
+          'Uno de los productos se agotó mientras confirmabas la compra. Revisá tu bolsa.',
+          'One of the items sold out while checking out. Please review your bag.',
+          "L'un des articles est épuisé pendant votre commande. Vérifiez votre panier.",
+          "Uno degli articoli è andato esaurito durante l'acquisto. Controlla il tuo carrello.",
+        ),
         code: 'OUT_OF_STOCK',
       }, { status: 409 })
     }
@@ -289,7 +298,7 @@ export async function POST(req: NextRequest) {
   try {
     const stripeSession = await createStripeSession({
       shipping,
-      shippingLabel: isES ? 'Envío' : 'Shipping',
+      shippingLabel: m('Envío', 'Shipping', 'Livraison', 'Spedizione'),
       orderId: order.id,
       customerEmail: user.email,
       items: items.map(item => ({

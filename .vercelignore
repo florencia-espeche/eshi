@@ -1,0 +1,63 @@
+# Archivos que NO deben subirse a Vercel junto con el código.
+# Las claves reales se cargan en el panel de Vercel (Settings > Environment Variables).
+.env
+.env.*
+!.env.example
+*.sql
+*.dump
+_respaldo_*/
+_cambios/
+_cambios_pagos/
+
+
+
+
+e20c226437a124c323da54ae9ef287209911a7e7b9e46f4972a086f5e197c760
+
+curl.exe -H "Authorization: Bearer e20c226437a124c323da54ae9ef287209911a7e7b9e46f4972a086f5e197c760" https://eshi-commerce.vercel.app/api/cron/expire-pending-orders
+
+set "DATABASE_URL=postgresql://neondb_owner:npg_l57zjuWgdtyX@ep-fragrant-mode-b77jsfyf.c-13.us-east-1.aws.neon.tech/neondb?sslmode=require&connect_timeout=15"
+
+node prisma/actualizar-politica-privacidad.js --aplicar --responsable "Oscar Espeche, Cordoba, Argentina, orespeche@gmail.com"
+
+Durante la pausa que me impuso Claude, registré mi dominio eshi.com.ar en el NIC. Averigüé que RESEND puede hacer delivery gratis de mi correo teniendo el dominio. Que la delegación se hace en Vercel. Que los servidores de Vercel automaticamente registran en la zona los RR que necesita Resend. Si puedes averiguar si esto es verdadero o falso. 
+
+
+SHA-1: C2:7A:6B:9D:CB:87:D9:92:82:E8:BE:76:93:04:66:7B:2E:CB:8F:9F
+
+VERIFIC SHA-1 preview: C2:7A:6B:9D:CB:87:D9:92:82:E8:BE:76:93:04:66:7B:2E:CB:8F:9F
+
+VERIFIC SHA-1 production: C2:7A:6B:9D:CB:87:D9:92:82:E8:BE:76:93:04:66:7B:2E:CB:8F:9F
+
+
+node prisma/subir-video-y-cambiar-categorias.js --archivo "G:\INCLOUX\REACT-REDUX-NEXT\clase15\3-BUENOS\z-commerce\zanotti-crud\public\categorias\mujer\categorias-1.mp4" --slug women-ready-to-wear --aplicar
+
+
+node prisma/subir-video-y-cambiar-categorias-v3.js --video "G:\INCLOUX\REACT-REDUX-NEXT\clase15\3-BUENOS\z-commerce\zanotti-crud\public\categorias\mujer\mujeres.mp4" --slug women --incluir-hijas
+
+ 
+node prisma/cambiar-portadas-categorias.js --archivo "G:\INCLOUX\REACT-REDUX-NEXT\clase15\3-BUENOS\z-commerce\zanotti-crud\public\categorias\mujer\mujer.avif" --slug women --incluir-hijas --aplicar
+
+node prisma/cambiar-portadas-categorias-v3.js --archivo "G:\INCLOUX\REACT-REDUX-NEXT\clase15\3-BUENOS\z-commerce\zanotti-crud\public\categorias\mujer\mujer.avif" --slug women-ready-to-wear --quitar-video --solo hero --aplicar
+
+node prisma/productos-medios.js --producto audrinnete --video-archivo "$R\video.mp4"
+
+$R = "G:\INCLOUX\REACT-REDUX-NEXT\clase15\3-BUENOS\z-commerce\zanotti-crud\public\productos\Darsey"
+
+node prisma/crear-producto.js --nombre "Intrigo" --categoria mules --precio 1 --colores "White,Yellow,Black" --color1 "$R\color1\1.jpg" --color2 "$R\color2\1.jpg" --color3 "$R\color3\1.jpg" --video-archivo "$R\color1\video.mp4"
+
+$R = "G:\INCLOUX\REACT-REDUX-NEXT\clase15\3-BUENOS\z-commerce\zanotti-crud\public\productos\Darsey"
+node prisma/productos-medios.js --producto darsey --color1 "$R\color1\1.jpg" --color2 "$R\color2\1.jpg" --color3 "$R\color3\1.jpg"
+
+
+node prisma/eliminar-productos-forzado.js --categoria women-ready-to-wear --incluir-hijas 
+
+
+node prisma/eliminar-productos-forzado.js --categoria women-ready-to-wear --incluir-hijas --aplicar --confirmar 1 --confirmar-pedidos 
+
+
+
+
+
+
+

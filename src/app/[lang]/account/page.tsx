@@ -1,4 +1,5 @@
 import { formatOrderNumber } from '@/lib/order-number'
+import { orderItemImage } from '@/lib/order-item-image'
 import { auth } from '@/auth'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
@@ -13,12 +14,13 @@ import { getSiteName } from '@/lib/site-name'
 import { verifyPendingMpOrders } from '@/lib/verify-mp-orders'
 import { listStages } from '@/lib/delivery-stages-db'
 import { stageLabelForOrder } from '@/lib/delivery-stages'
+import { pick4 } from '@/i18n/pick'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang: _pLang } = await params
   const lang = isValidLocale(_pLang) ? _pLang : defaultLocale
   const siteName = await getSiteName()
-  return { title: `${lang === 'es' ? 'Mi Cuenta' : 'My Account'} - ${siteName}` }
+  return { title: `${pick4(lang, 'Mi Cuenta', 'My Account', 'Mon compte', 'Il mio account')} - ${siteName}` }
 }
 
 const STATUS_COLOR: Record<string,string> = {
@@ -40,10 +42,13 @@ export default async function AccountPage({ params }: { params: Promise<{ lang: 
   // Etapas del seguimiento (las crea el admin). Si no hay, se usan los nombres de siempre.
   const stages = await listStages()
 
-  const STATUS_LABEL: Record<string,string> = {
-    PENDING:'Pending', PAID:'Confirmed', PROCESSING:'Processing',
-    SHIPPED:'Shipped', DELIVERED:'Delivered', CANCELLED:'Cancelled',
+  const STATUS_LABEL_ALL: Record<string, Record<string, string>> = {
+    es: { PENDING:'Pendiente', PAID:'Confirmado', PROCESSING:'Procesando', SHIPPED:'Enviado', DELIVERED:'Entregado', CANCELLED:'Cancelado' },
+    en: { PENDING:'Pending', PAID:'Confirmed', PROCESSING:'Processing', SHIPPED:'Shipped', DELIVERED:'Delivered', CANCELLED:'Cancelled' },
+    fr: { PENDING:'En attente', PAID:'Confirmée', PROCESSING:'En traitement', SHIPPED:'Expédiée', DELIVERED:'Livrée', CANCELLED:'Annulée' },
+    it: { PENDING:'In attesa', PAID:'Confermato', PROCESSING:'In elaborazione', SHIPPED:'Spedito', DELIVERED:'Consegnato', CANCELLED:'Annullato' },
   }
+  const STATUS_LABEL: Record<string,string> = STATUS_LABEL_ALL[lang] ?? STATUS_LABEL_ALL.en
 
   const user = await safeQuery(() => prisma.user.findFirst({
     where: { OR: [{ id: session.user.id }, { email: session.user.email ?? '' }] },
@@ -91,15 +96,15 @@ export default async function AccountPage({ params }: { params: Promise<{ lang: 
             <p className="font-body text-sm text-dior-gray-500 mb-8 leading-relaxed max-w-sm mx-auto md:mx-0">{d.welcome}</p>
             <div className="flex flex-wrap gap-3 justify-center md:justify-start">
               <Link href={l('/account/orders')}    className="btn-dior px-8 py-3 text-[10px]">{d.myOrders}</Link>
-              <Link href={l('/collections/women')} className="btn-dior-outline px-8 py-3 text-[10px]">{d.shopNow}</Link>
+              <Link href={l('/collections')} className="btn-dior-outline px-8 py-3 text-[10px]">{d.shopNow}</Link>
             </div>
           </div>
           <div className="shrink-0 text-center md:text-right space-y-1.5 border-t md:border-t-0 md:border-l border-dior-gray-200 pt-6 md:pt-0 md:pl-10 md:max-w-xs">
-            <p className="label-dior text-[8px] text-dior-gray-400 tracking-[0.3em] mb-2">Account</p>
+            <p className="label-dior text-[8px] text-dior-gray-400 tracking-[0.3em] mb-2">{pick4(lang, 'Cuenta', 'Account', 'Compte', 'Account')}</p>
             <p className="font-display text-base font-light text-dior-black break-all leading-snug">{user?.email}</p>
             {user?.createdAt && (
               <p className="font-body text-[11px] text-dior-gray-400">
-                {d.memberSince} {new Date(user.createdAt).toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-GB', { month:'long', year:'numeric' })}
+                {d.memberSince} {new Date(user.createdAt).toLocaleDateString(pick4(lang, 'es-AR', 'en-GB', 'fr-FR', 'it-IT'), { month:'long', year:'numeric' })}
               </p>
             )}
             <p className="font-body text-[11px] text-dior-gray-400">{orders.length} {orders.length === 1 ? 'order' : 'orders'}</p>
@@ -111,9 +116,10 @@ export default async function AccountPage({ params }: { params: Promise<{ lang: 
           {[
             { label: d.orders,    sub: d.ordersDesc,    href: '/account/orders' },
             { label: dict.nav.wishlist, sub: d.wishlistDesc, href: '/account/wishlist' },
-            { label: isEs ? 'Mis Reseñas' : 'My Reviews', sub: isEs ? 'Gestiona tus reseñas de productos' : 'Manage your product reviews', href: '/account/reviews' },
+            { label: pick4(lang, 'Mis Reseñas', 'My Reviews', 'Mes avis', 'Le mie recensioni'), sub: pick4(lang, 'Gestiona tus reseñas de productos', 'Manage your product reviews', 'Gérez vos avis sur les produits', 'Gestisci le tue recensioni dei prodotti'), href: '/account/reviews' },
             { label: d.addresses, sub: d.addressesDesc, href: '/account/addresses' },
             { label: d.settings,  sub: d.settingsDesc,  href: '/account/profile' },
+            { label: 'Newsletter', sub: pick4(lang, 'Suscribite o date de baja', 'Subscribe or unsubscribe', 'Abonnez-vous ou désabonnez-vous', 'Iscriviti o annulla l\'iscrizione'), href: '/account/profile#newsletter' },
           ].map(item => (
             <Link key={item.href} href={l(item.href)}
               className="bg-white border border-dior-gray-200 p-4 md:p-6 hover:border-dior-black transition-colors group">
@@ -133,7 +139,7 @@ export default async function AccountPage({ params }: { params: Promise<{ lang: 
             <div className="text-center py-12">
               <p className="font-display text-lg font-light text-dior-gray-400 mb-2">{d.noOrders}</p>
               <p className="font-body text-sm text-dior-gray-400 mb-6">{d.noOrdersDesc}</p>
-              <Link href={l('/collections/women')} className="btn-dior px-10 py-3 text-[11px]">{d.discoverCollections}</Link>
+              <Link href={l('/collections')} className="btn-dior px-10 py-3 text-[11px]">{d.discoverCollections}</Link>
             </div>
           ) : (
             <div className="space-y-4">
@@ -142,10 +148,7 @@ export default async function AccountPage({ params }: { params: Promise<{ lang: 
                   className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 p-4 sm:p-5 border border-dior-gray-100 hover:border-dior-gray-300 transition-colors rounded-sm group">
                   <div className="flex gap-2 shrink-0">
                     {order.items.slice(0, 3).map(item => {
-                      const purchasedColor = (item as any).variant?.color
-                      const img = (purchasedColor
-                        ? item.product.images.find((im: any) => im.color === purchasedColor)
-                        : null) ?? item.product.images[0]
+                      const img = orderItemImage((item as any).image, item.product.images, (item as any).variant?.color)
                       return (
                       <div key={item.id} className="relative w-12 h-14 sm:w-14 sm:h-16 bg-dior-cream overflow-hidden rounded-sm shrink-0">
                         {img
@@ -162,10 +165,10 @@ export default async function AccountPage({ params }: { params: Promise<{ lang: 
                         <span className={`label-dior text-[9px] shrink-0 ${STATUS_COLOR[order.status] ?? 'text-dior-gray-500'}`}>{stageLabelForOrder(order as any, stages, lang) ?? STATUS_LABEL[order.status] ?? order.status}</span>
                       </div>
                       <p className="font-body text-sm text-dior-black">
-                        {order.items.length} {lang === 'es' ? (order.items.length === 1 ? 'artículo' : 'artículos') : (order.items.length === 1 ? 'item' : 'items')}
+                        {order.items.length} {order.items.length === 1 ? pick4(lang, 'artículo', 'item', 'article', 'articolo') : pick4(lang, 'artículos', 'items', 'articles', 'articoli')}
                       </p>
                       <p className="font-body text-xs text-dior-gray-400 mt-1">
-                        {new Date(order.createdAt).toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-GB', { day:'numeric', month:'short', year:'numeric' })}
+                        {new Date(order.createdAt).toLocaleDateString(pick4(lang, 'es-AR', 'en-GB', 'fr-FR', 'it-IT'), { day:'numeric', month:'short', year:'numeric' })}
                       </p>
                     </div>
                     <div className="text-right shrink-0">
@@ -181,15 +184,13 @@ export default async function AccountPage({ params }: { params: Promise<{ lang: 
         {/* DELETE ACCOUNT: acceso visible (lo pide Google Play para las apps que permiten crear cuentas) */}
         <div className="mt-10 bg-white border border-red-200 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="min-w-0">
-            <p className="font-display text-[17px] font-light text-dior-black mb-1">{isEs ? 'Eliminar mi cuenta' : 'Delete my account'}</p>
+            <p className="font-display text-[17px] font-light text-dior-black mb-1">{pick4(lang, 'Eliminar mi cuenta', 'Delete my account', 'Supprimer mon compte', 'Elimina il mio account')}</p>
             <p className="font-body text-[12px] text-dior-gray-500 leading-relaxed max-w-xl">
-              {isEs
-                ? 'Borra tus datos personales de forma definitiva. Los pedidos ya realizados se conservan sin ningún dato que te identifique.'
-                : 'Permanently erases your personal data. Orders already placed are kept without any information that identifies you.'}
+              {pick4(lang, 'Borra tus datos personales de forma definitiva. Los pedidos ya realizados se conservan sin ningún dato que te identifique.', 'Permanently erases your personal data. Orders already placed are kept without any information that identifies you.', 'Supprime définitivement vos données personnelles. Les commandes déjà passées sont conservées sans aucune information permettant de vous identifier.', 'Elimina definitivamente i tuoi dati personali. Gli ordini già effettuati vengono conservati senza alcuna informazione che ti identifichi.')}
             </p>
           </div>
           <Link href={l('/delete-account')} className="shrink-0 inline-flex items-center justify-center px-6 py-3 border border-red-300 hover:border-red-600 hover:bg-red-50 label-dior text-[10px] text-red-600 transition-colors">
-            {isEs ? 'Eliminar mi cuenta' : 'Delete my account'}
+            {pick4(lang, 'Eliminar mi cuenta', 'Delete my account', 'Supprimer mon compte', 'Elimina il mio account')}
           </Link>
         </div>
       </div>

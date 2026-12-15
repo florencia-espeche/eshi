@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
   if (!body.titleEn) return NextResponse.json({ error: 'titleEn is required' }, { status: 400 })
   const count = await prisma.footerColumn.count()
   const col = await prisma.footerColumn.create({
-    data: { titleEn: body.titleEn, titleEs: body.titleEs ?? null, sortOrder: body.sortOrder ?? count },
+    data: { titleEn: body.titleEn, titleEs: body.titleEs ?? null, titleFr: body.titleFr || null, titleIt: body.titleIt || null, sortOrder: body.sortOrder ?? count },
     include: { links: true },
   })
   revalidatePath('/', 'layout')

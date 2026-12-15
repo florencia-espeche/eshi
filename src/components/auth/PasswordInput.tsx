@@ -2,6 +2,7 @@
 
 import { useState, type InputHTMLAttributes } from 'react'
 import { useParams } from 'next/navigation'
+import { pick4 } from '@/i18n/pick'
 
 // Campo de contraseña con un ojo para mostrar u ocultar lo que se escribe.
 // Recibe las mismas propiedades que un <input> común (value, onChange,
@@ -11,11 +12,11 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>
 export function PasswordInput({ className = '', ...props }: Props) {
   const [visible, setVisible] = useState(false)
   const params = useParams()
-  const isEs = params?.lang === 'es'
+  const lang = typeof params?.lang === 'string' ? params.lang : 'en'
 
   const label = visible
-    ? (isEs ? 'Ocultar contraseña' : 'Hide password')
-    : (isEs ? 'Mostrar contraseña' : 'Show password')
+    ? (pick4(lang, 'Ocultar contraseña', 'Hide password', 'Masquer le mot de passe', 'Nascondi la password'))
+    : (pick4(lang, 'Mostrar contraseña', 'Show password', 'Afficher le mot de passe', 'Mostra la password'))
 
   return (
     <div className="relative">

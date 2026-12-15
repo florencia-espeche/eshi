@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { parseLocale } from '@/i18n/config'
 import { prisma } from '@/lib/prisma'
 import { getMobileUser } from '@/lib/mobile-auth'
 import { isValidId } from '@/lib/mobile-security'
@@ -26,7 +27,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const { id } = await params
   if (!isValidId(id)) return NextResponse.json({ error: 'not_found' }, { status: 404 })
 
-  const lang = new URL(req.url).searchParams.get('lang') === 'en' ? 'en' : 'es'
+  const lang = parseLocale(new URL(req.url).searchParams.get('lang'))
 
   const order = await prisma.order.findUnique({
     where:  { id },

@@ -2,19 +2,19 @@ import { isValidLocale, defaultLocale } from '@/i18n/config'
 import { getSiteName } from '@/lib/site-name'
 import { prisma } from '@/lib/prisma'
 import { ContactForm } from '@/components/pages/ContactForm'
+import { pick4 } from '@/i18n/pick'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang: _pLang } = await params
   const lang     = isValidLocale(_pLang) ? _pLang : defaultLocale
   const siteName = await getSiteName()
-  return { title: lang === 'es' ? `Contacto — ${siteName}` : `Contact — ${siteName}` }
+  return { title: pick4(lang, `Contacto — ${siteName}`, `Contact — ${siteName}`, `Contact — ${siteName}`, `Contatti — ${siteName}`) }
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang: _pLang } = await params
   const lang     = isValidLocale(_pLang) ? _pLang : defaultLocale
   const siteName = await getSiteName()
-  const isEs     = lang === 'es'
 
   const settings = await prisma.siteSettings.findUnique({
     where:  { id: 'singleton' },
@@ -30,12 +30,10 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
           {siteName.toUpperCase()}
         </p>
         <h1 className="font-display text-4xl md:text-5xl font-light mb-4">
-          {isEs ? 'Contáctenos' : 'Contact Us'}
+          {pick4(lang, 'Contáctenos', 'Contact Us', 'Contactez-nous', 'Contattaci')}
         </h1>
         <p className="font-body text-[14px] text-dior-gray-500 max-w-md mx-auto leading-relaxed">
-          {isEs
-            ? 'Estamos aquí para ayudarte. Completa el formulario y nos pondremos en contacto contigo.'
-            : 'We are here to help. Fill out the form and we will be in touch with you shortly.'}
+          {pick4(lang, 'Estamos aquí para ayudarte. Completa el formulario y nos pondremos en contacto contigo.', 'We are here to help. Fill out the form and we will be in touch with you shortly.', 'Nous sommes là pour vous aider. Remplissez le formulaire et nous vous répondrons très vite.', 'Siamo qui per aiutarti. Compila il modulo e ti contatteremo a breve.')}
         </p>
       </section>
 

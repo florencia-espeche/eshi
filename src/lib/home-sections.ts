@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { safeQuery } from '@/lib/db'
 import type { Locale } from '@/i18n/config'
+import { trField } from '@/i18n/fields'
 
 export interface HomeSectionContent {
   mediaUrl:  string | null
@@ -22,11 +23,11 @@ export async function getHomeSections(lang: Locale): Promise<Record<string, Home
     map[row.key] = {
       mediaUrl:  row.mediaUrl,
       posterUrl: row.posterUrl,
-      eyebrow:   (lang === 'es' ? row.eyebrowEs : row.eyebrowEn) ?? row.eyebrowEn ?? null,
-      title:     (lang === 'es' ? row.titleEs   : row.titleEn)   ?? row.titleEn   ?? null,
-      body:      (lang === 'es' ? row.bodyEs    : row.bodyEn)    ?? row.bodyEn    ?? null,
+      eyebrow:   trField<string | null>(row, 'eyebrow', lang, 'eyebrowEn') ?? null,
+      title:     trField<string | null>(row, 'title', lang, 'titleEn') ?? null,
+      body:      trField<string | null>(row, 'body', lang, 'bodyEn') ?? null,
       linkHref:  row.linkHref,
-      linkLabel: (lang === 'es' ? row.linkLabelEs : row.linkLabelEn) ?? row.linkLabelEn ?? null,
+      linkLabel: trField<string | null>(row, 'linkLabel', lang, 'linkLabelEn') ?? null,
     }
   }
   return map

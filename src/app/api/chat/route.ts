@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
 import { buildRagContext, formatRagContext } from '@/lib/rag'
 import { DEFAULT_SITE_NAME } from '@/lib/site-name'
+import { pick4 } from '@/i18n/pick'
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 1 })
 
@@ -10,9 +11,11 @@ const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries
 let unavailableUntil = 0
 const UNAVAILABLE_MS = 5 * 60 * 1000
 
-const unavailableText = (lang: string) => lang === 'es'
-  ? 'El asistente no está disponible en este momento. Probá de nuevo más tarde o escribinos desde la página de Contacto.'
-  : 'The assistant is not available right now. Please try again later or reach us through the Contact page.'
+const unavailableText = (lang: string) => pick4(lang,
+  'El asistente no está disponible en este momento. Probá de nuevo más tarde o escribinos desde la página de Contacto.',
+  'The assistant is not available right now. Please try again later or reach us through the Contact page.',
+  'L\'assistant n\'est pas disponible pour le moment. Veuillez réessayer plus tard ou nous écrire depuis la page Contact.',
+  'L\'assistente non è disponibile al momento. Riprova più tardi o scrivici dalla pagina Contatti.')
 
 // Responde con el mismo formato de streaming que usan el sitio y la app, para que se muestre como un mensaje normal.
 function unavailableResponse(lang: string) {
@@ -25,7 +28,7 @@ function unavailableResponse(lang: string) {
 
 const SYSTEM = (siteName: string, lang: string, context: string) => `
 Eres el asistente virtual de ${siteName}, una tienda de moda de lujo.
-Responde SIEMPRE en ${lang === 'es' ? 'español' : 'English'}, con tono elegante, sofisticado y cálido.
+Responde SIEMPRE en ${({ es: 'español', fr: 'français (francés)', it: 'italiano' } as Record<string, string>)[lang] ?? 'English'}, con tono elegante, sofisticado y cálido.
 
 REGLAS CRÍTICAS:
 1. El contexto contiene TODO el catálogo. SIEMPRE buscá en él antes de decir que algo no existe.

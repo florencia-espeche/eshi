@@ -13,8 +13,11 @@ import {
 
 export interface StageRow extends StageLike { orderCount: number }
 
-interface Form { nameEs: string; nameEn: string; descriptionEs: string; descriptionEn: string; kind: StageKind }
-const EMPTY: Form = { nameEs: '', nameEn: '', descriptionEs: '', descriptionEn: '', kind: 'NORMAL' }
+interface Form {
+  nameEs: string; nameEn: string; descriptionEs: string; descriptionEn: string
+  nameFr: string; nameIt: string; descriptionFr: string; descriptionIt: string; kind: StageKind
+}
+const EMPTY: Form = { nameEs: '', nameEn: '', descriptionEs: '', descriptionEn: '', nameFr: '', nameIt: '', descriptionFr: '', descriptionIt: '', kind: 'NORMAL' }
 
 const INPUT = 'w-full border border-dior-gray-300 px-3 py-2 font-body text-sm outline-none focus:border-dior-black bg-white disabled:opacity-40'
 const LABEL = 'label-dior text-[9px] text-dior-gray-500 tracking-[0.15em] mb-1 block'
@@ -49,6 +52,22 @@ function StageFields({ form, setForm, disabled, onlyNormal }: {
       <div>
         <label className={LABEL}>DESCRIPCIÓN (INGLÉS)</label>
         <input className={INPUT} value={form.descriptionEn} onChange={set('descriptionEn')} maxLength={160} disabled={disabled} placeholder="What the buyer reads at this stage" />
+      </div>
+      <div>
+        <label className={LABEL}>NOMBRE (FRANCÉS)</label>
+        <input className={INPUT} value={form.nameFr} onChange={set('nameFr')} maxLength={60} disabled={disabled} placeholder="Ej: En cours de livraison (vacío = traducción estándar o inglés)" />
+      </div>
+      <div>
+        <label className={LABEL}>NOMBRE (ITALIANO)</label>
+        <input className={INPUT} value={form.nameIt} onChange={set('nameIt')} maxLength={60} disabled={disabled} placeholder="Ej: In consegna (vacío = traducción estándar o inglés)" />
+      </div>
+      <div>
+        <label className={LABEL}>DESCRIPCIÓN (FRANCÉS)</label>
+        <input className={INPUT} value={form.descriptionFr} onChange={set('descriptionFr')} maxLength={160} disabled={disabled} placeholder="Ce que lit l'acheteur à cette étape" />
+      </div>
+      <div>
+        <label className={LABEL}>DESCRIPCIÓN (ITALIANO)</label>
+        <input className={INPUT} value={form.descriptionIt} onChange={set('descriptionIt')} maxLength={160} disabled={disabled} placeholder="Cosa legge l'acquirente in questa fase" />
       </div>
       <div className="md:col-span-2">
         <label className={LABEL}>TIPO</label>
@@ -92,7 +111,7 @@ export function DeliveryStagesManager({ initialStages }: { initialStages: StageR
   })
   const startEdit = (s: StageRow) => {
     setEditingId(s.id); setError(''); setNotice('')
-    setEditForm({ nameEs: s.nameEs, nameEn: s.nameEn, descriptionEs: s.descriptionEs, descriptionEn: s.descriptionEn, kind: s.kind })
+    setEditForm({ nameEs: s.nameEs, nameEn: s.nameEn, descriptionEs: s.descriptionEs, descriptionEn: s.descriptionEn, nameFr: s.nameFr ?? '', nameIt: s.nameIt ?? '', descriptionFr: s.descriptionFr ?? '', descriptionIt: s.descriptionIt ?? '', kind: s.kind })
   }
   const saveEdit = () => run(async () => {
     await api(`/api/admin/delivery-stages/${editingId}`, 'PATCH', editForm)
@@ -120,7 +139,7 @@ export function DeliveryStagesManager({ initialStages }: { initialStages: StageR
 
   // ── Vista previa: cómo lo ve el comprador, con el camioncito real ─────────
   const plain: StageLike[] = useMemo(
-    () => stages.map(s => ({ id: s.id, seq: s.seq, nameEs: s.nameEs, nameEn: s.nameEn, descriptionEs: s.descriptionEs, descriptionEn: s.descriptionEn, kind: s.kind })),
+    () => stages.map(s => ({ id: s.id, seq: s.seq, nameEs: s.nameEs, nameEn: s.nameEn, descriptionEs: s.descriptionEs, descriptionEn: s.descriptionEn, nameFr: s.nameFr, nameIt: s.nameIt, descriptionFr: s.descriptionFr, descriptionIt: s.descriptionIt, kind: s.kind })),
     [stages],
   )
   const pvCurrent = plain.find(s => s.id === pvId) ?? initialStage(plain)
@@ -184,7 +203,7 @@ export function DeliveryStagesManager({ initialStages }: { initialStages: StageR
                         <p className="font-body text-sm font-medium text-dior-black break-words">{s.nameEs}</p>
                         <span className={`label-dior text-[8px] px-2 py-0.5 ${KIND_BADGE[s.kind]}`}>{KIND_LABEL[s.kind].toUpperCase()}</span>
                       </div>
-                      <p className="font-body text-[12px] text-dior-gray-400 break-words">{s.nameEn || '(sin nombre en inglés)'}</p>
+                      <p className="font-body text-[12px] text-dior-gray-400 break-words">{[s.nameEn || '(sin nombre en inglés)', s.nameFr, s.nameIt].filter(Boolean).join(' · ')}</p>
                       {s.descriptionEs && <p className="font-body text-[12px] text-dior-gray-600 mt-1 break-words">{s.descriptionEs}</p>}
                       <p className="font-body text-[11px] text-dior-gray-400 mt-1">{s.orderCount} pedido{s.orderCount === 1 ? '' : 's'}{i === 0 ? ' · punto de partida' : ''}</p>
                     </div>

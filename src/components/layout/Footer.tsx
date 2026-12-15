@@ -1,3 +1,4 @@
+import { trField } from '@/i18n/fields'
 import Link from 'next/link'
 import { NewsletterForm } from './NewsletterForm'
 import type { Locale } from '@/i18n/config'
@@ -25,6 +26,18 @@ const DICT: Record<Locale, FooterDict> = {
     subscribe:        'Suscribirse',
     allRightsReserved:'Todos los derechos reservados.',
   },
+  fr: {
+    subscribeDesc:    'Inscrivez-vous pour recevoir nos dernières nouveautés',
+    emailPlaceholder: 'Votre adresse e-mail',
+    subscribe:        "S'inscrire",
+    allRightsReserved:'Tous droits réservés.',
+  },
+  it: {
+    subscribeDesc:    'Iscriviti per ricevere le nostre ultime novità',
+    emailPlaceholder: 'Il tuo indirizzo e-mail',
+    subscribe:        'Iscriviti',
+    allRightsReserved:'Tutti i diritti riservati.',
+  },
 }
 
 const SOCIAL_FIELDS = [
@@ -45,8 +58,11 @@ export async function Footer({ lang = 'en', siteName = DEFAULT_SITE_NAME }: { la
     .map(s => ({ ...s, url: settings?.[s.key] as string | null | undefined }))
     .filter(s => !!s.url)
 
-  const country = (lang === 'es' ? settings?.footerCountryEs : settings?.footerCountryEn)
-    ?? (lang === 'es' ? 'Argentina - Espanol' : 'United Kingdom - English')
+  const DEFAULT_COUNTRY: Record<string, string> = {
+    es: 'Argentina - Espanol', en: 'United Kingdom - English', fr: 'France - Français', it: 'Italia - Italiano',
+  }
+  const country = trField<string | null>(settings, 'footerCountry', lang, 'footerCountryEn')
+    || (DEFAULT_COUNTRY[lang] ?? DEFAULT_COUNTRY.en)
 
   return (
     <footer className="bg-dior-black text-white">

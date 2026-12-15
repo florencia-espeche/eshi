@@ -7,6 +7,7 @@ import { usdToArs } from '@/lib/exchange-rate'
 import { z } from 'zod'
 import { getAppUrl } from '@/lib/app-url'
 import { expireStalePendingOrders } from '@/lib/order-payment'
+import { pick4 } from '@/i18n/pick'
 
 const schema = z.object({
   lang:  z.string().default('en'),
@@ -17,6 +18,7 @@ const schema = z.object({
     price:     z.number(),
     quantity:  z.number().int().positive(),
     image:     z.string().optional(),
+    color:     z.string().optional(),
     slug:      z.string().optional(),
   })),
   address: z.object({
@@ -115,39 +117,43 @@ export async function POST(req: NextRequest) {
   for (const item of items) {
     const product = productById.get(item.productId)
     if (!product) {
-      stockErrors.push(isES ? `Producto ya no disponible: ${item.name}` : `Product no longer available: ${item.name}`)
+      stockErrors.push(pick4(lang, `Producto ya no disponible: ${item.name}`, `Product no longer available: ${item.name}`, `Produit n'est plus disponible : ${item.name}`, `Prodotto non più disponibile: ${item.name}`))
       continue
     }
 
     if (item.variantId && !item.variantId.includes('-default')) {
       const variant = variantById.get(item.variantId)
       if (!variant) {
-        stockErrors.push(isES ? `Variante no encontrada: ${item.name}` : `Variant not found: ${item.name}`)
+        stockErrors.push(pick4(lang, `Variante no encontrada: ${item.name}`, `Variant not found: ${item.name}`, `Variante introuvable : ${item.name}`, `Variante non trovata: ${item.name}`))
         continue
       }
       // The variant must belong to the product the cart claims — otherwise a
       // tampered request could pair a cheap variant with an expensive product.
       if (variant.productId !== item.productId) {
         stockErrors.push(
-          isES
-            ? `La variante seleccionada no corresponde a "${item.name}"`
-            : `The selected variant does not belong to "${item.name}"`
+          pick4(lang,
+            `La variante seleccionada no corresponde a "${item.name}"`,
+            `The selected variant does not belong to "${item.name}"`,
+            `La variante sélectionnée ne correspond pas à « ${item.name} »`,
+            `La variante selezionata non corrisponde a "${item.name}"`)
         )
         continue
       }
       // Describe the exact product + size + color combination in the message
       const attrs = [
-        variant.size  ? (isES ? `talle ${variant.size}`   : `size ${variant.size}`)   : null,
-        variant.color ? (isES ? `color ${variant.color}`  : `color ${variant.color}`) : null,
+        variant.size  ? pick4(lang, `talle ${variant.size}`, `size ${variant.size}`, `taille ${variant.size}`, `taglia ${variant.size}`) : null,
+        variant.color ? pick4(lang, `color ${variant.color}`, `color ${variant.color}`, `couleur ${variant.color}`, `colore ${variant.color}`) : null,
       ].filter(Boolean).join(', ')
       const label = attrs ? `"${item.name}" (${attrs})` : `"${item.name}"`
 
       if (variant.stock < item.quantity) {
         const avail = Math.max(0, variant.stock)
         stockErrors.push(
-          isES
-            ? `Sin stock suficiente de ${label} — disponible: ${avail}, solicitado: ${item.quantity}`
-            : `Not enough stock for ${label} — available: ${avail}, requested: ${item.quantity}`
+          pick4(lang,
+            `Sin stock suficiente de ${label} — disponible: ${avail}, solicitado: ${item.quantity}`,
+            `Not enough stock for ${label} — available: ${avail}, requested: ${item.quantity}`,
+            `Stock insuffisant pour ${label} — disponible : ${avail}, demandé : ${item.quantity}`,
+            `Scorte insufficienti per ${label} — disponibili: ${avail}, richiesti: ${item.quantity}`)
         )
       }
     }
@@ -155,7 +161,7 @@ export async function POST(req: NextRequest) {
 
   if (stockErrors.length > 0) {
     return NextResponse.json({
-      error: (isES ? 'Stock insuficiente:\n' : 'Insufficient stock:\n') + stockErrors.join('\n'),
+      error: pick4(lang, 'Stock insuficiente:\n', 'Insufficient stock:\n', 'Stock insuffisant :\n', 'Scorte insufficienti:\n') + stockErrors.join('\n'),
       code: 'OUT_OF_STOCK',
     }, { status: 409 })
   }
@@ -218,6 +224,8 @@ export async function POST(req: NextRequest) {
     variantId: (item.variantId && validVariantIds.has(item.variantId)) ? item.variantId : null,
     quantity:  item.quantity,
     price:     getItemPrice(item),
+    color:     item.color ?? null,
+    image:     item.image?.startsWith('https://') ? item.image : null,
   }))
 
   let order: any
@@ -281,9 +289,11 @@ export async function POST(req: NextRequest) {
   } catch (e: any) {
     if (e?.code === 'OUT_OF_STOCK_RACE') {
       return NextResponse.json({
-        error: isES
-          ? 'Uno de los productos se agotó mientras confirmabas la compra. Por favor revisá tu carrito.'
-          : 'One of the items sold out while you were checking out. Please review your cart.',
+        error: pick4(lang,
+          'Uno de los productos se agotó mientras confirmabas la compra. Por favor revisá tu carrito.',
+          'One of the items sold out while you were checking out. Please review your cart.',
+          'Un des articles est épuisé pendant votre commande. Veuillez vérifier votre panier.',
+          'Uno degli articoli è terminato durante l\'acquisto. Controlla il tuo carrello.'),
         code: 'OUT_OF_STOCK',
       }, { status: 409 })
     }
@@ -344,7 +354,7 @@ export async function POST(req: NextRequest) {
   try {
     const stripeSession = await createStripeSession({
       shipping,
-      shippingLabel: isES ? 'Envío' : 'Shipping',
+      shippingLabel: pick4(lang, 'Envío', 'Shipping', 'Livraison', 'Spedizione'),
       orderId:       order.id,
       customerEmail: session.user.email ?? '',
       items: items.map(item => ({

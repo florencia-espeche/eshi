@@ -48,7 +48,7 @@ export default async function OrderDeliveryPage({ params }: { params: Promise<{ 
     stages,
     currentStageId: stageRow?.deliveryStageId ?? null,
     stageEvents,
-    lang: es ? 'es' : 'en',
+    lang: lang,
   })
 
   return (

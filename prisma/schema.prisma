@@ -79,7 +79,11 @@ model Category {
   slug        String     @unique
   description String?
   nameEs        String?
+  nameFr        String?
+  nameIt        String?
   descriptionEs String?
+  descriptionFr String?
+  descriptionIt String?
   sortOrder   Int        @default(0)
 
   parentId    String?
@@ -99,6 +103,8 @@ model Category {
   menuCard1Poster String?   // poster for video cards
   menuCard1Label  String?
   menuCard1LabelEs String?
+  menuCard1LabelFr String?
+  menuCard1LabelIt String?
   menuCard1Href   String?
 
   menuCard2Type   String?
@@ -106,6 +112,8 @@ model Category {
   menuCard2Poster String?
   menuCard2Label  String?
   menuCard2LabelEs String?
+  menuCard2LabelFr String?
+  menuCard2LabelIt String?
   menuCard2Href   String?
 
   menuCard3Type   String?
@@ -113,6 +121,8 @@ model Category {
   menuCard3Poster String?
   menuCard3Label  String?
   menuCard3LabelEs String?
+  menuCard3LabelFr String?
+  menuCard3LabelIt String?
   menuCard3Href   String?
 
   menuCard4Type   String?
@@ -120,6 +130,8 @@ model Category {
   menuCard4Poster String?
   menuCard4Label  String?
   menuCard4LabelEs String?
+  menuCard4LabelFr String?
+  menuCard4LabelIt String?
   menuCard4Href   String?
 
   createdAt DateTime @default(now())
@@ -135,7 +147,11 @@ model Product {
   // Main description (kept for backward compat)
   description   String
   nameEs        String?
+  nameFr        String?
+  nameIt        String?
   descriptionEs String?
+  descriptionFr String?
+  descriptionIt String?
   price         Float
   compareAt     Float?
   categoryId    String
@@ -152,8 +168,14 @@ model Product {
   accordionPayment   String?  // "Payment methods" items
   // ES versions
   accordionDetailsEs  String?
+  accordionDetailsFr  String?
+  accordionDetailsIt  String?
   accordionShippingEs String?
+  accordionShippingFr String?
+  accordionShippingIt String?
   accordionPaymentEs  String?
+  accordionPaymentFr  String?
+  accordionPaymentIt  String?
   category   Category         @relation(fields: [categoryId], references: [id])
   images     ProductImage[]
   variants   ProductVariant[]
@@ -190,6 +212,7 @@ model WishlistItem {
   id        String   @id @default(cuid())
   userId    String
   productId String
+  color     String?
   createdAt DateTime @default(now())
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
@@ -250,6 +273,10 @@ model DeliveryStage {
   nameEn        String            @default("")
   descriptionEs String            @default("")
   descriptionEn String            @default("")
+  nameFr        String            @default("")
+  nameIt        String            @default("")
+  descriptionFr String            @default("")
+  descriptionIt String            @default("")
   kind          DeliveryStageKind @default(NORMAL)
   createdAt     DateTime          @default(now())
   orders        Order[]
@@ -277,6 +304,8 @@ model OrderItem {
   variantId String?
   quantity  Int
   price     Float
+  color     String?
+  image     String?
   order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
   product Product         @relation(fields: [productId], references: [id], onDelete: Restrict)
   variant ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
@@ -289,8 +318,12 @@ model Page {
   slug      String   @unique // "about" | "contact" | "shipping" | "privacy" | "size-guide" ...
   title     String
   titleEs   String?
+  titleFr   String?
+  titleIt   String?
   content   String   // body text, paragraphs separated by blank lines
   contentEs String?
+  contentFr String?
+  contentIt String?
   updatedAt DateTime @updatedAt
   createdAt DateTime @default(now())
 }
@@ -305,6 +338,8 @@ model SiteContent {
   group     String   // top-level dictionary section: "nav" | "home" | "cart" | ...
   valueEn   String
   valueEs   String
+  valueFr   String @default("")
+  valueIt   String @default("")
   updatedAt DateTime @updatedAt
 }
 
@@ -387,14 +422,22 @@ model HomeSection {
   // Text
   eyebrowEn   String?  // small uppercase label above the title
   eyebrowEs   String?
+  eyebrowFr   String?
+  eyebrowIt   String?
   titleEn     String?
   titleEs     String?
+  titleFr     String?
+  titleIt     String?
   bodyEn      String?  // longer paragraph text (used by gap sections and the quote)
   bodyEs      String?
+  bodyFr      String?
+  bodyIt      String?
   // CTA
   linkHref    String?
   linkLabelEn String?
   linkLabelEs String?
+  linkLabelFr String?
+  linkLabelIt String?
   updatedAt   DateTime @updatedAt
 }
 
@@ -405,6 +448,8 @@ model FooterColumn {
   id        String       @id @default(cuid())
   titleEn   String
   titleEs   String?
+  titleFr   String?
+  titleIt   String?
   sortOrder Int          @default(0)
   links     FooterLink[]
   createdAt DateTime     @default(now())
@@ -416,6 +461,8 @@ model FooterLink {
   columnId   String
   labelEn    String
   labelEs    String?
+  labelFr    String?
+  labelIt    String?
   href       String       // relative path, e.g. "/contact" - lang prefix added at render time
   sortOrder  Int          @default(0)
   column     FooterColumn @relation(fields: [columnId], references: [id], onDelete: Cascade)
@@ -439,6 +486,8 @@ model SiteSettings {
   // Footer bottom bar
   footerCountryEn   String?  // e.g. "United Kingdom - English"
   footerCountryEs   String?  // e.g. "Argentina - Espanol"
+  footerCountryFr   String?
+  footerCountryIt   String?
 
   // Contact / general info
   supportEmail      String?

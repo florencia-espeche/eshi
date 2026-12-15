@@ -13,7 +13,7 @@ import { accountStatus, deleteUserAccount, isAnonymized } from '@/lib/account-de
 export interface DeletionStatus { hasPassword: boolean; ordersInProgress: number; isAdmin: boolean }
 export interface DeletionResponse { status: number; body: Record<string, unknown> }
 
-const CONFIRM_WORDS = ['ELIMINAR', 'DELETE']
+const CONFIRM_WORDS = ['ELIMINAR', 'DELETE', 'SUPPRIMER', 'ELIMINA']
 const bodySchema = z.object({ confirm: z.string().max(40), password: z.string().max(200).optional() })
 
 /** Lo que la pantalla necesita saber antes de mostrar el formulario. null si la cuenta no existe o ya fue eliminada. */

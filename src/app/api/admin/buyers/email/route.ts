@@ -3,6 +3,7 @@ import { getAppUrl } from '@/lib/app-url'
 import { Resend } from 'resend'
 import { requireAdminApi } from '@/lib/require-admin'
 import { getSiteName } from '@/lib/site-name'
+import { pick4 } from '@/i18n/pick'
 
 const FROM  = process.env.FROM_DOMAIN ?? 'onboarding@resend.dev'
 
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
                 </td></tr>
                 <tr><td style="padding:40px 48px">
                   ${toName ? `<p style="font-size:15px;color:#111;margin:0 0 20px">
-                    ${lang === 'es' ? `Estimado/a ${toName},` : `Dear ${toName},`}
+                    ${pick4(lang, `Estimado/a ${toName},`, `Dear ${toName},`, `Cher/Chère ${toName},`, `Gentile ${toName},`)}
                   </p>` : ''}
                   <div style="font-size:14px;color:#333;line-height:1.8">
                     ${body.replace(/\n/g, '<br>')}
@@ -47,7 +48,7 @@ export async function POST(req: NextRequest) {
                 </td></tr>
                 <tr><td style="padding:24px 48px;border-top:1px solid #e8e4de;text-align:center">
                   <a href="${APP}/${lang}" style="display:inline-block;padding:12px 40px;background:#111;color:#fff;font-size:10px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;margin-bottom:16px">
-                    ${lang === 'es' ? 'VISITAR TIENDA' : 'VISIT STORE'}
+                    ${pick4(lang, 'VISITAR TIENDA', 'VISIT STORE', 'VISITER LA BOUTIQUE', 'VISITA IL NEGOZIO')}
                   </a>
                   <p style="font-size:10px;color:#ccc;letter-spacing:2px;margin:8px 0 0;text-transform:uppercase">
                     &copy; ${new Date().getFullYear()} ${siteName}

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getPage, pageParagraphs } from '@/lib/pages'
-import type { Locale } from '@/i18n/config'
+import { parseLocale, type Locale } from '@/i18n/config'
 
 // GET /api/mobile/page/[slug]?lang=es
 // Sirve about, stores, shipping, careers, heritage, sustainability, privacy,
@@ -10,7 +10,7 @@ import type { Locale } from '@/i18n/config'
 export async function GET(req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const { searchParams } = new URL(req.url)
-  const lang = (searchParams.get('lang') === 'en' ? 'en' : 'es') as Locale
+  const lang = parseLocale(searchParams.get('lang'))
 
   const page = await getPage(slug, lang)
   if (!page) {

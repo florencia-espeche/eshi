@@ -13,7 +13,11 @@ interface CategoryFormData {
   slug: string
   description: string
   nameEs: string
+  nameFr: string
+  nameIt: string
   descriptionEs: string
+  descriptionFr: string
+  descriptionIt: string
   sortOrder: number
   parentId: string
 
@@ -27,6 +31,8 @@ interface CategoryFormData {
   menuCard1Poster: string
   menuCard1Label: string
   menuCard1LabelEs: string
+  menuCard1LabelFr: string
+  menuCard1LabelIt: string
   menuCard1Href: string
 
   menuCard2Type: 'image' | 'video' | ''
@@ -34,6 +40,8 @@ interface CategoryFormData {
   menuCard2Poster: string
   menuCard2Label: string
   menuCard2LabelEs: string
+  menuCard2LabelFr: string
+  menuCard2LabelIt: string
   menuCard2Href: string
 
   menuCard3Type: 'image' | 'video' | ''
@@ -41,6 +49,8 @@ interface CategoryFormData {
   menuCard3Poster: string
   menuCard3Label: string
   menuCard3LabelEs: string
+  menuCard3LabelFr: string
+  menuCard3LabelIt: string
   menuCard3Href: string
 
   menuCard4Type: 'image' | 'video' | ''
@@ -48,17 +58,19 @@ interface CategoryFormData {
   menuCard4Poster: string
   menuCard4Label: string
   menuCard4LabelEs: string
+  menuCard4LabelFr: string
+  menuCard4LabelIt: string
   menuCard4Href: string
 }
 
 const EMPTY: CategoryFormData = {
-  name: '', slug: '', description: '', nameEs: '', descriptionEs: '',
+  name: '', slug: '', description: '', nameEs: '', nameFr: '', nameIt: '', descriptionEs: '', descriptionFr: '', descriptionIt: '',
   sortOrder: 0, parentId: '',
   heroImage1: '', heroImage2: '', heroVideo1: '', heroVideo2: '',
-  menuCard1Type: '', menuCard1Src: '', menuCard1Poster: '', menuCard1Label: '', menuCard1LabelEs: '', menuCard1Href: '',
-  menuCard2Type: '', menuCard2Src: '', menuCard2Poster: '', menuCard2Label: '', menuCard2LabelEs: '', menuCard2Href: '',
-  menuCard3Type: '', menuCard3Src: '', menuCard3Poster: '', menuCard3Label: '', menuCard3LabelEs: '', menuCard3Href: '',
-  menuCard4Type: '', menuCard4Src: '', menuCard4Poster: '', menuCard4Label: '', menuCard4LabelEs: '', menuCard4Href: '',
+  menuCard1Type: '', menuCard1Src: '', menuCard1Poster: '', menuCard1Label: '', menuCard1LabelEs: '', menuCard1LabelFr: '', menuCard1LabelIt: '', menuCard1Href: '',
+  menuCard2Type: '', menuCard2Src: '', menuCard2Poster: '', menuCard2Label: '', menuCard2LabelEs: '', menuCard2LabelFr: '', menuCard2LabelIt: '', menuCard2Href: '',
+  menuCard3Type: '', menuCard3Src: '', menuCard3Poster: '', menuCard3Label: '', menuCard3LabelEs: '', menuCard3LabelFr: '', menuCard3LabelIt: '', menuCard3Href: '',
+  menuCard4Type: '', menuCard4Src: '', menuCard4Poster: '', menuCard4Label: '', menuCard4LabelEs: '', menuCard4LabelFr: '', menuCard4LabelIt: '', menuCard4Href: '',
 }
 
 function slugify(s: string) {
@@ -94,6 +106,8 @@ function MenuCardEditor({
   const posterKey= `menuCard${index}Poster`  as keyof CategoryFormData
   const labelKey = `menuCard${index}Label`   as keyof CategoryFormData
   const labelEsKey = `menuCard${index}LabelEs` as keyof CategoryFormData
+  const labelFrKey = `menuCard${index}LabelFr` as keyof CategoryFormData
+  const labelItKey = `menuCard${index}LabelIt` as keyof CategoryFormData
   const hrefKey  = `menuCard${index}Href`    as keyof CategoryFormData
 
   const type = data[typeKey] as string
@@ -141,6 +155,14 @@ function MenuCardEditor({
           <Field label="Label (ES)">
             <input value={data[labelEsKey] as string} onChange={e => onChange(labelEsKey, e.target.value)}
               placeholder="Ej: Bolso Icónico" className={inputCls}/>
+          </Field>
+          <Field label="Label (FR)">
+            <input value={data[labelFrKey] as string} onChange={e => onChange(labelFrKey, e.target.value)}
+              placeholder="Ex : Sac iconique" className={inputCls}/>
+          </Field>
+          <Field label="Label (IT)">
+            <input value={data[labelItKey] as string} onChange={e => onChange(labelItKey, e.target.value)}
+              placeholder="Es: Borsa iconica" className={inputCls}/>
           </Field>
         </div>
       )}
@@ -221,6 +243,12 @@ export function CategoryForm({
           <Field label="Nombre (ES)">
             <input value={data.nameEs} onChange={e => set('nameEs', e.target.value)} className={inputCls}/>
           </Field>
+          <Field label="Nombre (FR)">
+            <input value={data.nameFr} onChange={e => set('nameFr', e.target.value)} className={inputCls}/>
+          </Field>
+          <Field label="Nombre (IT)">
+            <input value={data.nameIt} onChange={e => set('nameIt', e.target.value)} className={inputCls}/>
+          </Field>
           <Field label="Slug" hint="Usado en la URL: /collections/{slug}">
             <input required value={data.slug}
               onChange={e => { setSlugTouched(true); set('slug', slugify(e.target.value)) }}
@@ -234,6 +262,12 @@ export function CategoryForm({
           </Field>
           <Field label="Descripcion (ES)">
             <textarea rows={3} value={data.descriptionEs} onChange={e => set('descriptionEs', e.target.value)} className={textareaCls}/>
+          </Field>
+          <Field label="Descripcion (FR)">
+            <textarea rows={3} value={data.descriptionFr} onChange={e => set('descriptionFr', e.target.value)} className={textareaCls}/>
+          </Field>
+          <Field label="Descripcion (IT)">
+            <textarea rows={3} value={data.descriptionIt} onChange={e => set('descriptionIt', e.target.value)} className={textareaCls}/>
           </Field>
         </div>
       </section>
