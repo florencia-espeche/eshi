@@ -9,7 +9,7 @@ import { prisma } from '@/lib/prisma'
  * ever needs a hardcoded brand string.
  */
 export const DEFAULT_SITE_NAME =
-  process.env.NEXT_PUBLIC_DEFAULT_SITE_NAME?.trim() || 'Maison'
+  process.env.NEXT_PUBLIC_DEFAULT_SITE_NAME?.trim() || 'eshi'
 
 let _cache: string | null = null
 let _time  = 0
