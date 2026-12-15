@@ -35,9 +35,19 @@ Captured from a local run (`npm run dev:next`) with the sample seed data. Source
 |---|---|
 | ![Product detail](docs/screenshots/product.png) | ![Search](docs/screenshots/search.png) |
 
-| Home (Spanish) | Chatbot assistant (Claude) |
+![Home in Spanish](docs/screenshots/home-es.png)
+
+### WhatsApp and AI chatbot (Spanish)
+
+The floating WhatsApp button opens a chat with the store's number and a pre-filled message in the visitor's language. The chat assistant answers from the live catalog, with prices converted to ARS on the Spanish site.
+
+| WhatsApp button | Chatbot conversation |
 |---|---|
-| ![Home in Spanish](docs/screenshots/home-es.png) | ![Chatbot](docs/screenshots/chatbot.png) |
+| ![WhatsApp button](docs/screenshots/whatsapp-es.png) | ![Chatbot in Spanish](docs/screenshots/chatbot-es.png) |
+
+| WhatsApp (mobile) | Chatbot (mobile) |
+|---|---|
+| <img src="docs/screenshots/whatsapp-es-mobile.png" width="300" alt="WhatsApp mobile"> | <img src="docs/screenshots/chatbot-es-mobile.png" width="300" alt="Chatbot mobile"> |
 
 ### Cart & checkout
 
